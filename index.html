@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Sảnh – Squishy Dumpling</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pulse{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.side:active,.pulse:active{transform:scale(.94)}
+.glowS{animation:glowS 1.6s ease-in-out infinite alternate}@keyframes glowS{from{filter:drop-shadow(0 0 2px #FFD25A)}to{filter:drop-shadow(0 0 16px #FFD25A)}}
+.pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}@keyframes pop{from{transform:scale(.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bob,.pulse,.glowS{animation:none}}
+.floatUp{position:absolute;bottom:-30px;border-radius:50%;pointer-events:none;animation:floatUp linear infinite}@keyframes floatUp{to{transform:translateY(-900px) translateX(30px);opacity:0}}
+.steam{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.7);pointer-events:none;animation:steam 2.6s ease-out infinite}@keyframes steam{from{transform:translateY(0) scale(.5);opacity:0}30%{opacity:.8}to{transform:translateY(-90px) scale(1.4);opacity:0}}
+.shineBtn{position:relative;overflow:hidden}.shineBtn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:shineBtn 2.6s ease-in-out infinite}@keyframes shineBtn{60%,100%{left:120%}}
+@media (prefers-reduced-motion:reduce){.floatUp,.steam,.shineBtn::after{animation:none}}
+.shelfA{animation:shelfA .5s cubic-bezier(.3,1.6,.5,1)}.shelfB{animation:shelfB .5s cubic-bezier(.3,1.6,.5,1)}@keyframes shelfA{30%{transform:scale(1.25,.7)}60%{transform:scale(.9,1.12)}}@keyframes shelfB{30%{transform:scale(1.25,.7)}60%{transform:scale(.9,1.12)}}
+</style>
+
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #2B2135; }
+#dc-stage { position: absolute; width: 390px; height: 844px; transform-origin: 0 0; box-shadow: 0 20px 60px rgba(0,0,0,0.35); border-radius: 24px; overflow: hidden; }
+</style>
+</head>
+<body>
+<div id="dc-stage" data-w="390" data-h="844"><div id="dc-root"></div></div>
+<template id="dc-template">
+
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: linear-gradient(180deg, #E4F5D8 0%, #F2F9E6 46%, #FCE4EC 46%, #FFF0F5 100%); font-family: 'Nunito', sans-serif; color: #3B2A4A">
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+<symbol id="bun" viewBox="0 0 200 170"><path d="M100 38 C150 38 188 72 188 112 C188 150 150 162 100 162 C50 162 12 150 12 112 C12 72 50 38 100 38 Z" fill="currentColor" stroke="rgba(70,20,50,0.28)" stroke-width="5"></path><path d="M82 44 C84 20 116 20 118 44 Z" fill="currentColor" stroke="rgba(70,20,50,0.28)" stroke-width="4"></path><path d="M100 26 L100 50 M90 30 L86 52 M110 30 L114 52" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round"></path><ellipse cx="58" cy="78" rx="18" ry="9" fill="#FFFFFF" opacity="0.6" transform="rotate(-30 58 78)"></ellipse></symbol>
+<symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FFC83D" stroke="#E09A00" stroke-width="2"></circle><path d="M8 14 L9 9 L12 12 L15 9 L16 14 Z" fill="#E09A00"></path></symbol>
+<symbol id="girl" viewBox="0 0 200 220"><path d="M26 120 C14 50 186 50 174 120 L182 198 C164 210 150 196 148 178 L52 178 C50 196 36 210 18 198 Z" fill="#FF7FA0"></path><circle cx="44" cy="52" r="25" fill="#FF7FA0"></circle><circle cx="156" cy="52" r="25" fill="#FF7FA0"></circle><ellipse cx="38" cy="44" rx="9" ry="6" fill="#FFFFFF" opacity="0.45"></ellipse><ellipse cx="150" cy="44" rx="9" ry="6" fill="#FFFFFF" opacity="0.45"></ellipse><path d="M58 26 l4 9 10 3 -8 6 2 10 -8 -5 -8 5 2 -10 -8 -6 10 -3 Z M142 26 l4 9 10 3 -8 6 2 10 -8 -5 -8 5 2 -10 -8 -6 10 -3 Z" fill="#FFD25A" stroke="#F0A500" stroke-width="1.5"></path><path d="M60 176 C62 156 138 156 140 176 L148 220 L52 220 Z" fill="#FFFFFF" stroke="#FFB3CB" stroke-width="3"></path><path d="M84 162 L100 176 L116 162" stroke="#FF8FB8" stroke-width="4" fill="none" stroke-linecap="round"></path><circle cx="92" cy="190" r="3" fill="#FF8FB8"></circle><circle cx="108" cy="190" r="3" fill="#FF8FB8"></circle><ellipse cx="100" cy="118" rx="64" ry="60" fill="#FFE8DA"></ellipse><path d="M34 114 C36 58 164 58 166 114 C154 94 142 100 132 86 C124 102 108 98 100 84 C92 98 76 102 68 86 C58 100 46 94 34 114 Z" fill="#FF7FA0"></path><path d="M62 76 Q80 66 96 70" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.5"></path><path d="M62 104 Q72 100 82 104 M118 104 Q128 100 138 104" stroke="#C9506E" stroke-width="3" fill="none" stroke-linecap="round"></path><ellipse cx="74" cy="128" rx="15" ry="18" fill="#5B2D3C"></ellipse><ellipse cx="126" cy="128" rx="15" ry="18" fill="#5B2D3C"></ellipse><ellipse cx="74" cy="135" rx="10" ry="8" fill="#B0456A"></ellipse><ellipse cx="126" cy="135" rx="10" ry="8" fill="#B0456A"></ellipse><circle cx="68" cy="120" r="6.5" fill="#FFFFFF"></circle><circle cx="120" cy="120" r="6.5" fill="#FFFFFF"></circle><circle cx="80" cy="136" r="3" fill="#FFFFFF"></circle><circle cx="132" cy="136" r="3" fill="#FFFFFF"></circle><path d="M58 116 L52 110 M142 116 L148 110" stroke="#5B2D3C" stroke-width="3" stroke-linecap="round"></path><ellipse cx="52" cy="150" rx="13" ry="7.5" fill="#FFB3C6"></ellipse><ellipse cx="148" cy="150" rx="13" ry="7.5" fill="#FFB3C6"></ellipse><path d="M46 152 L50 146 M52 153 L56 147 M142 152 L146 146 M148 153 L152 147" stroke="#FF8FAE" stroke-width="2" stroke-linecap="round"></path><path d="M91 151 Q100 163 109 151 Q100 155 91 151 Z" fill="#C9506E"></path><ellipse cx="100" cy="156" rx="4" ry="2.5" fill="#FF9EB5"></ellipse></symbol>
+</defs></svg>
+
+<div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none">
+<span class="floatUp" style="left: 30px; width: 14px; height: 14px; background: rgba(255,255,255,0.7); animation-duration: 9s"></span>
+<span class="floatUp" style="left: 120px; width: 10px; height: 10px; background: rgba(255,182,203,0.8); animation-duration: 11s; animation-delay: 2s"></span>
+<span class="floatUp" style="left: 220px; width: 16px; height: 16px; background: rgba(255,255,255,0.6); animation-duration: 10s; animation-delay: 4s"></span>
+<span class="floatUp" style="left: 300px; width: 12px; height: 12px; background: rgba(201,168,255,0.8); animation-duration: 12s; animation-delay: 1s"></span>
+<span class="floatUp" style="left: 350px; width: 9px; height: 9px; background: rgba(255,255,255,0.7); animation-duration: 8s; animation-delay: 5s"></span>
+<span class="steam" style="left: 150px; top: 420px"></span>
+<span class="steam" style="left: 200px; top: 410px; animation-delay: .9s"></span>
+<span class="steam" style="left: 245px; top: 425px; animation-delay: 1.7s"></span>
+</div>
+<div style="position: absolute; top: 18px; left: 12px; right: 12px; display: flex; align-items: center; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.9); border: 3px solid #FFB3CB; border-radius: 22px; padding: 4px 12px 4px 4px; flex-grow: 1; min-width: 0">
+<div style="position: relative; width: 52px; height: 52px; border-radius: 50%; background: #FFE3EF; overflow: hidden; flex-shrink: 0"><svg width="52" height="57" viewBox="0 0 200 220" aria-hidden="true"><use href="#girl"></use></svg></div>
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="font-size: 16px; font-weight: 900">Player <span style="font-size: 12px; color: #C42D52">· Cấp 8</span></span>
+<div style="width: 120px; height: 10px; border-radius: 5px; background: #EDE4F5; overflow: hidden"><div style="width: 49%; height: 100%; background: #7552E0"></div></div>
+<span style="font-size: 11px; font-weight: 800; color: #5E4C6C">489K/1M người xem · Ngôi Sao Nhỏ</span>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 6px; background: #FFF3E0; border: 3px solid #F2B880; border-radius: 20px; padding: 3px 12px 3px 6px"><svg width="20" height="20" aria-hidden="true"><use href="#coin"></use></svg><span style="font-size: 15px; font-weight: 900; color: #A0521F">33.361</span></div>
+</div>
+
+<div style="position: absolute; top: 110px; left: 12px; display: flex; flex-direction: column; gap: 14px">
+<a class="side" href="auction.html" style="display: flex; flex-direction: column; align-items: center; width: 64px; gap: 2px"><span style="width: 58px; height: 58px; border-radius: 18px; background: #FFFFFF; border: 3px solid #C9A8FF; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18 L10 8 L38 8 L42 18 Z" fill="#FF8FB8" stroke="#6A3FC9" stroke-width="3" stroke-linejoin="round"></path><rect x="9" y="18" width="30" height="22" rx="3" fill="#FFF3E0" stroke="#6A3FC9" stroke-width="3"></rect><rect x="20" y="26" width="9" height="14" fill="#B79AF0"></rect></svg></span><span style="font-size: 12px; font-weight: 900; color: #4B2A9E">Squishy Shop</span></a>
+<a class="side" href="trade.html" style="display: flex; flex-direction: column; align-items: center; width: 64px; gap: 2px"><span style="width: 58px; height: 58px; border-radius: 50%; background: #FFFFFF; border: 3px solid #A9D8F5; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18 L36 18 L30 12 M40 30 L12 30 L18 36" stroke="#1C72AD" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="font-size: 12px; font-weight: 900; color: #155A8A">Trade</span></a>
+<a class="side" href="clean.html" style="display: flex; flex-direction: column; align-items: center; width: 64px; gap: 2px"><span style="width: 58px; height: 58px; border-radius: 50%; background: #FFFFFF; border: 3px solid #9FDCC8; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="16" width="18" height="28" rx="5" fill="#9FDCC8" stroke="#1F8A68" stroke-width="3"></rect><rect x="17" y="6" width="12" height="10" rx="2" fill="#FFFFFF" stroke="#1F8A68" stroke-width="3"></rect><path d="M29 9 L40 6 M30 12 L42 14" stroke="#1F8A68" stroke-width="3" stroke-linecap="round"></path></svg></span><span style="font-size: 12px; font-weight: 900; color: #14664D">Clean</span></a>
+</div>
+
+<a class="side" href="lab.html" style="position: absolute; top: 110px; right: 12px; display: flex; flex-direction: column; align-items: center; width: 64px; gap: 2px">
+<span style="position: relative; width: 58px; height: 58px; border-radius: 18px; background: #FFFFFF; border: 3px solid #FFC98A; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="36" rx="5" fill="#BFE3F7" stroke="#1C72AD" stroke-width="3"></rect><path d="M24 14 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1 Z" fill="#FFD25A"></path></svg><span style="position: absolute; top: -4px; right: -4px; width: 14px; height: 14px; border-radius: 50%; background: #E8467E; border: 2px solid #FFFFFF"></span></span>
+<span style="font-size: 12px; font-weight: 900; color: #8A4B0F; text-align: center; line-height: 1.1">Bộ sưu tập</span>
+</a>
+
+<a class="side" href="sort.html" style="position: absolute; top: 204px; right: 12px; display: flex; flex-direction: column; align-items: center; width: 64px; gap: 2px"><span style="position: relative; width: 58px; height: 58px; border-radius: 18px; background: #FFFFFF; border: 3px solid #9B7FE6; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="38" height="34" viewBox="0 0 48 44" aria-hidden="true"><rect x="2" y="24" width="44" height="18" rx="5" fill="#F2C38A" stroke="#A36A3A" stroke-width="2.5"></rect><circle cx="12" cy="30" r="6" fill="#FF8A4B"></circle><circle cx="24" cy="30" r="6" fill="#FF8A4B"></circle><circle cx="36" cy="30" r="6" fill="#FF8A4B"></circle><path d="M14 2 L22 20 M34 2 L26 20" stroke="#E8A050" stroke-width="3.5" stroke-linecap="round"></path></svg><span style="position: absolute; top: -8px; right: -10px; background: #E8467E; color: #FFFFFF; font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 6px">MỚI</span></span><span style="font-size: 12px; font-weight: 900; color: #4B2A9E">Xếp bánh</span></a>
+<div style="position: absolute; top: 170px; left: 75px; width: 240px">
+<svg width="240" height="264" viewBox="0 0 200 220" role="img" aria-label="Streamer"><use href="#girl"></use></svg>
+</div>
+<div style="position: absolute; top: 470px; left: 75px; width: 240px; height: 96px; border-radius: 50%; background: #F2C38A; border: 5px solid #C98B55; box-sizing: border-box"></div>
+<div style="position: absolute; top: 500px; left: 85px; width: 220px; height: 120px; border-radius: 0 0 40px 40px; background: #F7D19C; border: 5px solid #C98B55; border-top: 0; box-sizing: border-box; background-image: repeating-linear-gradient(90deg, transparent 0 22px, rgba(201,139,85,0.35) 22px 25px)"></div>
+<div class="bob" style="position: absolute; top: 376px; left: 95px">
+<svg width="200" height="170" viewBox="0 0 200 170" style="color: #FF6F86" role="img" aria-label="Bánh bao Dâu"><use href="#bun"></use><path d="M60 104 L80 114 L60 124 M140 104 L120 114 L140 124" stroke="#3A1A1A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M84 132 Q100 150 116 132 Z" fill="#3A1A1A"></path><ellipse cx="52" cy="132" rx="11" ry="6" fill="#FFB3C6"></ellipse><ellipse cx="148" cy="132" rx="11" ry="6" fill="#FFB3C6"></ellipse></svg>
+</div>
+
+
+<div style="position: absolute; top: 92px; left: 84px; right: 84px; z-index: 2; background: rgba(255,255,255,0.75); border-radius: 14px; padding: 4px 6px 0">
+<span style="display: block; font-size: 10px; font-weight: 900; color: #8A4B0F; text-align: center">KỆ TRƯNG BÀY · chạm để bóp</span>
+<div style="display: flex; justify-content: space-around; align-items: flex-end; height: 46px; border-bottom: 8px solid #C98B55; border-radius: 0 0 6px 6px">
+<sc-for list="{{shelf}}" as="x" hint-placeholder-count="5"><button class="{{x.cls}}" onClick="{{x.tap}}" aria-label="Bóp {{x.name}}" style="width: 40px; height: 36px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%"><svg width="40" height="34" viewBox="0 0 200 170" style="color: {{x.color}}" aria-hidden="true"><use href="#bun"></use><path d="M74 108 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M126 108 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0" fill="#3A1A1A"></path><path d="M90 128 Q100 138 110 128" stroke="#3A1A1A" stroke-width="5" fill="none" stroke-linecap="round"></path></svg></button></sc-for>
+</div>
+</div>
+<a class="pulse shineBtn" href="live.html" style="position: absolute; left: 50%; bottom: 110px; margin-left: -130px; width: 260px; height: 76px; border-radius: 38px; background: linear-gradient(180deg, #7FE0A8, #3CB878); border: 5px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 8px 0 #1F8A68, 0 14px 24px rgba(31,138,104,0.3); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; color: #FFFFFF; letter-spacing: 0.04em; text-shadow: 0 2px 0 #1F8A68">BẮT ĐẦU MỞ HỘP</a>
+<span style="position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; font-size: 13px; font-weight: 800; color: #6E5A7E">Đi chợ mua hộp, thanh toán rồi lên sóng mở</span>
+
+</div>
+</template>
+<script type="text/plain" id="dc-logic">
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { tapN: [0, 0, 0, 0, 0] }; }
+renderVals() {
+const items = [['Sữa', '#FFE9C9'], ['Dâu', '#FF6F86'], ['Matcha', '#8FD48A'], ['Xoài', '#FFC94D'], ['Khoai môn', '#B79AF0']];
+return {
+shelf: items.map((x, i) => ({ name: x[0], color: x[1], cls: this.state.tapN[i] ? (this.state.tapN[i] % 2 ? 'shelfA' : 'shelfB') : '', tap: () => { const t = this.state.tapN.slice(); t[i] += 1; this.setState({ tapN: t }); } }))
+};
+}
+}
+</script>
+<script src="assets/preact.min.umd.js"></script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

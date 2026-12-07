@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Xếp bánh – Squishy Dumpling</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}@keyframes pop{from{transform:scale(.3);opacity:0}}
+.dropA{animation:dropA .55s cubic-bezier(.3,1.3,.5,1) both}.dropB{animation:dropB .55s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes dropA{from{transform:translateY(var(--h))}}@keyframes dropB{from{transform:translateY(var(--h))}}
+.fallA{animation:fallA .3s ease-in both}.fallB{animation:fallB .3s ease-in both}
+@keyframes fallA{from{transform:translateY(-58px)}}@keyframes fallB{from{transform:translateY(-58px)}}
+.clear{animation:clear .45s ease-in forwards}@keyframes clear{30%{transform:scale(1.08);filter:brightness(1.3)}to{transform:scale(.2);opacity:0}}
+.warn{animation:warn .5s ease-in-out infinite alternate}@keyframes warn{to{opacity:.35}}
+.picked{transform:translateY(-8px) scale(1.12);filter:drop-shadow(0 6px 4px rgba(90,40,110,.35))}
+.bun{transition:transform .15s}
+.fxbp{position:absolute;width:10px;height:10px;border-radius:50%;pointer-events:none;animation:fxbp .7s ease-out forwards}@keyframes fxbp{from{transform:translate(0,0) scale(.5);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}
+.fxcf{position:absolute;top:-24px;width:9px;height:14px;border-radius:3px;pointer-events:none;animation:fxcf 2.2s ease-in forwards}@keyframes fxcf{to{transform:translate(var(--dx),900px) rotate(760deg)}}
+.fxA{animation:fxA .7s ease-out forwards}.fxB{animation:fxB .7s ease-out forwards}@keyframes fxA{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}@keyframes fxB{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+.fxCoin{position:absolute;pointer-events:none;animation:fxCoin .9s cubic-bezier(.5,0,.6,1) forwards}@keyframes fxCoin{from{transform:translate(0,0) scale(.7);opacity:0}15%{opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1);opacity:.2}}
+.fwp{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;opacity:0;animation:fwp 1.1s cubic-bezier(.1,.7,.3,1) forwards}@keyframes fwp{0%{transform:translate(0,0) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 40px)) scale(.9);opacity:0}}
+.fwFlash{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;pointer-events:none;opacity:0;animation:fwFlash .5s ease-out forwards}@keyframes fwFlash{0%{transform:scale(.2);opacity:1}100%{transform:scale(2.4);opacity:0}}
+.aura{animation:aura 1.6s ease-in-out infinite alternate}@keyframes aura{from{transform:scale(.9);opacity:.55}to{transform:scale(1.12);opacity:1}}
+.dangerV{position:absolute;inset:0;pointer-events:none;z-index:8;box-shadow:inset 0 0 60px 18px rgba(255,60,100,.55);animation:dangerV .6s ease-in-out infinite alternate}@keyframes dangerV{from{opacity:.35}to{opacity:1}}
+.wiggleA{animation:wiggleA .6s ease-out forwards}.wiggleB{animation:wiggleB .6s ease-out forwards}@keyframes wiggleA{0%{transform:scale(.6);opacity:0}20%{transform:rotate(-5deg) scale(1.1);opacity:1}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}85%{opacity:1}100%{transform:none;opacity:0}}@keyframes wiggleB{0%{transform:scale(.6);opacity:0}20%{transform:rotate(-5deg) scale(1.1);opacity:1}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}85%{opacity:1}100%{transform:none;opacity:0}}
+.landA{animation:landA .35s cubic-bezier(.3,1.8,.5,1)}.landB{animation:landB .35s cubic-bezier(.3,1.8,.5,1)}@keyframes landA{from{transform:translateY(-10px) scaleY(.8)}}@keyframes landB{from{transform:translateY(-10px) scaleY(.8)}}
+.nearFull{box-shadow:0 0 0 3px #FFE27A,0 0 16px 4px rgba(255,226,122,.8)}
+</style>
+
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #2B2135; }
+#dc-stage { position: absolute; width: 390px; height: 844px; transform-origin: 0 0; box-shadow: 0 20px 60px rgba(0,0,0,0.35); border-radius: 24px; overflow: hidden; }
+</style>
+</head>
+<body>
+<div id="dc-stage" data-w="390" data-h="844"><div id="dc-root"></div></div>
+<template id="dc-template">
+
+<div onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerLeave="{{onUp}}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #7B5CF0; background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0 40px, transparent 41px), radial-gradient(circle at 75% 55%, rgba(255,255,255,0.08) 0 50px, transparent 51px), radial-gradient(circle at 40% 80%, rgba(255,255,255,0.06) 0 36px, transparent 37px); font-family: 'Nunito', sans-serif; color: #3B2A4A; touch-action: none; user-select: none">
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+<symbol id="bun" viewBox="0 0 200 170"><path d="M100 38 C150 38 188 72 188 112 C188 150 150 162 100 162 C50 162 12 150 12 112 C12 72 50 38 100 38 Z" fill="currentColor" stroke="rgba(70,20,50,0.35)" stroke-width="7"></path><path d="M82 44 C84 20 116 20 118 44 Z" fill="currentColor" stroke="rgba(70,20,50,0.35)" stroke-width="6"></path><ellipse cx="58" cy="78" rx="18" ry="9" fill="#FFFFFF" opacity="0.6" transform="rotate(-30 58 78)"></ellipse><path d="M62 110 L80 102 M62 110 L80 118 M138 110 L120 102 M138 110 L120 118" stroke="#3A1A1A" stroke-width="7" stroke-linecap="round"></path><path d="M88 130 Q100 144 112 130 Z" fill="#3A1A1A"></path><ellipse cx="52" cy="132" rx="12" ry="7" fill="#FF8FAE"></ellipse><ellipse cx="148" cy="132" rx="12" ry="7" fill="#FF8FAE"></ellipse></symbol>
+<symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FFC83D" stroke="#E09A00" stroke-width="2"></circle><path d="M8 14 L9 9 L12 12 L15 9 L16 14 Z" fill="#E09A00"></path></symbol>
+</defs></svg>
+
+<div style="position: absolute; top: 16px; left: 12px; right: 12px; display: flex; align-items: center; gap: 8px">
+<a href="index.html" style="display: flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 20px; background: #FFFFFF; font-size: 14px; font-weight: 900; color: #5A33C2">‹ Sảnh</a>
+<button onClick="{{onMute}}" aria-label="{{muteLabel}}" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #FFFFFF; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z" fill="#5A33C2"></path><path d="{{muteIcon}}" stroke="#5A33C2" stroke-width="2.2" fill="none" stroke-linecap="round"></path></svg></button>
+<span style="flex-grow: 1; font-size: 20px; font-weight: 900; color: #FFFFFF">Xếp bánh</span>
+<button onClick="{{onHelp}}" aria-label="Cách chơi" style="width: 40px; height: 40px; border-radius: 50%; border: 3px solid #FFFFFF; background: #9B59E6; color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 900; cursor: pointer">?</button>
+</div>
+
+<div style="position: absolute; top: 70px; left: 12px; right: 12px; display: flex; gap: 8px">
+<div style="flex: 1; background: rgba(255,255,255,0.95); border-radius: 18px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 900; color: #6E5A7E">{{modeLabel}}</span>
+<span style="font-size: 20px; font-weight: 900; color: {{leftColor}}">{{leftMain}}</span>
+<span style="font-size: 11px; font-weight: 800; color: #5E4C6C">{{leftSub}}</span>
+</div>
+<div style="flex: 1.4; background: rgba(255,255,255,0.95); border-radius: 18px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 900; color: #6E5A7E">KỆ MỚI RƠI SAU · {{dropLeft}} giây</span>
+<div style="height: 12px; margin-top: 6px; border-radius: 6px; background: #EDE4F5; overflow: hidden"><div style="height: 100%; width: {{dropPct}}%; background: {{dropColor}}; border-radius: 6px"></div></div>
+<div style="display: flex; align-items: center; gap: 6px; margin-top: 4px"><span style="font-size: 11px; font-weight: 900; color: #6E5A7E">HÀNG CHỜ</span>
+<sc-for list="{{queue}}" as="qq" hint-placeholder-count="2"><span style="width: 58px; height: 22px; border-radius: 7px; border: 2px solid #A36A3A; background: #F2C38A; box-sizing: border-box; display: flex; align-items: center; justify-content: space-around"><sc-for list="{{qq.b}}" as="x" hint-placeholder-count="3"><span style="width: 12px; height: 11px; border-radius: 6px 6px 4px 4px; background: {{x.c}}; opacity: {{x.op}}"></span></sc-for></span></sc-for></div>
+</div>
+</div>
+<sc-if value="{{showCombo}}" hint-placeholder-val="{{ false }}">
+<span class="{{comboCls}}" style="position: absolute; top: 150px; left: 0; right: 0; text-align: center; font-size: 28px; font-weight: 900; color: #FFE27A; text-shadow: 0 3px 0 #6A3FC9; z-index: 9">{{comboText}}</span>
+</sc-if>
+
+<div style="position: absolute; left: {{holdX}}px; top: 150px; width: 118px; height: 120px; z-index: 6; transition: left .35s ease-in-out">
+<svg style="position: absolute; left: 20px; top: 0" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><path d="M14 2 L36 72" stroke="#E8A050" stroke-width="7" stroke-linecap="round"></path><path d="M66 2 L44 72" stroke="#E8A050" stroke-width="7" stroke-linecap="round"></path><path d="M14 2 L18 14 M66 2 L62 14" stroke="#7A4A1A" stroke-width="7" stroke-linecap="round"></path></svg>
+<span class="{{cntCls}}" style="position: absolute; right: -6px; top: 6px; min-width: 30px; height: 30px; border-radius: 15px; background: #FFFFFF; color: {{dropColor}}; font-size: 18px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{dropLeft}}</span>
+<div style="position: absolute; left: 0; top: 64px; width: 118px; height: 56px; border-radius: 14px; border: 4px solid #A36A3A; background: #F2C38A; box-sizing: border-box; box-shadow: inset 0 -6px 0 rgba(150,90,40,0.35); display: flex; align-items: center; justify-content: space-around; padding: 0 2px">
+<sc-for list="{{held}}" as="h" hint-placeholder-count="3"><svg width="32" height="27" viewBox="0 0 200 170" style="color: {{h.color}}; opacity: {{h.op}}" aria-hidden="true"><use href="#bun"></use></svg></sc-for>
+</div>
+</div>
+<div style="position: absolute; top: {{lineY}}px; left: 8px; right: 8px; height: 0; border-top: 4px dashed rgba(255,255,255,0.75); z-index: 1"></div>
+<span class="{{lineWarn}}" style="position: absolute; top: {{lineLabelY}}px; right: 12px; background: #FF4F7B; color: #FFFFFF; border-radius: 8px; padding: 1px 8px; font-size: 11px; font-weight: 900; z-index: 1">VẠCH GIỚI HẠN</span>
+<div style="position: absolute; top: 766px; left: 8px; right: 8px; height: 40px; border-radius: 12px; background: #C98B55; box-shadow: inset 0 -8px 0 #A36A3A"></div>
+<div style="position: absolute; top: 810px; left: 12px; right: 12px; display: flex; gap: 8px; z-index: 9">
+<button onClick="{{onSteam}}" disabled="{{steamOff}}" style="flex: 1; height: 30px; border-radius: 15px; border: 2px solid #FFFFFF; background: #F59A4A; color: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer">Xửng nóng: dọn 2 kệ · Ad</button>
+<button onClick="{{onFreeze}}" disabled="{{freezeOff}}" style="flex: 1; height: 30px; border-radius: 15px; border: 2px solid #FFFFFF; background: #3D8BE0; color: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer">Đóng băng 6 giây · Ad</button>
+</div>
+<sc-if value="{{frozen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; pointer-events: none; z-index: 7; background: rgba(160,220,255,0.22); box-shadow: inset 0 0 50px 12px rgba(190,235,255,0.9)"><span style="position: absolute; top: 290px; left: 0; right: 0; text-align: center; font-size: 22px; font-weight: 900; color: #FFFFFF; text-shadow: 0 2px 0 #1C72AD">ĐÓNG BĂNG · {{frozenT}}s</span></div></sc-if>
+<sc-if value="{{adOn}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 45; background: #1E1428; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px"><span style="font-size: 13px; font-weight: 900; letter-spacing: 0.15em; color: #CDB2F0">QUẢNG CÁO</span><div style="width: 280px; height: 320px; border-radius: 24px; background: linear-gradient(170deg, #3E2C5A, #6A3FC9); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #FFFFFF; text-align: center"><svg width="64" height="64" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#FF6FA0"></circle><path d="M32 26 L56 40 L32 54 Z" fill="#FFFFFF"></path></svg><span style="font-size: 18px; font-weight: 900">Bản demo rút gọn còn {{adLeft}} giây</span></div><span style="font-size: 14px; font-weight: 800; color: #FFFFFF">Xem xong để nhận {{adFor}}</span></div></sc-if>
+
+<sc-for list="{{trays}}" as="t" hint-placeholder-count="21">
+<sc-if value="{{t.has}}" hint-placeholder-val="{{ false }}">
+<div class="{{t.cls}}" style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: 118px; height: 56px; z-index: {{t.z}}; --h: {{t.h}}px">
+<button class="{{t.glow}}" onClick="{{t.place}}" aria-label="Kệ cột {{t.col}}" disabled="{{t.locked}}" style="position: absolute; inset: 0; border-radius: 14px; border: 4px solid {{t.border}}; background: {{t.bg}}; box-shadow: inset 0 -6px 0 rgba(150,90,40,0.35); padding: 0; cursor: pointer; opacity: {{t.op}}"></button>
+<div style="position: absolute; left: 6px; right: 6px; top: 6px; display: flex; justify-content: space-between; pointer-events: none">
+<sc-for list="{{t.slots}}" as="b" hint-placeholder-count="3">
+<sc-if value="{{b.has}}" hint-placeholder-val="{{ false }}"><button class="bun {{b.cls}}" onPointerDown="{{b.down}}" onClick="{{b.click}}" disabled="{{b.off}}" aria-label="Bánh {{b.name}}" style="width: 34px; height: 38px; padding: 0; border: 0; background: none; pointer-events: auto; cursor: grab; opacity: {{b.op}}"><svg width="34" height="29" viewBox="0 0 200 170" style="color: {{b.color}}" aria-hidden="true"><use href="#bun"></use></svg></button></sc-if>
+<sc-if value="{{b.empty}}" hint-placeholder-val="{{ true }}"><span style="width: 34px; height: 38px"></span></sc-if>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</sc-for>
+
+<sc-for list="{{bursts}}" as="u" hint-placeholder-count="0"><div style="position: absolute; left: {{u.x}}px; top: {{u.y}}px; width: 0; height: 0; pointer-events: none; z-index: 12"><sc-for list="{{u.ps}}" as="o" hint-placeholder-count="10"><span class="fxbp" style="background: {{o.color}}; --dx: {{o.dx}}px; --dy: {{o.dy}}px"></span></sc-for></div></sc-for>
+<sc-if value="{{danger}}" hint-placeholder-val="{{ false }}"><div class="dangerV"></div></sc-if>
+<sc-if value="{{errOn}}" hint-placeholder-val="{{ false }}"><span class="{{errCls}}" style="position: absolute; left: {{errX}}px; top: {{errY}}px; width: 118px; text-align: center; z-index: 14; pointer-events: none; font-size: 14px; font-weight: 900; color: #FFFFFF; background: #E8467E; border-radius: 10px; padding: 3px 0">Kệ đầy rồi!</span></sc-if>
+<sc-if value="{{dragging}}" hint-placeholder-val="{{ false }}">
+<svg style="position: absolute; left: {{dragX}}px; top: {{dragY}}px; pointer-events: none; z-index: 30; filter: drop-shadow(0 8px 6px rgba(0,0,0,0.35)); color: {{dragColor}}" width="50" height="43" viewBox="0 0 200 170" aria-hidden="true"><use href="#bun"></use></svg>
+</sc-if>
+
+<sc-if value="{{modal}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; z-index: 40; background: rgba(20,12,45,0.75); display: flex; align-items: center; justify-content: center; padding: 18px; box-sizing: border-box">
+<div class="pop" style="width: 100%; background: #F7F3FF; border: 5px solid #2E2466; border-radius: 30px; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-bottom: 22px">
+<div style="align-self: stretch; background: linear-gradient(180deg, #A06BFF, #7A3FE0); padding: 14px; text-align: center; font-size: 30px; font-weight: 900; color: #FFFFFF; letter-spacing: 0.04em; text-shadow: 0 3px 0 #3E1F8A">{{mTitle}}</div>
+<sc-if value="{{isHelp}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 16px">
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="width: 130px; height: 54px; border-radius: 12px; background: #F2C38A; border: 4px solid #A36A3A; box-sizing: border-box; display: flex; align-items: center; justify-content: space-around"><svg width="34" height="29" viewBox="0 0 200 170" style="color: #FF8A5B" aria-hidden="true"><use href="#bun"></use></svg><svg width="34" height="29" viewBox="0 0 200 170" style="color: #8FD48A" aria-hidden="true"><use href="#bun"></use></svg><svg width="34" height="29" viewBox="0 0 200 170" style="color: #FF8A5B" aria-hidden="true"><use href="#bun"></use></svg></div>
+<svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M2 8 L16 8 L16 2 L28 12 L16 22 L16 16 L2 16 Z" fill="#FFFFFF" stroke="#2E2466" stroke-width="2.5" stroke-linejoin="round"></path></svg>
+<div style="position: relative; width: 130px; height: 54px; border-radius: 12px; background: #FFC94D; border: 4px solid #D9A200; box-sizing: border-box; display: flex; align-items: center; justify-content: space-around; box-shadow: 0 0 14px #FFD25A"><svg width="34" height="29" viewBox="0 0 200 170" style="color: #FF8A5B" aria-hidden="true"><use href="#bun"></use></svg><svg width="34" height="29" viewBox="0 0 200 170" style="color: #FF8A5B" aria-hidden="true"><use href="#bun"></use></svg><svg width="34" height="29" viewBox="0 0 200 170" style="color: #FF8A5B" aria-hidden="true"><use href="#bun"></use></svg><span style="position: absolute; top: -20px; right: -8px; font-size: 26px; font-weight: 900; color: #3CB878">✓</span></div>
+</div>
+<span style="font-size: 17px; font-weight: 900; color: #2E2466; text-align: center; line-height: 1.5">Kéo bánh thả lên kệ còn chỗ trống.<br>Đủ 3 bánh giống nhau là dọn sạch kệ!<br><span style="color: #C42D52">Đừng để chồng kệ vượt vạch đỏ.</span></span>
+<span style="font-size: 13px; font-weight: 700; color: #5E4C6C; text-align: center">Đôi đũa liên tục thả kệ mới xuống cột ngẫu nhiên, càng lúc càng nhanh. Hàng chờ có tối đa 1 kệ trống để bạn lấy thêm chỗ. Dọn không kịp là thua!</span>
+</div>
+</sc-if>
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 18px; text-align: center">
+<span style="font-size: 18px; font-weight: 900; color: #2E2466">{{endText}}</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 900; color: #A0521F"><svg width="22" height="22" aria-hidden="true"><use href="#coin"></use></svg>+{{reward}} xu</span>
+</div>
+</sc-if>
+<span style="font-size: 14px; font-weight: 900; color: #2E2466">{{pickLabel}}</span>
+<div style="display: flex; gap: 10px; padding: 0 16px; align-self: stretch">
+<button onClick="{{onEndless}}" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 18px; border: 4px solid #1F6B3E; background: linear-gradient(180deg, #7FE07A, #3CB84A); color: #FFFFFF; font-family: inherit; cursor: pointer"><span style="font-size: 18px; font-weight: 900; text-shadow: 0 2px 0 #1F6B3E">Vô thời hạn</span><span style="font-size: 11px; font-weight: 800">Chơi tới khi vượt vạch</span></button>
+<button onClick="{{onTimed}}" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 18px; border: 4px solid #8A4B0F; background: linear-gradient(180deg, #FFD25A, #F59A4A); color: #FFFFFF; font-family: inherit; cursor: pointer"><span style="font-size: 18px; font-weight: 900; text-shadow: 0 2px 0 #8A4B0F">Có thời hạn</span><span style="font-size: 11px; font-weight: 800">60 giây, dọn càng nhiều càng tốt</span></button>
+</div>
+<sc-if value="{{canResume}}" hint-placeholder-val="{{ false }}"><button onClick="{{onResume}}" style="height: 44px; padding: 0 22px; border-radius: 22px; border: 3px solid #CDB2F0; background: #FFFFFF; color: #5A33C2; font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer">Chơi tiếp ván đang dở</button></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{confOn}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 25"><sc-for list="{{confetti}}" as="c" hint-placeholder-count="20"><span class="fxcf" style="left: {{c.x}}px; background: {{c.color}}; animation-delay: {{c.d}}s; --dx: {{c.dx}}px"></span></sc-for></div></sc-if>
+<sc-if value="{{fwOn}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; pointer-events: none; z-index: 26; overflow: hidden"><sc-for list="{{fw}}" as="w" hint-placeholder-count="0"><div style="position: absolute; left: {{w.x}}px; top: {{w.y}}px; width: 0; height: 0"><span class="fwFlash" style="background: {{w.flash}}; animation-delay: {{w.d}}s"></span><sc-for list="{{w.ps}}" as="o" hint-placeholder-count="16"><span class="fwp" style="background: {{o.c}}; box-shadow: 0 0 6px {{o.c}}; animation-delay: {{w.d}}s; --dx: {{o.dx}}px; --dy: {{o.dy}}px"></span></sc-for></div></sc-for></div></sc-if>
+</div>
+</template>
+<script type="text/plain" id="dc-logic">
+class Component extends DCLogic {
+sfx(name, v) {
+if (this.state && this.state.mute) return;
+try {
+const AC = window.AudioContext || window.webkitAudioContext;
+if (!AC) return;
+this.ac = this.ac || new AC();
+const ac = this.ac, t = ac.currentTime;
+if (ac.state === 'suspended') ac.resume();
+const out = ac.createGain(); out.gain.value = 0.35 * (v || 1); out.connect(ac.destination);
+const tone = (type, f0, f1, dur, vol, delay) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; const s = t + (delay || 0); o.frequency.setValueAtTime(f0, s); o.frequency.exponentialRampToValueAtTime(Math.max(30, f1), s + dur); g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(vol || 0.5, s + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, s + dur); o.connect(g); g.connect(out); o.start(s); o.stop(s + dur + 0.02); };
+const noise = (dur, ftype, f0, f1, vol, delay) => { const len = Math.floor(ac.sampleRate * dur), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; const src = ac.createBufferSource(); src.buffer = b; const f = ac.createBiquadFilter(); f.type = ftype; const s = t + (delay || 0); f.frequency.setValueAtTime(f0, s); f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), s + dur); const g = ac.createGain(); g.gain.setValueAtTime(vol || 0.4, s); g.gain.exponentialRampToValueAtTime(0.0001, s + dur); src.connect(f); f.connect(g); g.connect(out); src.start(s); src.stop(s + dur); };
+const S = {
+pop: () => tone('sine', 520, 180, 0.18, 0.6),
+squish: () => { tone('sine', 300, 90, 0.35, 0.6); noise(0.2, 'lowpass', 900, 200, 0.15); },
+boing: () => { tone('sine', 220, 660, 0.12, 0.5); tone('sine', 660, 260, 0.35, 0.4, 0.12); },
+crunch: () => { for (let i = 0; i < 4; i++) noise(0.05, 'bandpass', 2600 - i * 300, 1500, 0.5, i * 0.06); },
+whoosh: () => noise(0.4, 'bandpass', 400, 2400, 0.35),
+coin: () => { tone('square', 988, 988, 0.08, 0.25); tone('square', 1319, 1319, 0.25, 0.25, 0.08); },
+beep: () => tone('square', 1250, 1250, 0.12, 0.3),
+tick: () => tone('square', 1800, 1700, 0.03, 0.2),
+thud: () => { tone('sine', 140, 60, 0.25, 0.7); noise(0.12, 'lowpass', 500, 100, 0.2); },
+spray: () => noise(0.25, 'highpass', 3000, 6000, 0.25),
+bubble: () => { for (let i = 0; i < 3; i++) tone('sine', 500 + Math.random() * 700, 900 + Math.random() * 600, 0.07, 0.25, i * 0.05); },
+water: () => noise(0.35, 'bandpass', 900, 600, 0.3),
+glitter: () => { for (let i = 0; i < 5; i++) tone('triangle', 1800 + Math.random() * 1600, 2400 + Math.random() * 1400, 0.12, 0.15, i * 0.05); },
+fanfare: () => { [523, 659, 784, 1047].forEach((f, i) => tone('triangle', f, f, 0.22, 0.35, i * 0.1)); },
+win: () => { [659, 784, 988, 1319].forEach((f, i) => tone('square', f, f, 0.16, 0.2, i * 0.09)); },
+lose: () => { [392, 330, 262].forEach((f, i) => tone('triangle', f, f * 0.97, 0.3, 0.3, i * 0.18)); },
+bonk: () => { tone('triangle', 900, 120, 0.25, 0.5); noise(0.08, 'bandpass', 1500, 800, 0.3); },
+gong: () => { tone('sine', 420, 400, 1.2, 0.5); tone('sine', 630, 600, 1, 0.25); },
+error: () => tone('square', 220, 160, 0.18, 0.25),
+click: () => tone('sine', 900, 700, 0.05, 0.3)
+};
+(S[name] || S.click)();
+} catch (e) {}
+}
+constructor(props) {
+super(props);
+this.uid = 100;
+this.state = Object.assign(this.newGame('endless'), { modal: 'help', started: false });
+}
+componentDidMount() { this.clock = setInterval(() => this.tick(), 100); }
+componentWillUnmount() { clearInterval(this.clock); (this.tm || []).forEach(clearTimeout); }
+tick() {
+const st = this.state;
+if (st.modal || st.over || st.ad) return;
+if (st.frozen > 0) { this.setState({ frozen: Math.max(0, st.frozen - 0.1) }); return; }
+if (st.mode === 'timed') { const tl = Math.max(0, st.timeLeft - 0.1); if (tl <= 0) { this.sfx('win'); this.setState({ timeLeft: 0, over: 'time', modal: 'end' }); return; } this.setState({ timeLeft: tl }); }
+const t = st.dropT - 0.1;
+if (t <= 0) { this.dropTray(); return; }
+const hop = Math.ceil(t) !== Math.ceil(st.dropT) && t > 0.9 && Math.random() < 0.6;
+this.setState({ dropT: t, holdCol: hop ? Math.floor(Math.random() * 3) : st.holdCol });
+}
+later(f, ms) { this.tm = this.tm || []; this.tm.push(setTimeout(f, ms)); }
+types() { return [{ name: 'Cam', color: '#FF8A4B' }, { name: 'Matcha', color: '#9AD86A' }, { name: 'Việt quất', color: '#4FA3FF' }, { name: 'Dâu', color: '#FF6FA8' }]; }
+shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+refill(bag) { const tri = []; for (let t = 0; t < 4; t++) tri.push(t, t, t); return bag.concat(this.shuffle(tri)); }
+take(bag, n) {
+let b = bag.length < n + 3 ? this.refill(bag) : bag.slice();
+const out = b.splice(0, n);
+if (n === 3 && out[0] === out[1] && out[1] === out[2]) { const j = b.findIndex((x) => x !== out[0]); if (j >= 0) { const t = b[j]; b[j] = out[2]; out[2] = t; } }
+return { out: out, bag: b };
+}
+makeTray(bag, queue) {
+const hasEmpty = queue.some((q) => q.every((x) => x === null));
+if (!hasEmpty && Math.random() < 0.18) return { tray: [null, null, null], bag: bag };
+const n = Math.random() < 0.5 ? 3 : 2;
+const h = this.take(bag, n);
+const slots = h.out.slice();
+while (slots.length < 3) slots.splice(Math.floor(Math.random() * (slots.length + 1)), 0, null);
+return { tray: slots, bag: h.bag };
+}
+newGame(mode) {
+let bag = this.refill(this.refill([]));
+const cols = [[], [], []];
+const empties = this.shuffle(Array.from({ length: 27 }, (_, i) => i)).slice(0, 6);
+let k = 0;
+for (let c = 0; c < 3; c++) for (let r = 0; r < 3; r++) {
+const slots = [];
+for (let s = 0; s < 3; s++) { slots.push(empties.indexOf(k) >= 0 ? null : bag.shift()); k++; }
+if (slots[0] !== null && slots[0] === slots[1] && slots[1] === slots[2]) { const t = slots[2]; slots[2] = bag.find((x) => x !== t); bag.splice(bag.indexOf(slots[2]), 1); bag.push(t); }
+if (slots.every((x) => x === null) && cols.some((col) => col.some((t) => t.slots.every((x) => x === null)))) slots[1] = bag.shift();
+cols[c].push({ id: this.uid++, slots: slots });
+}
+let queue = [];
+for (let i = 0; i < 3; i++) { const m = this.makeTray(bag, queue); bag = m.bag; queue.push(m.tray); }
+return { mode: mode || 'endless', timeLeft: 60, queue: queue, drops: 0, falls: 0, fallIds: [], cols: cols, bag: bag, holdCol: Math.floor(Math.random() * 3), every: 4, dropT: 4, score: 0, goal: 12, drag: null, sel: null, clearing: [], fresh: -1, combo: 0, over: '', limit: 5 };
+}
+dropTray() {
+const st = this.state;
+const cols = st.cols.map((x) => x.slice());
+const isEmpty = (sl) => sl.every((x) => x === null);
+const boardEmpty = st.cols.some((col) => col.some((t) => isEmpty(t.slots)));
+let first = st.queue[0].slice(), bag0 = st.bag;
+if (isEmpty(first) && boardEmpty) { const h = this.take(bag0, 2); bag0 = h.bag; first = [h.out[0], null, h.out[1]]; }
+const tr = { id: this.uid++, slots: first };
+const rest = st.queue.slice(1);
+const m = this.makeTray(bag0, rest);
+const queue = rest.concat([m.tray]);
+cols[st.holdCol].push(tr);
+this.sfx('thud', 0.8);
+const noRoom = cols.every((col) => col.every((t) => t.slots.indexOf(null) < 0));
+const over = cols[st.holdCol].length > st.limit || noRoom ? 'lose' : '';
+if (over) this.sfx('lose');
+this.setState({ queue: queue, drops: st.drops + 1, cols: cols, bag: m.bag, holdCol: Math.floor(Math.random() * 3), every: Math.max(st.mode === 'timed' ? 2.4 : 1.5, st.every - (st.mode === 'timed' ? 0.08 : 0.12)), dropT: Math.max(st.mode === 'timed' ? 2.4 : 1.5, st.every - (st.mode === 'timed' ? 0.08 : 0.12)), fresh: tr.id, over: over, modal: over ? 'end' : st.modal });
+}
+move(fc, fr, fs, tc, tr) {
+const st = this.state;
+if (st.over) return false;
+const cols = st.cols.map((x) => x.map((t) => ({ id: t.id, slots: t.slots.slice() })));
+const from = cols[fc][fr], to = cols[tc][tr];
+if (!from || !to || from === to || st.clearing.indexOf(to.id) >= 0 || st.clearing.indexOf(from.id) >= 0) return false;
+const type = from.slots[fs];
+const slot = to.slots.indexOf(null);
+if (type === null || slot < 0) return false;
+from.slots[fs] = null; to.slots[slot] = type;
+this.setState({ landId: to.id + ':' + slot, landN: (st.landN || 0) + 1 });
+this.sfx('pop', 0.7);
+const full = to.slots.every((x) => x === type);
+this.setState({ cols: cols, sel: null, combo: full ? st.combo + 1 : 0 });
+const empties = [].concat.apply([], cols.map((col) => col.filter((t) => t.slots.every((x) => x === null))));
+if (empties.length > 1) { const extra = empties.filter((t) => t.id !== empties[0].id); const keepFrom = extra.find((t) => t.id === from.id) ? from : extra[0]; this.later(() => this.removeTray(keepFrom.id, false), 220); }
+if (full) { this.sfx('glitter'); this.later(() => this.sfx('coin', 0.7), 150); const bx = 12 + tc * 124 + 59, by = 708 - tr * 58 + 28; const ps = Array.from({ length: 10 }, (_, j) => ({ color: ['#FFD25A', '#FFFFFF', '#FF8FB8'][j % 3], dx: Math.round(Math.cos(j / 10 * 6.28) * 70), dy: Math.round(Math.sin(j / 10 * 6.28) * 50) })); const bid = this.uid++; this.setState({ clearing: st.clearing.concat([to.id]), bursts: (this.state.bursts || []).concat([{ id: bid, x: bx, y: by, ps: ps }]) }); this.later(() => this.setState({ bursts: (this.state.bursts || []).filter((u) => u.id !== bid) }), 800); this.later(() => this.removeTray(to.id, true), 450); }
+return true;
+}
+watchAd(kind) {
+if (this.state.over || this.state.ad || this.state.modal) return;
+this.setState({ ad: kind, adLeft: 3 });
+const iv = setInterval(() => {
+const n = this.state.adLeft - 1;
+if (n > 0) { this.setState({ adLeft: n }); return; }
+clearInterval(iv);
+this.setState({ ad: '' });
+this.sfx('win');
+if (kind === 'freeze') this.setState({ frozen: 6, usedFreeze: true });
+else {
+const c = this.state.cols.map((x, i) => [x.length, i]).sort((p, q) => q[0] - p[0])[0][1];
+const col = this.state.cols[c];
+const ids = col.slice(-2).map((t) => t.id);
+ids.forEach((id, j) => setTimeout(() => this.removeTray(id, false), j * 250));
+this.setState({ usedSteam: true });
+}
+}, 1000);
+}
+removeTray(id, scored) {
+const fallIds = [];
+this.state.cols.forEach((x) => { const i = x.findIndex((t) => t.id === id); if (i >= 0) x.slice(i + 1).forEach((t) => fallIds.push(t.id)); });
+const cols = this.state.cols.map((x) => x.filter((t) => t.id !== id));
+this.setState({ fallIds: fallIds, falls: this.state.falls + 1, fresh: fallIds.indexOf(this.state.fresh) >= 0 ? -1 : this.state.fresh });
+const score = this.state.score + (scored ? 1 : 0);
+this.setState({ cols: cols, score: score, best: Math.max(this.state.best || 0, score), clearing: this.state.clearing.filter((x) => x !== id) });
+}
+rootPoint(e) {
+let el = e.currentTarget;
+while (el && el.parentElement && !(el.style && el.style.width === '390px' && el.style.height === '844px')) el = el.parentElement;
+const r = el.getBoundingClientRect(), k = r.width / 390;
+return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k };
+}
+target(p) {
+const c = p.x < 132 ? 0 : p.x < 258 ? 1 : 2;
+const n = this.state.cols[c].length;
+if (!n) return null;
+let r = Math.round((708 - (p.y - 28)) / 58);
+r = Math.max(0, Math.min(n - 1, r));
+return { c: c, r: r };
+}
+renderVals() {
+const st = this.state, T = this.types();
+const trays = [];
+for (let c = 0; c < 3; c++) for (let r = 0; r < 7; r++) {
+const col = st.cols[c], t = col[r];
+if (!t) { trays.push({ has: false, x: 0, y: 0, z: 0, h: 0, cls: '', slots: [] }); continue; }
+const clearing = st.clearing.indexOf(t.id) >= 0;
+const cls = clearing ? 'clear' : (t.id === st.fresh ? (st.drops % 2 ? 'dropA' : 'dropB') : (st.fallIds.indexOf(t.id) >= 0 ? (st.falls % 2 ? 'fallA' : 'fallB') : ''));
+trays.push({
+has: true, col: c + 1, x: 12 + c * 124, y: 708 - r * 58, z: 2 + r, h: -(708 - r * 58 - 214),
+cls: cls,
+glow: !clearing && t.slots.filter((x) => x !== null).length === 2 && (() => { const v = t.slots.filter((x) => x !== null); return v[0] === v[1]; })() ? 'nearFull' : '',
+bg: clearing ? '#FFC94D' : '#F2C38A', border: clearing ? '#D9A200' : (st.sel && t.slots.indexOf(null) >= 0 ? '#3CCB9A' : '#A36A3A'),
+op: 1, locked: false,
+place: () => { if (st.sel) this.move(st.sel.c, st.sel.r, st.sel.s, c, r); },
+slots: t.slots.map((ty, s) => {
+const picked = st.sel && st.sel.c === c && st.sel.r === r && st.sel.s === s;
+const dragged = st.drag && st.drag.c === c && st.drag.r === r && st.drag.s === s;
+return ty === null ? { has: false, empty: true } : {
+has: true, empty: false, name: T[ty].name, color: T[ty].color, off: clearing || !!st.over,
+cls: picked ? 'picked' : (st.landId === t.id + ':' + s ? ((st.landN || 0) % 2 ? 'landA' : 'landB') : ''), op: dragged && st.drag.moved ? 0.25 : 1,
+down: (e) => { if (st.over || st.modal) return; const p = this.rootPoint(e); this.setState({ drag: { c: c, r: r, s: s, type: ty, x0: p.x, y0: p.y, moved: false }, dx: p.x, dy: p.y }); },
+click: () => { if (this.justDragged) { this.justDragged = false; return; } if (picked) this.setState({ sel: null }); else if (st.sel) { if (!this.move(st.sel.c, st.sel.r, st.sel.s, c, r)) this.setState({ sel: { c: c, r: r, s: s } }); } else this.setState({ sel: { c: c, r: r, s: s } }); }
+};
+})
+});
+}
+if (false) {}
+const maxH = Math.max.apply(null, st.cols.map((x) => x.length));
+return {
+onMute: () => this.setState({ mute: !this.state.mute }), muteLabel: this.state.mute ? 'Bật âm thanh' : 'Tắt âm thanh', muteIcon: this.state.mute ? 'M16 9 L22 15 M22 9 L16 15' : 'M16 8 Q19 12 16 16 M18.5 5.5 Q24 12 18.5 18.5',
+
+score: st.score, goal: st.goal,
+dropLeft: Math.ceil(st.dropT), dropColor: st.dropT <= 1.5 ? '#E8467E' : '#5A33C2', cntCls: st.dropT <= 1.5 ? 'warn' : '', dropPct: Math.round(st.dropT / st.every * 100),
+holdX: 12 + st.holdCol * 124,
+held: st.queue[0].map((ty) => ({ color: ty === null ? '#000000' : T[ty].color, op: ty === null ? 0 : 1 })),
+queue: st.queue.slice(1, 3).map((q) => ({ b: q.map((ty) => ({ c: ty === null ? 'transparent' : T[ty].color, op: ty === null ? 0 : 1 })) })),
+modeLabel: st.mode === 'timed' ? 'CÒN LẠI' : 'VÔ THỜI HẠN',
+leftMain: st.mode === 'timed' ? Math.ceil(st.timeLeft) + ' giây' : st.score + ' kệ',
+leftColor: st.mode === 'timed' && st.timeLeft <= 10 ? '#E8467E' : '#5A33C2',
+leftSub: st.mode === 'timed' ? 'Đã dọn ' + st.score + ' kệ' : 'Kỷ lục: ' + Math.max(st.best || 0, st.score) + ' kệ',
+lineY: 708 - st.limit * 58 + 54, lineLabelY: 708 - st.limit * 58 + 32, lineWarn: maxH >= st.limit ? 'warn' : '',
+trays: trays,
+confOn: st.over === 'time' && st.score > 0,
+fwOn: st.over === 'time' && st.score > 0,
+fw: Array.from({ length: 4 }, (_, b) => { const pal = ['#FFD25A', '#FF8FB8', '#7FE0FF', '#FFFFFF']; return { x: [80, 300, 190, 120, 270][b % 5], y: [200, 230, 140, 330, 320][b % 5], d: (b * 0.35).toFixed(2), flash: pal[0], ps: Array.from({ length: 16 }, (_, j) => ({ c: pal[j % pal.length], dx: Math.round(Math.cos(j / 16 * 6.28) * (70 + (j % 3) * 14)), dy: Math.round(Math.sin(j / 16 * 6.28) * (70 + (j % 3) * 14)) })) }; }),
+onSteam: () => this.watchAd('steam'), onFreeze: () => this.watchAd('freeze'),
+steamOff: !!st.usedSteam || !!st.over, freezeOff: !!st.usedFreeze || !!st.over,
+frozen: (st.frozen || 0) > 0, frozenT: Math.ceil(st.frozen || 0),
+adOn: !!st.ad, adLeft: st.adLeft || 0, adFor: st.ad === 'freeze' ? 'Đóng băng 6 giây' : 'Xửng nóng dọn 2 kệ cao nhất',
+danger: Math.max.apply(null, st.cols.map((x) => x.length)) >= st.limit && !st.over,
+errOn: (st.errN || 0) > 0 && !!st.errAt && !st.over, errCls: (st.errN || 0) % 2 ? 'wiggleA' : 'wiggleB', errX: st.errAt ? 12 + st.errAt.c * 124 : 0, errY: st.errAt ? 708 - st.errAt.r * 58 - 30 : 0,
+confetti: Array.from({ length: 20 }, (_, j) => ({ x: 10 + (j * 37) % 370, color: ['#FFD25A', '#3CCB9A', '#FF8FB8', '#7FC4F0', '#B79AF0'][j % 5], d: ((j * 7) % 10) / 12, dx: ((j % 5) - 2) * 30 })),
+bursts: st.bursts || [],
+showCombo: st.clearing.length > 0, comboText: st.combo > 1 ? 'COMBO x' + st.combo + '!' : 'Dọn sạch kệ!', comboCls: 'pop',
+dragging: !!(st.drag && st.drag.moved), dragX: (st.dx || 0) - 25, dragY: (st.dy || 0) - 30, dragColor: st.drag ? T[st.drag.type].color : '#FFFFFF',
+modal: !!st.modal, isHelp: st.modal === 'help', isEnd: st.modal === 'end',
+mTitle: st.modal === 'help' ? 'CÁCH CHƠI' : (st.over === 'time' ? 'HẾT GIỜ!' : 'VƯỢT VẠCH!'),
+endText: st.over === 'time' ? 'Hết 60 giây! Bạn dọn được ' + st.score + ' kệ bánh.' + (st.score >= 10 ? ' Xuất sắc!' : '') : (st.mode === 'timed' ? 'Chồng kệ vượt vạch trước khi hết giờ. Bạn dọn được ' + st.score + ' kệ.' : 'Chồng kệ cao quá vạch rồi. Bạn dọn được ' + st.score + ' kệ, kỷ lục ' + Math.max(st.best || 0, st.score) + ' kệ.'),
+reward: st.score * (st.mode === 'timed' ? 50 : 30),
+pickLabel: st.modal === 'help' ? 'Chọn chế độ chơi' : 'Chơi lại với chế độ',
+canResume: st.modal === 'help' && st.started && !st.over,
+onHelp: () => this.setState({ modal: 'help' }),
+onEndless: () => this.setState(Object.assign(this.newGame('endless'), { modal: '', started: true, best: st.best || 0 })),
+onTimed: () => this.setState(Object.assign(this.newGame('timed'), { modal: '', started: true, best: st.best || 0 })),
+onResume: () => this.setState({ modal: '' }),
+onMove: (e) => { if (!st.drag) return; const p = this.rootPoint(e); const moved = st.drag.moved || Math.hypot(p.x - st.drag.x0, p.y - st.drag.y0) > 8; this.setState({ dx: p.x, dy: p.y, drag: Object.assign({}, st.drag, { moved: moved }) }); },
+onUp: (e) => { if (!st.drag) return; const d = st.drag; this.setState({ drag: null }); if (!d.moved) return; this.justDragged = true; setTimeout(() => { this.justDragged = false; }, 0); const t = this.target(this.rootPoint(e)); if (!t || !this.move(d.c, d.r, d.s, t.c, t.r)) { this.sfx('error'); this.setState({ errN: (this.state.errN || 0) + 1, errAt: t ? t : null }); } }
+};
+}
+}
+</script>
+<script src="assets/preact.min.umd.js"></script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Live mở hộp – Squishy Dumpling</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.sq{transform-origin:50% 100%}
+.tapA{animation:tapA .5s ease-out}.tapB{animation:tapB .5s ease-out}
+@keyframes tapA{30%{transform:scale(1.12,.88)}60%{transform:scale(.94,1.08)}}@keyframes tapB{30%{transform:scale(1.12,.88)}60%{transform:scale(.94,1.08)}}
+.throwA{animation:throwA 1.2s ease-in-out}.throwB{animation:throwB 1.2s ease-in-out}
+@keyframes throwA{35%{transform:translateY(-150px) scale(2.3) rotate(12deg)}50%{transform:translateY(-150px) scale(2.8,2.1)}70%{transform:translateY(-60px) scale(1.6,1.7)}}@keyframes throwB{35%{transform:translateY(-150px) scale(2.3) rotate(12deg)}50%{transform:translateY(-150px) scale(2.8,2.1)}70%{transform:translateY(-60px) scale(1.6,1.7)}}
+.stretchA{animation:stretchA .9s ease-out}.stretchB{animation:stretchB .9s ease-out}
+@keyframes stretchA{35%{transform:scale(1.7,.68)}60%{transform:scale(.85,1.15)}80%{transform:scale(1.06,.96)}}@keyframes stretchB{35%{transform:scale(1.7,.68)}60%{transform:scale(.85,1.15)}80%{transform:scale(1.06,.96)}}
+.squeezeA{animation:squeezeA 1.4s ease-out}.squeezeB{animation:squeezeB 1.4s ease-out}
+@keyframes squeezeA{12%{transform:scale(1.3,.52)}30%{transform:scale(1.3,.52)}}@keyframes squeezeB{12%{transform:scale(1.3,.52)}30%{transform:scale(1.3,.52)}}
+.shake{animation:shake .12s linear infinite alternate}
+@keyframes shake{from{transform:rotate(-6deg) translateX(-4px)}to{transform:rotate(6deg) translateX(4px)}}
+.wiggleA{animation:wiggleA .6s ease-out}.wiggleB{animation:wiggleB .6s ease-out}@keyframes wiggleA{0%{transform:translateY(8px) scale(.7);opacity:0}25%{transform:rotate(-6deg) scale(1.1);opacity:1}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}100%{transform:none}}@keyframes wiggleB{0%{transform:translateY(8px) scale(.7);opacity:0}25%{transform:rotate(-6deg) scale(1.1);opacity:1}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}100%{transform:none}}
+.receipt{animation:receipt 1s ease-out both;transform-origin:50% 0}@keyframes receipt{from{transform:scaleY(0)}}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.rays{animation:rays 6s linear infinite}
+@keyframes rays{to{transform:rotate(360deg)}}
+.plusA{animation:plusA .9s ease-out forwards}.plusB{animation:plusB .9s ease-out forwards}
+@keyframes plusA{from{transform:translateY(10px);opacity:0}20%{opacity:1}to{transform:translateY(-50px);opacity:0}}@keyframes plusB{from{transform:translateY(10px);opacity:0}20%{opacity:1}to{transform:translateY(-50px);opacity:0}}
+button:disabled{opacity:.45}
+.nightGlow{filter:drop-shadow(0 0 16px #FFF3A8) drop-shadow(0 0 34px #C9A8FF)}
+.catRun{animation:catRun 3.6s linear forwards}@keyframes catRun{from{transform:translateX(420px)}to{transform:translateX(-220px)}}
+.hop{animation:hop .3s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-10px)}}
+.raid{animation:raid .6s ease-in-out infinite alternate}@keyframes raid{to{box-shadow:0 0 0 8px rgba(155,89,230,.45)}}
+.liftUp{animation:liftUp .6s ease-out forwards}@keyframes liftUp{from{transform:translateY(240px) scale(.8)}60%{transform:translateY(0) scale(1.15)}to{transform:translateY(-10px) scale(1);opacity:0}}
+.lineIn{animation:lineIn .3s ease-out both}@keyframes lineIn{from{transform:translateX(-30px);opacity:0}}
+.beepFlash{animation:beepFlash .4s ease-out}@keyframes beepFlash{40%{transform:scaleY(3)}}
+.beam{animation:beam .6s ease-in-out infinite alternate}@keyframes beam{from{transform:translateY(0)}to{transform:translateY(70px)}}
+.bounceIn{animation:bounceIn .35s cubic-bezier(.3,1.6,.5,1) both}@keyframes bounceIn{from{transform:translateY(-30px) scale(.5);opacity:0}}
+.ring{stroke-dasharray:326.7;animation:ring 10s linear forwards}
+@keyframes ring{0%{stroke-dashoffset:0;stroke:#3CCB9A}50%{stroke:#F5B731}75%{stroke:#FF4F7B}100%{stroke-dashoffset:326.7;stroke:#FF4F7B}}
+.fall{animation:fall 10s linear forwards}@keyframes fall{from{transform:translate(200px,-112px)}to{transform:translate(200px,844px)}}
+.sway{animation:sway 2.5s ease-in-out infinite alternate}@keyframes sway{from{transform:translateX(-140px)}to{transform:translateX(60px)}}
+.bob{animation:bob 1.2s ease-in-out infinite}@keyframes bob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.spinB{transform-box:fill-box;transform-origin:center;animation:orbit .25s linear infinite}
+.smash{animation:smash .7s cubic-bezier(.6,0,.9,.4) forwards}@keyframes smash{0%{transform:translateY(-260px) rotate(-15deg);opacity:0}40%{transform:translateY(-300px) rotate(-25deg);opacity:1}85%{transform:translateY(0) rotate(0)}93%{transform:translateY(-14px)}100%{transform:translateY(0)}}
+.slideL{animation:slideL .6s cubic-bezier(.3,1.4,.5,1) both}@keyframes slideL{from{transform:translateX(-220px)}}
+.slideR{animation:slideR .5s cubic-bezier(.3,1.4,.5,1) both}@keyframes slideR{from{transform:translateX(220px)}}
+.away{animation:away .5s ease-in forwards}@keyframes away{to{transform:translate(160px,-420px) rotate(70deg);opacity:0}}
+.awayL{animation:awayL .5s ease-in forwards}@keyframes awayL{to{transform:translateX(-260px);opacity:0}}
+.awayR{animation:awayR .5s ease-in forwards}@keyframes awayR{to{transform:translate(260px,-120px) rotate(30deg);opacity:0}}
+.pumping{animation:pumping .22s ease-in-out infinite alternate}@keyframes pumping{to{transform:translateY(12px) scaleY(.92)}}
+.tickle{transform-origin:20% 80%;animation:tickle .16s ease-in-out infinite alternate}@keyframes tickle{from{transform:rotate(-16deg) translate(-8px,0)}to{transform:rotate(16deg) translate(8px,5px)}}
+.squash{transform-origin:50% 100%;animation:squash .12s ease-out forwards}@keyframes squash{to{transform:scale(1.4,.36)}}
+.boing{transform-origin:50% 100%;animation:boing 1s cubic-bezier(.3,1.7,.5,1) forwards}@keyframes boing{from{transform:scale(1.4,.36)}to{transform:scale(1,1)}}
+.vibrate{animation:vibrate .05s linear infinite alternate}@keyframes vibrate{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+.blow{animation:blow .8s ease-in forwards}@keyframes blow{to{transform:translate(430px,-70px) rotate(55deg)}}
+.comeback{animation:comeback 1s cubic-bezier(.3,1.5,.5,1) both}@keyframes comeback{from{transform:translate(-430px,-50px) rotate(-45deg)}}
+.inflate{transform-origin:50% 100%;animation:inflate 1.2s ease-out forwards}@keyframes inflate{to{transform:scale(1.55)}}
+.deflate{transform-origin:50% 60%;animation:deflate 1.5s ease-in-out forwards}@keyframes deflate{0%{transform:scale(1.55)}20%{transform:translate(-110px,-200px) rotate(-200deg) scale(1.3)}45%{transform:translate(100px,-250px) rotate(100deg) scale(1.1)}70%{transform:translate(-60px,-80px) rotate(300deg) scale(1)}100%{transform:translate(0,0) rotate(360deg) scale(1)}}
+.giggle{animation:giggle .12s ease-in-out infinite alternate}@keyframes giggle{to{transform:translateY(-7px) scaleY(.95)}}
+.wobble{transform-origin:50% 100%;animation:wobble .5s ease-in-out infinite alternate}@keyframes wobble{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.orbit{animation:orbit 1s linear infinite}@keyframes orbit{to{transform:rotate(360deg)}}
+.quake{animation:quake .35s linear}@keyframes quake{20%{transform:translate(-8px,5px)}40%{transform:translate(7px,-6px)}60%{transform:translate(-5px,3px)}80%{transform:translate(4px,-2px)}}
+.burst{animation:burst .5s ease-out forwards}@keyframes burst{from{transform:scale(.2);opacity:1}to{transform:scale(1.4);opacity:0}}
+.wind{animation:wind .35s linear infinite}@keyframes wind{from{transform:translateX(-60px);opacity:.9}to{transform:translateX(140px);opacity:0}}
+.rise{animation:rise 1.8s ease-out both}@keyframes rise{from{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}to{transform:translateY(-420px) scale(1.2);opacity:0}}
+.fxbp{position:absolute;width:10px;height:10px;border-radius:50%;pointer-events:none;animation:fxbp .7s ease-out forwards}@keyframes fxbp{from{transform:translate(0,0) scale(.5);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}
+.fxcf{position:absolute;top:-24px;width:9px;height:14px;border-radius:3px;pointer-events:none;animation:fxcf 2.2s ease-in forwards}@keyframes fxcf{to{transform:translate(var(--dx),900px) rotate(760deg)}}
+.fxA{animation:fxA .7s ease-out forwards}.fxB{animation:fxB .7s ease-out forwards}@keyframes fxA{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}@keyframes fxB{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+.fxCoin{position:absolute;pointer-events:none;animation:fxCoin .9s cubic-bezier(.5,0,.6,1) forwards}@keyframes fxCoin{from{transform:translate(0,0) scale(.7);opacity:0}15%{opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1);opacity:.2}}
+.holdRing{animation:holdRing 1.2s linear forwards}@keyframes holdRing{from{stroke-dashoffset:276}to{stroke-dashoffset:0}}
+.rareZoom{transform:scale(1.28);transition:transform .9s cubic-bezier(.3,1,.4,1)}
+.dimIn{animation:dimIn .5s ease-out forwards}@keyframes dimIn{from{opacity:0}}
+.fwp{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;opacity:0;animation:fwp 1.1s cubic-bezier(.1,.7,.3,1) forwards}@keyframes fwp{0%{transform:translate(0,0) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 40px)) scale(.9);opacity:0}}
+.fwFlash{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;pointer-events:none;opacity:0;animation:fwFlash .5s ease-out forwards}@keyframes fwFlash{0%{transform:scale(.2);opacity:1}100%{transform:scale(2.4);opacity:0}}
+.aura{animation:aura 1.6s ease-in-out infinite alternate}@keyframes aura{from{transform:scale(.9);opacity:.55}to{transform:scale(1.12);opacity:1}}
+</style>
+
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #2B2135; }
+#dc-stage { position: absolute; width: 390px; height: 844px; transform-origin: 0 0; box-shadow: 0 20px 60px rgba(0,0,0,0.35); border-radius: 24px; overflow: hidden; }
+</style>
+</head>
+<body>
+<div id="dc-stage" data-w="390" data-h="844"><div id="dc-root"></div></div>
+<template id="dc-template">
+
+<div class="{{quake}}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: linear-gradient(165deg, #FCD3E8 0%, #E3D3FB 50%, #C9E8F8 100%); font-family: 'Nunito', sans-serif; color: #3B2A4A">
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+<symbol id="bun" viewBox="0 0 200 170"><path d="M100 38 C150 38 188 72 188 112 C188 150 150 162 100 162 C50 162 12 150 12 112 C12 72 50 38 100 38 Z" fill="currentColor" stroke="rgba(70,20,50,0.28)" stroke-width="5"></path><path d="M82 44 C84 20 116 20 118 44 Z" fill="currentColor" stroke="rgba(70,20,50,0.28)" stroke-width="4"></path><path d="M100 26 L100 50 M90 30 L86 52 M110 30 L114 52" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round"></path><ellipse cx="58" cy="78" rx="18" ry="9" fill="#FFFFFF" opacity="0.6" transform="rotate(-30 58 78)"></ellipse></symbol>
+<symbol id="face" viewBox="0 0 200 170"><circle cx="74" cy="108" r="11" fill="#3A1A1A"></circle><circle cx="126" cy="108" r="11" fill="#3A1A1A"></circle><circle cx="70" cy="104" r="4" fill="#FFFFFF"></circle><circle cx="122" cy="104" r="4" fill="#FFFFFF"></circle><path d="M90 128 Q100 138 110 128" stroke="#3A1A1A" stroke-width="4" fill="none" stroke-linecap="round"></path><ellipse cx="56" cy="128" rx="11" ry="6" fill="#FF9EB5" opacity="0.8"></ellipse><ellipse cx="144" cy="128" rx="11" ry="6" fill="#FF9EB5" opacity="0.8"></ellipse></symbol>
+<symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FFC83D" stroke="#E09A00" stroke-width="2"></circle><path d="M8 14 L9 9 L12 12 L15 9 L16 14 Z" fill="#E09A00"></path></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 C5 15 2 12 2 8 A5 5 0 0 1 12 6 A5 5 0 0 1 22 8 C22 12 19 15 12 21 Z" fill="#FF4F7B"></path></symbol>
+<radialGradient id="gBub" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"></stop><stop offset="0.6" stop-color="#E9DDFF" stop-opacity="0.6"></stop><stop offset="1" stop-color="#A9D8F5" stop-opacity="0.6"></stop></radialGradient>
+<symbol id="bub" viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="url(#gBub)" stroke="#FFFFFF" stroke-width="2.5"></circle><ellipse cx="44" cy="40" rx="11" ry="6" fill="#FFFFFF" opacity="0.9" transform="rotate(-35 44 40)"></ellipse></symbol>
+<symbol id="adb" viewBox="0 0 120 120"><circle cx="97" cy="97" r="13" fill="#FF6FA0" stroke="#FFFFFF" stroke-width="3"></circle><path d="M93 90 L104 97 L93 104 Z" fill="#FFFFFF"></path></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 1 L15 9 L23 12 L15 15 L12 23 L9 15 L1 12 L9 9 Z" fill="#FFC83D" stroke="#E09A00" stroke-width="1.5"></path></symbol>
+<symbol id="ham" viewBox="0 0 100 100"><g transform="rotate(-28 50 50)"><rect x="44" y="40" width="12" height="54" rx="6" fill="#FFD25A" stroke="#D9A200" stroke-width="3"></rect><rect x="16" y="16" width="68" height="32" rx="15" fill="#FF8FB8" stroke="#E2578E" stroke-width="3"></rect><rect x="10" y="19" width="12" height="26" rx="6" fill="#FFE27A" stroke="#D9A200" stroke-width="3"></rect><rect x="78" y="19" width="12" height="26" rx="6" fill="#FFE27A" stroke="#D9A200" stroke-width="3"></rect></g></symbol>
+<symbol id="pan" viewBox="0 0 100 100"><rect x="62" y="44" width="34" height="12" rx="6" fill="#FF8FB8" stroke="#E2578E" stroke-width="3"></rect><circle cx="38" cy="50" r="30" fill="#5E5C72" stroke="#3B3A4C" stroke-width="4"></circle><circle cx="38" cy="50" r="21" fill="#8A88A3"></circle><path d="M22 40 Q28 30 40 28" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"></path></symbol>
+<symbol id="fan" viewBox="0 0 100 100"><rect x="46" y="62" width="8" height="24" rx="3" fill="#9FDCC8"></rect><ellipse cx="50" cy="88" rx="22" ry="7" fill="#3CCB9A"></ellipse><circle cx="50" cy="40" r="32" fill="#E8FFF6" stroke="#3CCB9A" stroke-width="4"></circle><g class="spinB"><ellipse cx="50" cy="26" rx="8" ry="14" fill="#7FE0C0"></ellipse><ellipse cx="50" cy="26" rx="8" ry="14" fill="#7FE0C0" transform="rotate(120 50 40)"></ellipse><ellipse cx="50" cy="26" rx="8" ry="14" fill="#7FE0C0" transform="rotate(240 50 40)"></ellipse></g><circle cx="50" cy="40" r="6" fill="#3CCB9A"></circle></symbol>
+<symbol id="pump" viewBox="0 0 100 100"><rect x="30" y="6" width="40" height="9" rx="4" fill="#FFD25A" stroke="#D9A200" stroke-width="2"></rect><rect x="47" y="12" width="6" height="22" fill="#1C72AD"></rect><rect x="32" y="30" width="34" height="54" rx="9" fill="#8FD0F5" stroke="#1C72AD" stroke-width="3"></rect><path d="M66 72 C80 74 84 60 94 56" stroke="#FF8FB8" stroke-width="6" fill="none" stroke-linecap="round"></path></symbol>
+<symbol id="fea" viewBox="0 0 100 100"><path d="M82 10 C40 18 18 50 20 88 C46 72 72 46 82 10 Z" fill="#FFB8D6" stroke="#E2578E" stroke-width="3"></path><path d="M80 14 L22 86" stroke="#E2578E" stroke-width="2.5" stroke-linecap="round"></path></symbol>
+<symbol id="cat" viewBox="0 0 160 110"><path d="M20 70 C10 40 40 30 50 50 L110 50 C130 50 140 70 136 90 L30 92 C22 90 18 82 20 70 Z" fill="#F2A65A" stroke="#B3611A" stroke-width="4"></path><path d="M136 70 C152 60 156 40 148 30" stroke="#B3611A" stroke-width="8" fill="none" stroke-linecap="round"></path><circle cx="40" cy="52" r="26" fill="#F2A65A" stroke="#B3611A" stroke-width="4"></circle><path d="M20 36 L18 14 L36 28 Z M60 36 L62 14 L44 28 Z" fill="#F2A65A" stroke="#B3611A" stroke-width="4" stroke-linejoin="round"></path><circle cx="31" cy="50" r="4" fill="#3A1A1A"></circle><circle cx="49" cy="50" r="4" fill="#3A1A1A"></circle><path d="M36 60 Q40 64 44 60" stroke="#3A1A1A" stroke-width="2.5" fill="none"></path><path d="M60 90 L60 104 M80 90 L80 104 M104 90 L104 104 M122 90 L122 104" stroke="#B3611A" stroke-width="7" stroke-linecap="round"></path></symbol>
+<symbol id="lily" viewBox="0 0 100 100"><path d="M14 56 C10 16 90 16 86 56 L90 96 L10 96 Z" fill="#9B59E6"></path><circle cx="50" cy="56" r="32" fill="#FFE3D3"></circle><path d="M18 52 C22 22 78 22 82 52 C70 38 30 38 18 52 Z" fill="#9B59E6"></path><rect x="24" y="22" width="52" height="12" rx="6" fill="#3B2A4A"></rect><path d="M34 58 Q40 54 46 58 M54 58 Q60 54 66 58" stroke="#3A1A1A" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M44 72 Q52 76 58 70" stroke="#C9506E" stroke-width="3" fill="none" stroke-linecap="round"></path><ellipse cx="30" cy="68" rx="6" ry="3.5" fill="#FFB3C6"></ellipse><ellipse cx="70" cy="68" rx="6" ry="3.5" fill="#FFB3C6"></ellipse></symbol>
+<symbol id="crown" viewBox="0 0 100 100"><circle cx="50" cy="60" r="32" fill="#FFE3D3"></circle><path d="M22 52 C24 20 76 20 78 52 C66 40 34 40 22 52 Z" fill="#A9D8F5"></path><path d="M30 26 L36 6 L50 20 L64 6 L70 26 Z" fill="#FFD25A" stroke="#D9A200" stroke-width="3" stroke-linejoin="round"></path><circle cx="40" cy="60" r="4" fill="#3A1A1A"></circle><circle cx="60" cy="60" r="4" fill="#3A1A1A"></circle><path d="M44 72 Q50 77 56 72" stroke="#3A1A1A" stroke-width="3" fill="none" stroke-linecap="round"></path></symbol>
+<symbol id="bulb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#2B2135"></circle><path d="M50 18 C32 18 24 34 30 48 C34 56 40 60 40 70 L60 70 C60 60 66 56 70 48 C76 34 68 18 50 18 Z" fill="#FFF3A8" stroke="#D9A200" stroke-width="3"></path><rect x="40" y="72" width="20" height="10" rx="3" fill="#8A88A3"></rect></symbol>
+<symbol id="chatb" viewBox="0 0 100 100"><path d="M12 20 C12 12 18 8 26 8 L74 8 C82 8 88 12 88 20 L88 58 C88 66 82 70 74 70 L40 70 L22 88 L24 70 C16 70 12 66 12 58 Z" fill="#7552E0"></path><text x="50" y="50" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF" font-family="Nunito, sans-serif">50!</text></symbol>
+<symbol id="band" viewBox="0 0 100 100"><rect x="14" y="36" width="72" height="28" rx="14" fill="#FFE3C4" stroke="#D9A46A" stroke-width="3" transform="rotate(-25 50 50)"></rect><rect x="38" y="40" width="24" height="20" rx="4" fill="#F7C99A" transform="rotate(-25 50 50)"></rect></symbol>
+<symbol id="dbl" viewBox="0 0 100 100"><rect x="12" y="34" width="76" height="58" rx="10" fill="#B79AF0" stroke="#6A3FC9" stroke-width="4"></rect><rect x="6" y="22" width="88" height="18" rx="7" fill="#FF8FB8" stroke="#6A3FC9" stroke-width="4"></rect><text x="50" y="78" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF" font-family="Nunito, sans-serif">x2</text></symbol>
+<symbol id="box" viewBox="0 0 100 100"><rect x="12" y="34" width="76" height="58" rx="10" fill="currentColor" stroke="#6A3FC9" stroke-width="4"></rect><rect x="6" y="22" width="88" height="18" rx="7" fill="#FF8FB8" stroke="#6A3FC9" stroke-width="4"></rect><path d="M50 22 L50 92" stroke="#6A3FC9" stroke-width="4"></path><path d="M50 22 C38 6 26 14 36 22 M50 22 C62 6 74 14 64 22" stroke="#6A3FC9" stroke-width="4" fill="#FFD25A"></path></symbol>
+</defs></svg>
+
+<div style="position: absolute; top: 18px; left: 16px; right: 16px; display: flex; align-items: center; gap: 8px">
+<a href="index.html" style="display: flex; align-items: center; height: 36px; padding: 0 10px; border-radius: 18px; background: #FFFFFF; font-size: 13px; font-weight: 900; color: #5A33C2; white-space: nowrap; flex-shrink: 0">‹ Sảnh</a>
+<button onClick="{{onMute}}" aria-label="{{muteLabel}}" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #FFFFFF; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z" fill="#5A33C2"></path><path d="{{muteIcon}}" stroke="#5A33C2" stroke-width="2.2" fill="none" stroke-linecap="round"></path></svg></button>
+<span style="background: #E8467E; color: #FFFFFF; font-size: 12px; font-weight: 900; padding: 3px 9px; border-radius: 8px">LIVE</span>
+<span style="font-size: 12px; font-weight: 800; flex-grow: 1; white-space: nowrap; overflow: hidden">{{viewers}} xem</span>
+<button onClick="{{onPanel}}" style="white-space: nowrap; flex-shrink: 0; height: 36px; padding: 0 10px; border-radius: 18px; border: 0; background: #3B2A4A; color: #FFD25A; font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer">Sự kiện</button>
+<div style="display: flex; align-items: center; gap: 6px; background: #FFF3E0; border: 3px solid #F2B880; border-radius: 20px; padding: 3px 12px 3px 6px"><svg width="20" height="20" aria-hidden="true"><use href="#coin"></use></svg><span style="font-size: 15px; font-weight: 900; color: #A0521F">{{coins}}</span></div>
+</div>
+
+<div style="position: absolute; top: 74px; left: 16px; right: 16px; background: #FFF8EE; border: 3px dashed #CDB2F0; border-radius: 22px; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column">
+<span style="font-size: 12px; font-weight: 800; color: #6E5A7E">Viewer yêu cầu</span>
+<span style="font-size: 17px; font-weight: 900; color: #5A3A2A">{{reqLabel}}</span>
+</div>
+<span style="font-size: 16px; font-weight: 900; color: {{reqColor}}">{{reqStatus}}</span>
+</div>
+
+<sc-if value="{{rareDim}}" hint-placeholder-val="{{ false }}"><div class="dimIn" style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, rgba(30,15,50,0.1) 0 90px, rgba(30,15,50,0.82) 230px); pointer-events: none"></div></sc-if>
+<div class="{{stageZoom}}" style="position: absolute; top: 150px; left: 0; right: 0; height: 400px; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{showRays}}" hint-placeholder-val="{{ false }}">
+<svg class="rays" style="position: absolute" width="380" height="380" viewBox="0 0 200 200" aria-hidden="true"><g fill="{{rayColor}}" opacity="0.45"><path d="M100 100 L92 0 L108 0 Z"></path><path d="M100 100 L92 0 L108 0 Z" transform="rotate(45 100 100)"></path><path d="M100 100 L92 0 L108 0 Z" transform="rotate(90 100 100)"></path><path d="M100 100 L92 0 L108 0 Z" transform="rotate(135 100 100)"></path><path d="M100 100 L92 0 L108 0 Z" transform="rotate(180 100 100)"></path><path d="M100 100 L92 0 L108 0 Z" transform="rotate(225 100 100)"></path><path d="M100 100 L92 0 L108 0 Z" transform="rotate(270 100 100)"></path><path d="M100 100 L92 0 L108 0 Z" transform="rotate(315 100 100)"></path></g></svg>
+</sc-if>
+
+<sc-if value="{{showBox}}" hint-placeholder-val="{{ true }}">
+<div class="{{boxClass}}" style="filter: drop-shadow(0 0 {{glow}}px {{glowColor}}); color: {{boxColor}}">
+<svg width="190" height="190" viewBox="0 0 100 100" role="img" aria-label="Hộp bí ẩn"><rect x="12" y="34" width="76" height="58" rx="10" fill="currentColor" stroke="#6A3FC9" stroke-width="4"></rect><rect x="6" y="22" width="88" height="18" rx="7" fill="#FF8FB8" stroke="#6A3FC9" stroke-width="4"></rect><path d="M50 22 L50 92" stroke="#6A3FC9" stroke-width="4"></path><path d="M50 22 C38 6 26 14 36 22 M50 22 C62 6 74 14 64 22" stroke="#6A3FC9" stroke-width="4" fill="#FFD25A"></path><text x="50" y="74" text-anchor="middle" font-size="26" font-weight="900" fill="#FFFFFF" font-family="Nunito, sans-serif">?</text></svg>
+</div>
+</sc-if>
+
+<sc-if value="{{showSquishy}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative">
+<div class="{{glowCls}}" style="position: relative">
+<div class="aura" style="position: absolute; left: -40px; right: -40px; top: -30px; bottom: -20px; border-radius: 50%; background: radial-gradient(circle, {{auraColor}} 0%, transparent 65%); pointer-events: none"></div>
+<div class="{{dumpClass}}">
+<div class="{{wobbleClass}}">
+<div class="sq" style="transform: {{holdTf}}; transition: transform {{holdDur}}s {{holdEase}}">
+<div class="sq {{actClass}}" style="animation-duration: {{dur}}s">
+<svg width="220" height="187" viewBox="0 0 200 170" style="color: {{color}}" role="img" aria-label="{{name}}">
+<use href="#bun"></use>
+<g opacity="{{opJelly}}"><ellipse cx="140" cy="70" rx="10" ry="5" fill="#FFFFFF" opacity="0.8"></ellipse><circle cx="120" cy="140" r="5" fill="#FFFFFF" opacity="0.5"></circle><circle cx="80" cy="146" r="3" fill="#FFFFFF" opacity="0.5"></circle></g>
+<g opacity="{{opSugar}}" fill="#FFFFFF"><circle cx="60" cy="60" r="3"></circle><circle cx="90" cy="52" r="2.5"></circle><circle cx="130" cy="58" r="3"></circle><circle cx="160" cy="84" r="2.5"></circle><circle cx="40" cy="92" r="2.5"></circle><circle cx="110" cy="70" r="2"></circle><circle cx="150" cy="140" r="3"></circle><circle cx="50" cy="140" r="3"></circle></g>
+<g opacity="{{opGlitter}}" fill="#FFF3A8"><path d="M60 70 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z"></path><path d="M150 80 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z"></path><path d="M110 140 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z"></path><circle cx="40" cy="120" r="2.5"></circle><circle cx="165" cy="125" r="2.5"></circle><circle cx="95" cy="58" r="2"></circle></g>
+<g opacity="{{opHappy}}"><use href="#face"></use></g>
+<path opacity="{{opTear}}" d="M122 64 L134 76 L124 86 L138 98" stroke="#7A2A3A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<g opacity="{{opBand}}" transform="rotate(40 130 82)"><rect x="104" y="72" width="54" height="20" rx="10" fill="#FFE3C4" stroke="#D9A46A" stroke-width="2.5"></rect><rect x="122" y="75" width="18" height="14" rx="3" fill="#F7C99A"></rect><circle cx="112" cy="82" r="1.8" fill="#D9A46A"></circle><circle cx="150" cy="82" r="1.8" fill="#D9A46A"></circle></g>
+<path opacity="{{opFlat}}" d="M60 96 L82 118 M82 96 L60 118 M118 96 L140 118 M140 96 L118 118 M86 138 L114 138" stroke="#3A1A1A" stroke-width="7" stroke-linecap="round"></path>
+<g opacity="{{opDizzy}}"><path d="M72 108 m-12 0 a12 12 0 1 1 12 12 a8 8 0 1 1 -8 -8 a4 4 0 1 1 4 4 M128 108 m-12 0 a12 12 0 1 1 12 12 a8 8 0 1 1 -8 -8 a4 4 0 1 1 4 4" stroke="#3A1A1A" stroke-width="4" fill="none" stroke-linecap="round"></path><path d="M84 134 Q100 146 116 134" stroke="#3A1A1A" stroke-width="4" fill="none"></path><ellipse cx="106" cy="143" rx="7" ry="5" fill="#FF8FB8"></ellipse></g>
+<g opacity="{{opShock}}"><circle cx="72" cy="106" r="16" fill="#FFFFFF" stroke="#3A1A1A" stroke-width="3"></circle><circle cx="128" cy="106" r="16" fill="#FFFFFF" stroke="#3A1A1A" stroke-width="3"></circle><circle cx="72" cy="106" r="5" fill="#3A1A1A"></circle><circle cx="128" cy="106" r="5" fill="#3A1A1A"></circle><ellipse cx="100" cy="140" rx="9" ry="12" fill="#3A1A1A"></ellipse></g>
+<g opacity="{{opLaugh}}"><path d="M58 112 Q72 94 86 112 M114 112 Q128 94 142 112" stroke="#3A1A1A" stroke-width="6" fill="none" stroke-linecap="round"></path><path d="M80 128 Q100 160 120 128 Z" fill="#3A1A1A"></path><ellipse cx="48" cy="120" rx="5" ry="9" fill="#8FD0F5"></ellipse><ellipse cx="152" cy="120" rx="5" ry="9" fill="#8FD0F5"></ellipse></g>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<sc-if value="{{showStars}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: -14px; left: 50px; width: 120px; height: 120px; transform: scaleY(0.3)"><div class="orbit" style="position: relative; width: 120px; height: 120px">
+<svg style="position: absolute; top: -12px; left: 48px" width="24" height="24" aria-hidden="true"><use href="#star"></use></svg>
+<svg style="position: absolute; top: 84px; left: -2px" width="24" height="24" aria-hidden="true"><use href="#star"></use></svg>
+<svg style="position: absolute; top: 84px; left: 98px" width="24" height="24" aria-hidden="true"><use href="#star"></use></svg>
+</div></div>
+</sc-if>
+</div>
+<span class="pop" style="display: flex; align-items: center; gap: 8px; background: {{rarBg}}; border: 3px solid {{rarBorder}}; border-radius: 16px; padding: 5px 14px; font-size: 15px; font-weight: 900; color: {{rarFg}}">{{rarity}} · {{name}}</span>
+<span style="font-size: 13px; font-weight: 800; color: #5E4C6C">Chất liệu: {{material}}</span>
+<sc-if value="{{showPlus}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; top: 90px; width: 0; height: 0; pointer-events: none"><sc-for list="{{hb}}" as="h" hint-placeholder-count="6"><svg class="{{h.cls}}" style="position: absolute; left: -9px; top: -9px; --dx: {{h.dx}}px; --dy: {{h.dy}}px" width="18" height="18" aria-hidden="true"><use href="#heart"></use></svg></sc-for></div>
+</sc-if>
+<sc-if value="{{showPlus}}" hint-placeholder-val="{{ false }}">
+<span class="{{plusClass}}" style="position: absolute; top: 10px; right: -40px; display: flex; align-items: center; gap: 4px; font-size: 20px; font-weight: 900; color: #D6336C"><svg width="22" height="22" aria-hidden="true"><use href="#heart"></use></svg>+{{plus}}</span>
+</sc-if>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{buffOn}}" hint-placeholder-val="{{ false }}">
+<span class="pop" style="position: absolute; top: 146px; left: 16px; display: flex; align-items: center; gap: 5px; background: #FFFFFF; border: 3px solid #FF7FA8; border-radius: 16px; padding: 4px 12px; font-size: 14px; font-weight: 900; color: #B0305F; z-index: 4"><svg width="16" height="16" aria-hidden="true"><use href="#heart"></use></svg>{{badge}} · {{buffLeft}}s</span>
+</sc-if>
+<sc-if value="{{showWind}}" hint-placeholder-val="{{ false }}">
+<svg style="position: absolute; top: 252px; left: 110px; z-index: 5" width="200" height="140" viewBox="0 0 200 140" aria-hidden="true"><g class="wind"><path d="M0 20 L70 20 M20 60 L110 60 M0 100 L80 100 M30 130 L90 130" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"></path></g></svg>
+</sc-if>
+<sc-if value="{{showBurst}}" hint-placeholder-val="{{ false }}">
+<svg class="burst" style="position: absolute; top: 272px; left: 115px; z-index: 5" width="160" height="140" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 10 L70 42 L104 30 L82 58 L112 78 L76 78 L74 112 L58 86 L36 108 L42 76 L8 72 L38 54 L18 26 L50 40 Z" fill="#FFE27A" stroke="#F5B731" stroke-width="3"></path></svg>
+</sc-if>
+<sc-if value="{{showTool}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: {{tTop}}px; left: {{tLeft}}px; width: {{tSize}}px; height: {{tSize}}px; z-index: 6"><div class="{{toolClass}}" style="width: 100%; height: 100%"><svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true"><use href="#{{tool}}" width="100" height="100" transform="{{tRot}}"></use></svg></div></div>
+</sc-if>
+<sc-if value="{{showSfx}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 150px; left: 0; right: 0; display: flex; justify-content: center; z-index: 7"><span class="pop" style="font-size: 42px; font-weight: 900; color: #FFE27A; text-shadow: 3px 3px 0 #6A3FC9, -3px 3px 0 #6A3FC9, 3px -3px 0 #6A3FC9, -3px -3px 0 #6A3FC9, 0 6px 0 #6A3FC9">{{sfx}}</span></div>
+</sc-if>
+
+<div style="position: absolute; top: 566px; left: 16px; right: 16px; display: flex; justify-content: center">
+<sc-if value="{{canOpen}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{onOpen}}" style="height: 54px; padding: 0 28px; border-radius: 27px; border: 0; background: #7552E0; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 900; box-shadow: 0 6px 0 #4E30B0; cursor: pointer">{{openLabel}}</button>
+</sc-if>
+<sc-if value="{{outOfBoxes}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 10px">
+<button onClick="{{onMarket}}" style="height: 50px; padding: 0 20px; border-radius: 25px; border: 0; background: #E8467E; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 900; box-shadow: 0 5px 0 #B02A5E; cursor: pointer">Đi chợ mua thêm</button>
+<a href="index.html" style="display: flex; align-items: center; height: 50px; padding: 0 18px; border-radius: 25px; background: #1F8A68; color: #FFFFFF; font-size: 15px; font-weight: 900; box-shadow: 0 5px 0 #14664D">Kết thúc live</a>
+</div>
+</sc-if>
+</div>
+
+<div style="position: absolute; bottom: 118px; left: 10px; right: 10px; display: flex; justify-content: space-between">
+<button onClick="{{onTap}}" disabled="{{locked}}" style="width: 82px; height: 82px; border-radius: 50%; background: #7552E0; border: 5px solid #FFFFFF; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer">Chạm</button>
+<button onClick="{{onThrow}}" disabled="{{locked}}" style="width: 82px; height: 82px; border-radius: 50%; background: #C9501A; border: 5px solid #FFFFFF; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer">Ném</button>
+<button onClick="{{onStretch}}" disabled="{{locked}}" style="width: 82px; height: 82px; border-radius: 50%; background: #1C72AD; border: 5px solid #FFFFFF; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer">Kéo dãn</button>
+<div style="position: relative; width: 82px; height: 82px"><button onClick="{{onSqueeze}}" onPointerDown="{{onHoldDown}}" onPointerUp="{{onHoldUp}}" onPointerLeave="{{onHoldUp}}" onPointerCancel="{{onHoldUp}}" disabled="{{locked}}" aria-label="Bóp, giữ để bóp sâu" style="width: 82px; height: 82px; border-radius: 50%; background: #C43C73; border: 5px solid #FFFFFF; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer; touch-action: none; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05">Bóp<span style="font-size: 10px; font-weight: 800">giữ lâu</span></button>
+<sc-if value="{{holding}}" hint-placeholder-val="{{ false }}"><svg style="position: absolute; left: -5px; top: -5px; pointer-events: none" width="92" height="92" viewBox="0 0 92 92" aria-hidden="true"><circle class="holdRing" cx="46" cy="46" r="44" fill="none" stroke="#FFD25A" stroke-width="5" stroke-linecap="round" stroke-dasharray="276" transform="rotate(-90 46 46)"></circle></svg></sc-if></div>
+</div>
+
+<div style="position: absolute; bottom: 18px; left: 12px; right: 12px; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{chat}}" as="c" hint-placeholder-count="2">
+<span style="align-self: flex-start; background: rgba(55,35,75,0.72); color: #FFFFFF; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 14px">{{c.text}}</span>
+</sc-for>
+</div>
+
+<sc-if value="{{isReward}}" hint-placeholder-val="{{ false }}">
+<div>
+<sc-for list="{{hearts}}" as="h" hint-placeholder-count="10">
+<div class="rise" style="position: absolute; bottom: 220px; left: {{h.x}}px; animation-delay: {{h.d}}s; z-index: 6"><svg width="34" height="34" aria-hidden="true"><use href="#heart"></use></svg></div>
+</sc-for>
+<div class="pop" style="position: absolute; top: 176px; left: 28px; right: 28px; background: #FFFFFF; border: 4px solid #FFD54A; border-radius: 26px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; box-shadow: 0 16px 30px rgba(90,40,110,0.25); z-index: 9">
+<svg width="60" height="60" viewBox="0 0 100 100" aria-hidden="true"><use href="#{{tool}}" width="100" height="100"></use></svg>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 19px; font-weight: 900">{{toolName}}!</span><span style="font-size: 15px; font-weight: 800; color: #B0305F">{{rewardText}}</span></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showBubble}}" hint-placeholder-val="{{ false }}">
+<div class="fall" style="position: absolute; top: 0; left: 0; width: 104px; height: 104px; z-index: 8"><div class="sway" style="width: 104px; height: 104px"><div class="bob" style="width: 104px; height: 104px">
+<button onClick="{{onBubble}}" aria-label="Xem quảng cáo để nhận {{toolName}}" style="width: 104px; height: 104px; padding: 0; border: 0; background: none; cursor: pointer">
+<svg width="104" height="104" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="9"></circle><circle class="ring" cx="60" cy="60" r="52" fill="none" stroke="#3CCB9A" stroke-width="9" stroke-linecap="round" transform="rotate(-90 60 60)"></circle><use href="#bub" width="120" height="120"></use><use href="#{{tool}}" x="30" y="30" width="60" height="60"></use><use href="#adb" width="120" height="120"></use></svg>
+</button>
+</div></div></div>
+</sc-if>
+
+<sc-if value="{{coinFly}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 190px; top: 110px; width: 0; height: 0; z-index: 9; pointer-events: none"><sc-for list="{{coins8}}" as="c" hint-placeholder-count="8"><svg class="fxCoin" style="left: {{c.x}}px; top: {{c.y}}px; animation-delay: {{c.d}}s; --dx: {{c.dx}}px; --dy: -82px" width="22" height="22" aria-hidden="true"><use href="#coin"></use></svg></sc-for></div></sc-if>
+<sc-if value="{{barOn}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 146px; left: 16px; right: 16px; z-index: 6; background: #FFFFFF; border: 3px solid {{barColor}}; border-radius: 18px; padding: 8px 12px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 900"><span style="color: #C42D52">{{barLeft}}</span><span>{{barMid}}</span><span style="color: #4B2A9E">{{barRight}}</span></div>
+<div style="height: 14px; border-radius: 7px; overflow: hidden; background: {{barBg}}"><div style="height: 100%; width: {{barPct}}%; background: #FF6F86; transition: width .3s"></div></div>
+<span style="font-size: 12px; font-weight: 800; color: #5E4C6C; text-align: center">{{barHint}}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{darkOn}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 7; pointer-events: none; background: radial-gradient(circle at 50% 37%, rgba(10,5,25,0) 0 120px, rgba(10,5,25,0.86) 190px)">
+<span class="pop" style="position: absolute; top: 96px; left: 0; right: 0; text-align: center; font-size: 22px; font-weight: 900; color: #FFF3A8">MẤT ĐIỆN! Live chế độ đèn ngủ · x2 tim · {{darkT}}s</span>
+</div>
+</sc-if>
+
+<sc-if value="{{catRunning}}" hint-placeholder-val="{{ false }}">
+<div class="catRun" style="position: absolute; top: 330px; left: 0; z-index: 9">
+<button class="hop" onClick="{{onCatch}}" aria-label="Bắt con mèo" style="position: relative; width: 190px; height: 140px; padding: 0; border: 0; background: none; cursor: pointer">
+<svg style="position: absolute; left: -14px; top: 40px; color: {{color}}" width="80" height="68" viewBox="0 0 200 170" aria-hidden="true"><use href="#bun"></use><use href="#face"></use></svg>
+<svg style="position: absolute; left: 20px; top: 10px" width="170" height="117" viewBox="0 0 160 110" aria-hidden="true"><use href="#cat"></use></svg>
+</button>
+</div>
+<span class="pop" style="position: absolute; top: 250px; left: 0; right: 0; text-align: center; z-index: 9; font-size: 24px; font-weight: 900; color: #FFFFFF; text-shadow: 0 3px 0 #B3611A, 2px 0 0 #B3611A, -2px 0 0 #B3611A">Mèo cướp squishy! Chạm để bắt!</span>
+</sc-if>
+
+<sc-if value="{{evCard}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 12; background: rgba(40,25,60,0.55); display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box">
+<div class="pop {{evRaid}}" style="width: 100%; background: #FFFFFF; border-radius: 30px; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<sc-if value="{{evTwo}}" hint-placeholder-val="{{ false }}"><div style="display: flex"><svg width="96" height="82" viewBox="0 0 200 170" style="color: {{color}}" aria-hidden="true"><use href="#bun"></use><use href="#face"></use></svg><svg width="96" height="82" viewBox="0 0 200 170" style="color: {{color2}}" aria-hidden="true"><use href="#bun"></use><use href="#face"></use></svg></div></sc-if>
+<sc-if value="{{evOne}}" hint-placeholder-val="{{ true }}"><svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true"><use href="#{{evIcon}}"></use></svg></sc-if>
+<span style="font-size: 21px; font-weight: 900">{{evTitle}}</span>
+<span style="font-size: 15px; font-weight: 700; color: #5E4C6C; line-height: 1.4">{{evText}}</span>
+<div style="display: flex; gap: 10px; width: 100%">
+<sc-for list="{{evBtns}}" as="b" hint-placeholder-count="1">
+<sc-if value="{{b.link}}" hint-placeholder-val="{{ false }}"><a href="clean.html" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 26px; background: #1F8A68; color: #FFFFFF; font-size: 15px; font-weight: 900">{{b.label}}</a></sc-if>
+<sc-if value="{{b.btn}}" hint-placeholder-val="{{ true }}"><button onClick="{{b.act}}" style="flex: 1; height: 52px; border-radius: 26px; border: {{b.border}}; background: {{b.bg}}; color: {{b.fg}}; font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer">{{b.label}}</button></sc-if>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{panelOn}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 13; background: rgba(40,25,60,0.5); display: flex; align-items: flex-end">
+<div class="pop" style="width: 100%; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 18px 16px 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 18px; font-weight: 900">Sự kiện bất ngờ (test)</span><button onClick="{{onPanelClose}}" aria-label="Đóng" style="width: 40px; height: 40px; border-radius: 50%; border: 0; background: #F1EDF5; font-family: inherit; font-size: 18px; font-weight: 900; color: #5E4C6C; cursor: pointer">✕</button></div>
+<span style="font-size: 13px; font-weight: 700; color: #5E4C6C">{{panelNote}}</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{evList}}" as="e" hint-placeholder-count="7">
+<button onClick="{{e.go}}" disabled="{{e.off}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border-radius: 18px; border: 2px solid #E3D8EE; background: #FBF8FF; font-family: inherit; text-align: left; cursor: pointer"><span style="font-size: 14px; font-weight: 900; color: #3B2A4A">{{e.name}}</span><span style="font-size: 11px; font-weight: 700; color: #5E4C6C">{{e.desc}}</span></button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isMarket}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; z-index: 15; background: linear-gradient(180deg, #DDEFFB 0%, #EEF6FF 55%, #F6EEFF 100%); overflow: hidden">
+<div style="height: 44px; background: repeating-linear-gradient(90deg, #FFB3CB 0 49px, #FFE7A8 49px 98px, #BFE3F7 98px 147px, #FFFFFF 147px 196px)"></div>
+<div style="display: flex; margin-top: -1px"><sc-for list="{{scallops}}" as="c" hint-placeholder-count="8"><span style="width: 49px; height: 20px; border-radius: 0 0 25px 25px; background: {{c.bg}}"></span></sc-for></div>
+<a href="index.html" aria-label="Đóng, về sảnh" style="position: absolute; top: 12px; left: 12px; width: 44px; height: 44px; border-radius: 50%; background: #F0507E; border: 4px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></path></svg></a>
+<div style="position: absolute; top: 14px; right: 12px; display: flex; align-items: center; gap: 6px; background: #FFF3E0; border: 3px solid #F2B880; border-radius: 20px; padding: 3px 12px 3px 6px"><svg width="20" height="20" aria-hidden="true"><use href="#coin"></use></svg><span style="font-size: 15px; font-weight: 900; color: #A0521F">{{coins}}</span></div>
+<button onClick="{{onQuick}}" style="position: absolute; top: 14px; left: 64px; height: 40px; padding: 0 12px; border-radius: 20px; border: 3px solid #FFFFFF; background: #3B2A4A; color: #FFD25A; font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer">Test nhanh: vào live</button>
+
+<div style="position: absolute; top: 72px; left: 0; right: 0; text-align: center; font-size: 40px; font-weight: 900; letter-spacing: 0.04em; color: {{curColor}}; text-shadow: 0 3px 0 #FFFFFF, 0 -3px 0 #FFFFFF, 3px 0 0 #FFFFFF, -3px 0 0 #FFFFFF, 0 6px 0 #6A3FC9">{{curName}}</div>
+<button onClick="{{onPrev}}" aria-label="Series trước" style="position: absolute; top: 300px; left: 4px; width: 40px; height: 60px; border: 0; border-radius: 14px; background: rgba(255,255,255,0.8); font-size: 30px; font-weight: 900; color: #6A3FC9; font-family: inherit; cursor: pointer; z-index: 2">‹</button>
+<button onClick="{{onNext}}" aria-label="Series sau" style="position: absolute; top: 300px; right: 4px; width: 40px; height: 60px; border: 0; border-radius: 14px; background: rgba(255,255,255,0.8); font-size: 30px; font-weight: 900; color: #6A3FC9; font-family: inherit; cursor: pointer; z-index: 2">›</button>
+
+<div style="position: absolute; top: 130px; left: 48px; right: 48px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 4px; border-bottom: 12px solid #BFE3F7; border-radius: 0 0 6px 6px">
+<sc-for list="{{singles}}" as="x" hint-placeholder-count="4">
+<button onClick="{{x.add}}" disabled="{{full}}" aria-label="Thêm 1 hộp" style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer"><svg width="62" height="62" viewBox="0 0 100 100" style="color: {{curColor}}" aria-hidden="true"><use href="#box"></use></svg><span style="display: flex; align-items: center; gap: 2px; background: #FFFFFF; border-radius: 10px; padding: 1px 6px; font-size: 12px; font-weight: 900; color: #A0521F"><svg width="13" height="13" aria-hidden="true"><use href="#coin"></use></svg>{{single}}</span></button>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-around; align-items: flex-end; padding-bottom: 4px; border-bottom: 12px solid #BFE3F7; border-radius: 0 0 6px 6px">
+<sc-for list="{{combos2}}" as="x" hint-placeholder-count="2">
+<button onClick="{{x.add}}" disabled="{{full4}}" aria-label="Thêm combo 2 hộp" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer">
+<span style="position: absolute; top: -4px; left: -14px; background: #FFD25A; color: #8A4B0F; font-size: 11px; font-weight: 900; padding: 2px 6px; border-radius: 8px; transform: rotate(-12deg); z-index: 1">Giảm 10%</span>
+<span style="display: flex"><svg width="56" height="56" viewBox="0 0 100 100" style="color: {{curColor}}" aria-hidden="true"><use href="#box"></use></svg><svg width="56" height="56" viewBox="0 0 100 100" style="color: {{curColor}}; margin-left: -24px" aria-hidden="true"><use href="#box"></use></svg></span>
+<span style="font-size: 11px; font-weight: 900; color: #6A3FC9">COMBO 2</span>
+<span style="display: flex; align-items: center; gap: 2px; background: #FFFFFF; border-radius: 10px; padding: 1px 6px; font-size: 12px; font-weight: 900; color: #A0521F"><svg width="13" height="13" aria-hidden="true"><use href="#coin"></use></svg>{{combo2}}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: center; align-items: flex-end; padding-bottom: 4px; border-bottom: 12px solid #BFE3F7; border-radius: 0 0 6px 6px">
+<button onClick="{{onCombo4}}" disabled="{{full2}}" aria-label="Thêm combo 4 hộp" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer">
+<span style="position: absolute; top: 0; left: -30px; background: #E8467E; color: #FFFFFF; font-size: 12px; font-weight: 900; padding: 3px 8px; border-radius: 10px; transform: rotate(-12deg); z-index: 1">Giảm 15%</span>
+<span style="display: flex"><svg width="58" height="58" viewBox="0 0 100 100" style="color: {{curColor}}" aria-hidden="true"><use href="#box"></use></svg><svg width="58" height="58" viewBox="0 0 100 100" style="color: {{curColor}}; margin-left: -20px" aria-hidden="true"><use href="#box"></use></svg><svg width="58" height="58" viewBox="0 0 100 100" style="color: {{curColor}}; margin-left: -20px" aria-hidden="true"><use href="#box"></use></svg><svg width="58" height="58" viewBox="0 0 100 100" style="color: {{curColor}}; margin-left: -20px" aria-hidden="true"><use href="#box"></use></svg></span>
+<span style="font-size: 12px; font-weight: 900; color: #6A3FC9">COMBO 4</span>
+<span style="display: flex; align-items: center; gap: 2px; background: #FFFFFF; border-radius: 10px; padding: 1px 6px; font-size: 12px; font-weight: 900; color: #A0521F"><svg width="13" height="13" aria-hidden="true"><use href="#coin"></use></svg>{{combo4}}</span>
+</button>
+</div>
+<span style="text-align: center; font-size: 12px; font-weight: 800; color: #5E4C6C">{{curOdds}}</span>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 290px; background: repeating-conic-gradient(#EAF4FD 0% 25%, #F7FBFF 0% 50%) 0 0 / 56px 56px"></div>
+<svg style="position: absolute; left: 80px; bottom: 96px" width="230" height="150" viewBox="0 0 230 150" aria-hidden="true"><path d="M10 30 L220 30 L196 140 L34 140 Z" fill="#FFB3CB" stroke="#E2578E" stroke-width="5" stroke-linejoin="round"></path><path d="M50 50 L180 50 M58 80 L172 80 M66 110 L164 110 M80 34 L88 136 M115 34 L115 136 M150 34 L142 136" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.8"></path><path d="M24 30 C24 -6 206 -6 206 30" stroke="#C9A8FF" stroke-width="8" fill="none"></path></svg>
+<div style="position: absolute; left: 110px; bottom: 150px; display: flex; flex-wrap: wrap; width: 170px; justify-content: center; gap: 0">
+<sc-for list="{{inBasket}}" as="b" hint-placeholder-count="2"><svg class="bounceIn" width="46" height="46" viewBox="0 0 100 100" style="color: {{b.color}}; margin: -6px" aria-hidden="true"><use href="#box"></use></svg></sc-for>
+</div>
+<sc-if value="{{shakeOn}}" hint-placeholder-val="{{ false }}"><span class="{{shakeCls}}" style="position: absolute; left: 0; right: 0; bottom: 258px; text-align: center; font-size: 18px; font-weight: 900; color: {{shakeColor}}; text-shadow: 0 2px 0 #FFFFFF; pointer-events: none">{{shakeWord}}</span></sc-if>
+<span style="position: absolute; right: 18px; bottom: 120px; background: #FFFFFF; border: 3px solid #FF9EC4; border-radius: 14px; padding: 4px 10px; font-size: 16px; font-weight: 900; color: #C42D52">{{basketCount}}/5</span>
+<button onClick="{{onCheckout}}" disabled="{{basketEmpty}}" aria-label="Thanh toán" style="position: absolute; right: 18px; bottom: 166px; width: 58px; height: 58px; border-radius: 50%; border: 4px solid #FFFFFF; background: #1F8A68; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 15 L12 22 L24 7" stroke="#FFFFFF" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 26px; min-height: 58px; background: #FFFFFF; border-radius: 20px; padding: 8px 12px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 16px rgba(90,40,110,0.15)">
+<sc-for list="{{basket}}" as="b" hint-placeholder-count="2">
+<button class="bounceIn" onClick="{{b.remove}}" aria-label="Bỏ {{b.label}}" style="display: flex; align-items: center; gap: 2px; height: 42px; padding: 0 8px 0 2px; border-radius: 12px; border: 2px solid #E3D8EE; background: #FFF8EE; font-family: inherit; font-size: 13px; font-weight: 900; color: #3B2A4A; cursor: pointer"><svg width="34" height="34" viewBox="0 0 100 100" style="color: {{b.color}}" aria-hidden="true"><use href="#box"></use></svg>x{{b.n}}</button>
+</sc-for>
+<sc-if value="{{basketEmpty}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 800; color: #6E5A7E">Chạm vào hộp trên kệ để bỏ vào giỏ</span></sc-if>
+<span style="margin-left: auto; font-size: 14px; font-weight: 900; color: #A0521F">{{basketTotal}} xu</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isCheckout}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 15; background: linear-gradient(180deg, #D9C8FA 0%, #EBDDFF 62%, #F59A4A 62%, #E8873A 100%); overflow: hidden">
+<div style="height: 44px; background: repeating-linear-gradient(90deg, #9B7FE6 0 49px, #FFC98A 49px 98px)"></div>
+<button onClick="{{onBackMarket}}" disabled="{{backLocked}}" aria-label="Quay lại chợ" style="position: absolute; top: 12px; left: 12px; width: 44px; height: 44px; border-radius: 50%; background: #F0507E; border: 4px solid #FFFFFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></path></svg></button>
+<div style="position: absolute; top: 14px; right: 12px; display: flex; align-items: center; gap: 6px; background: #FFF3E0; border: 3px solid #F2B880; border-radius: 20px; padding: 3px 12px 3px 6px"><svg width="20" height="20" aria-hidden="true"><use href="#coin"></use></svg><span style="font-size: 15px; font-weight: 900; color: #A0521F">{{coins}}</span></div>
+
+<span style="position: absolute; top: 70px; left: 52px; width: 60px; height: 60px; border-radius: 50%; background: #F59A4A; border: 6px solid #B3611A; box-sizing: border-box"></span>
+<span style="position: absolute; top: 70px; right: 52px; width: 60px; height: 60px; border-radius: 50%; background: #F59A4A; border: 6px solid #B3611A; box-sizing: border-box"></span>
+<div style="position: absolute; top: 92px; left: 30px; right: 30px; height: 420px; border-radius: 40px; background: #F59A4A; border: 6px solid #B3611A; box-sizing: border-box; padding: 16px 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="position: relative; width: 100%; flex-grow: 1; border-radius: 24px; background: linear-gradient(160deg, #FFFFFF, #E8F4FC); border: 5px solid #B3611A; box-sizing: border-box; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px">
+<svg width="46" height="46" viewBox="0 0 100 100" aria-hidden="true"><circle cx="24" cy="26" r="10" fill="#E9A15F"></circle><circle cx="76" cy="26" r="10" fill="#E9A15F"></circle><ellipse cx="50" cy="58" rx="38" ry="34" fill="#F2C38A"></ellipse><ellipse cx="50" cy="70" rx="24" ry="18" fill="#FFF3E0"></ellipse><path d="M24 34 C30 14 70 14 76 34 Z" fill="#5FA8E0"></path><circle cx="38" cy="54" r="4.5" fill="#3A1A1A"></circle><circle cx="62" cy="54" r="4.5" fill="#3A1A1A"></circle><path d="M44 68 Q50 73 56 68" stroke="#3A1A1A" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
+<span style="font-size: 17px; font-weight: 900; color: #5A2E00">{{payLine}}</span>
+</div>
+<div style="border-top: 2px dashed #E3C9A8"></div>
+<sc-for list="{{billLines}}" as="l" hint-placeholder-count="2">
+<span class="lineIn" style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 800; color: #3B2A4A"><span>{{l.label}}</span><span>{{l.price}} xu</span></span>
+</sc-for>
+<sc-if value="{{billEmpty}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; font-weight: 700; color: #8A7A98; text-align: center; margin-top: 18px">Nhấc từng món dưới quầy lên máy quét</span></sc-if>
+<span style="margin-top: auto; border-top: 2px dashed #E3C9A8; padding-top: 6px; display: flex; justify-content: space-between; font-size: 16px; font-weight: 900; color: #5A2E00"><span>{{billLabel}}</span><span>{{billTotal}} xu</span></span>
+<sc-if value="{{paid}}" hint-placeholder-val="{{ false }}"><div class="pop" style="position: absolute; inset: 0; background: rgba(211,245,232,0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1F8A68"></circle><path d="M18 33 L28 43 L46 22" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 18px; font-weight: 900; color: #14664D">Thanh toán thành công!</span><span style="font-size: 13px; font-weight: 800; color: #14664D">Còn lại {{coins}} xu</span></div></sc-if>
+</div>
+<div style="position: relative; width: 240px; height: 46px; border-radius: 14px; background: #3B3A4C; display: flex; align-items: center; justify-content: center">
+<span class="{{beepCls}}" style="position: absolute; left: 16px; right: 16px; top: 21px; height: 4px; border-radius: 2px; background: {{laser}}; box-shadow: 0 0 10px {{laser}}"></span>
+<span style="position: absolute; bottom: 2px; font-size: 9px; font-weight: 900; letter-spacing: 0.15em; color: #C9C7D6">MÁY QUÉT</span>
+<sc-if value="{{beep}}" hint-placeholder-val="{{ false }}"><span class="pop" style="position: absolute; top: -34px; background: #3CB878; color: #FFFFFF; border-radius: 10px; padding: 2px 10px; font-size: 15px; font-weight: 900">BÍP!</span></sc-if>
+<sc-if value="{{lifting}}" hint-placeholder-val="{{ false }}"><svg class="liftUp" style="position: absolute; top: -40px; color: {{liftColor}}" width="70" height="70" viewBox="0 0 100 100" aria-hidden="true"><use href="#box"></use></svg></sc-if>
+</div>
+</div>
+
+<sc-if value="{{paid}}" hint-placeholder-val="{{ false }}">
+<div class="receipt" style="position: absolute; left: 108px; width: 174px; top: 498px; z-index: 3; background: #FFFFFF; border-radius: 0 0 8px 8px; padding: 8px 10px 12px; box-sizing: border-box; box-shadow: 0 6px 12px rgba(0,0,0,0.2); font-size: 10px; font-weight: 800; color: #3B2A4A; display: flex; flex-direction: column; gap: 3px; background-image: linear-gradient(135deg, transparent 6px, #FFFFFF 0)">
+<span style="text-align: center; font-weight: 900; letter-spacing: 0.1em">HÓA ĐƠN</span>
+<sc-for list="{{billLines}}" as="l" hint-placeholder-count="2"><span style="display: flex; justify-content: space-between"><span>{{l.label}}</span><span>{{l.price}}</span></span></sc-for>
+<span style="border-top: 1px dashed #B9A9C9; padding-top: 3px; display: flex; justify-content: space-between; font-weight: 900"><span>TỔNG</span><span>{{billTotal}} xu</span></span>
+</div>
+</sc-if>
+<div style="position: absolute; left: 14px; right: 14px; top: 530px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{counter}}" as="c" hint-placeholder-count="2">
+<button onClick="{{c.lift}}" disabled="{{c.done}}" aria-label="Nhấc {{c.label}} lên quét" style="position: relative; display: flex; flex-direction: column; align-items: center; padding: 4px 6px; border-radius: 16px; border: 3px solid {{c.border}}; background: {{c.bg}}; font-family: inherit; cursor: pointer; opacity: {{c.op}}">
+<span style="display: flex">
+<sc-for list="{{c.boxes}}" as="x" hint-placeholder-count="1"><svg width="40" height="40" viewBox="0 0 100 100" style="color: {{c.color}}; margin: 0 -7px" aria-hidden="true"><use href="#box"></use></svg></sc-for>
+</span>
+<span style="font-size: 11px; font-weight: 900; color: #5A2E00">{{c.label}}</span>
+<sc-if value="{{c.done}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -8px; right: -6px; width: 22px; height: 22px; border-radius: 50%; background: #1F8A68; color: #FFFFFF; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center">✓</span></sc-if>
+</button>
+</sc-for>
+</div>
+<span style="font-size: 14px; font-weight: 900; color: #FFFFFF; text-align: center">{{coHint}}</span>
+<sc-if value="{{canClose}}" hint-placeholder-val="{{ false }}">
+<button class="pop" onClick="{{onCloseBill}}" style="width: 100%; height: 54px; border-radius: 27px; border: 4px solid #FFFFFF; background: #7552E0; color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 900; box-shadow: 0 5px 0 #4E30B0; cursor: pointer">Chốt bill · {{billTotal}} xu</button>
+</sc-if>
+<sc-if value="{{cardStep}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; width: 100%; height: 86px; border-radius: 22px; background: #3B3A4C; box-sizing: border-box; overflow: hidden">
+<span style="position: absolute; left: 0; right: 0; top: 40px; height: 6px; background: #1E1D28"></span>
+<span style="position: absolute; right: 16px; top: 30px; font-size: 14px; font-weight: 900; color: #C9C7D6">Quẹt sang phải ›››</span>
+<button onPointerDown="{{onCardDown}}" onPointerMove="{{onCardMove}}" onPointerUp="{{onCardUp}}" onPointerCancel="{{onCardUp}}" onClick="{{onCardTap}}" aria-label="Quẹt thẻ thanh toán" style="position: absolute; top: 11px; left: {{cardLeft}}px; width: 100px; height: 64px; border-radius: 10px; border: 0; padding: 0; background: linear-gradient(135deg, #FF8FB8, #9B59E6); box-shadow: 0 4px 10px rgba(0,0,0,0.3); touch-action: none; cursor: grab; transition: {{cardTrans}}"><span style="position: absolute; top: 12px; left: 10px; width: 18px; height: 14px; border-radius: 3px; background: #FFD25A"></span><span style="position: absolute; bottom: 8px; left: 10px; font-size: 10px; font-weight: 900; color: #FFFFFF">SQUISHY PAY</span></button>
+</div>
+</sc-if>
+<sc-if value="{{paid}}" hint-placeholder-val="{{ false }}">
+<button class="pop" onClick="{{onGoLive}}" style="width: 100%; height: 58px; border-radius: 29px; border: 4px solid #FFFFFF; background: #3CB878; color: #FFFFFF; font-family: inherit; font-size: 19px; font-weight: 900; box-shadow: 0 6px 0 #1F8A68; cursor: pointer">Lên sóng mở hộp</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isAd}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: #1E1428; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 28px; box-sizing: border-box">
+<div style="position: absolute; top: 22px; right: 22px">
+<sc-if value="{{adCounting}}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 3px solid #FFFFFF; color: #FFFFFF; font-size: 18px; font-weight: 900; box-sizing: border-box">{{adLeft}}</span></sc-if>
+<sc-if value="{{adDone}}" hint-placeholder-val="{{ false }}"><button class="pop" onClick="{{onCloseAd}}" style="height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: #FFFFFF; color: #1E1428; font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer">Đóng quảng cáo</button></sc-if>
+</div>
+<span style="font-size: 13px; font-weight: 900; letter-spacing: 0.15em; color: #CDB2F0">QUẢNG CÁO</span>
+<div style="width: 300px; height: 400px; border-radius: 26px; background: linear-gradient(170deg, #3E2C5A, #6A3FC9); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; box-sizing: border-box; text-align: center">
+<svg width="72" height="72" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#FF6FA0"></circle><path d="M32 26 L56 40 L32 54 Z" fill="#FFFFFF"></path></svg>
+<span style="font-size: 20px; font-weight: 900; color: #FFFFFF">Video quảng cáo 15–30 giây</span>
+<span style="font-size: 14px; font-weight: 700; color: #E9DDFF">Bản demo rút gọn còn 3 giây</span>
+</div>
+<span style="font-size: 15px; font-weight: 800; color: #FFFFFF">Xem hết để nhận {{toolName}}</span>
+</div>
+</sc-if>
+<sc-if value="{{confOn}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 25"><sc-for list="{{confetti}}" as="c" hint-placeholder-count="20"><span class="fxcf" style="left: {{c.x}}px; background: {{c.color}}; animation-delay: {{c.d}}s; --dx: {{c.dx}}px"></span></sc-for></div></sc-if>
+<sc-if value="{{fwOn}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; pointer-events: none; z-index: 26; overflow: hidden"><sc-for list="{{fw}}" as="w" hint-placeholder-count="0"><div style="position: absolute; left: {{w.x}}px; top: {{w.y}}px; width: 0; height: 0"><span class="fwFlash" style="background: {{w.flash}}; animation-delay: {{w.d}}s"></span><sc-for list="{{w.ps}}" as="o" hint-placeholder-count="16"><span class="fwp" style="background: {{o.c}}; box-shadow: 0 0 6px {{o.c}}; animation-delay: {{w.d}}s; --dx: {{o.dx}}px; --dy: {{o.dy}}px"></span></sc-for></div></sc-for></div></sc-if>
+</div>
+</template>
+<script type="text/plain" id="dc-logic">
+class Component extends DCLogic {
+sfx(name, v) {
+if (this.state && this.state.mute) return;
+try {
+const AC = window.AudioContext || window.webkitAudioContext;
+if (!AC) return;
+this.ac = this.ac || new AC();
+const ac = this.ac, t = ac.currentTime;
+if (ac.state === 'suspended') ac.resume();
+const out = ac.createGain(); out.gain.value = 0.35 * (v || 1); out.connect(ac.destination);
+const tone = (type, f0, f1, dur, vol, delay) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; const s = t + (delay || 0); o.frequency.setValueAtTime(f0, s); o.frequency.exponentialRampToValueAtTime(Math.max(30, f1), s + dur); g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(vol || 0.5, s + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, s + dur); o.connect(g); g.connect(out); o.start(s); o.stop(s + dur + 0.02); };
+const noise = (dur, ftype, f0, f1, vol, delay) => { const len = Math.floor(ac.sampleRate * dur), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; const src = ac.createBufferSource(); src.buffer = b; const f = ac.createBiquadFilter(); f.type = ftype; const s = t + (delay || 0); f.frequency.setValueAtTime(f0, s); f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), s + dur); const g = ac.createGain(); g.gain.setValueAtTime(vol || 0.4, s); g.gain.exponentialRampToValueAtTime(0.0001, s + dur); src.connect(f); f.connect(g); g.connect(out); src.start(s); src.stop(s + dur); };
+const S = {
+pop: () => tone('sine', 520, 180, 0.18, 0.6),
+squish: () => { tone('sine', 300, 90, 0.35, 0.6); noise(0.2, 'lowpass', 900, 200, 0.15); },
+boing: () => { tone('sine', 220, 660, 0.12, 0.5); tone('sine', 660, 260, 0.35, 0.4, 0.12); },
+crunch: () => { for (let i = 0; i < 4; i++) noise(0.05, 'bandpass', 2600 - i * 300, 1500, 0.5, i * 0.06); },
+whoosh: () => noise(0.4, 'bandpass', 400, 2400, 0.35),
+coin: () => { tone('square', 988, 988, 0.08, 0.25); tone('square', 1319, 1319, 0.25, 0.25, 0.08); },
+beep: () => tone('square', 1250, 1250, 0.12, 0.3),
+tick: () => tone('square', 1800, 1700, 0.03, 0.2),
+thud: () => { tone('sine', 140, 60, 0.25, 0.7); noise(0.12, 'lowpass', 500, 100, 0.2); },
+spray: () => noise(0.25, 'highpass', 3000, 6000, 0.25),
+bubble: () => { for (let i = 0; i < 3; i++) tone('sine', 500 + Math.random() * 700, 900 + Math.random() * 600, 0.07, 0.25, i * 0.05); },
+water: () => noise(0.35, 'bandpass', 900, 600, 0.3),
+glitter: () => { for (let i = 0; i < 5; i++) tone('triangle', 1800 + Math.random() * 1600, 2400 + Math.random() * 1400, 0.12, 0.15, i * 0.05); },
+fanfare: () => { [523, 659, 784, 1047].forEach((f, i) => tone('triangle', f, f, 0.22, 0.35, i * 0.1)); },
+win: () => { [659, 784, 988, 1319].forEach((f, i) => tone('square', f, f, 0.16, 0.2, i * 0.09)); },
+lose: () => { [392, 330, 262].forEach((f, i) => tone('triangle', f, f * 0.97, 0.3, 0.3, i * 0.18)); },
+bonk: () => { tone('triangle', 900, 120, 0.25, 0.5); noise(0.08, 'bandpass', 1500, 800, 0.3); },
+gong: () => { tone('sine', 420, 400, 1.2, 0.5); tone('sine', 630, 600, 1, 0.25); },
+error: () => tone('square', 220, 160, 0.18, 0.25),
+click: () => tone('sine', 900, 700, 0.05, 0.3)
+};
+(S[name] || S.click)();
+} catch (e) {}
+}
+constructor(props) {
+super(props);
+this.state = { phase: 'market', basket: [], si: 0, ev: '', catDone: false, lilyDone: false, opened: 0, bMe: 0, bLily: 0, bT: 20, queue: [], pay: '', boxSeries: 'glitter', drop: null, act: '', n: 0, coins: 32661, viewers: 10712, req: 0, prog: 0, done: false, plus: 0, chat: ['Mở hộp đi streamer ơi!', 'Hôm nay ra con hiếm nha'], bubble: false, tool: 'ham', troll: '', adLeft: 3, buff: 0 };
+this.timers = [];
+}
+componentWillUnmount() { clearTimeout(this.catT); clearInterval(this.bTick); clearInterval(this.dTick); clearInterval(this.tTick); this.timers.forEach(clearTimeout); clearTimeout(this.spawnT); clearTimeout(this.missT); clearInterval(this.adTick); clearInterval(this.buffTick); }
+later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+drops() {
+return [
+{ w: 30, name: 'Bánh bao Sữa', material: 'Mochi · mềm dẻo, phồng chậm', mat: 'mochi', color: '#FFE9C9', rarity: 'Thường', rise: 1.4, line: 'Mềm dẻo như mochi luôn' },
+{ w: 30, name: 'Bánh bao Dâu', material: 'Jelly · nảy, rung lắc', mat: 'jelly', color: '#FF6F86', rarity: 'Thường', rise: 0.7, line: 'Nảy tưng tưng đã mắt ghê' },
+{ w: 25, name: 'Bánh bao Matcha', material: 'Bọt biển · lõm sâu, phồng rất chậm', mat: 'sponge', color: '#8FD48A', rarity: 'Thường', rise: 2.6, line: 'Phồng chậm rì, nhìn sướng quá' },
+{ w: 11, name: 'Bánh bao Xoài', material: 'Phủ đường · giòn rộp rộp', mat: 'sugar', color: '#FFC94D', rarity: 'Hiếm', rise: 1.2, line: 'Nghe rộp rộp đã tai!' },
+{ w: 4, name: 'Bánh bao Khoai môn', material: 'Nhân lỏng kim tuyến', mat: 'glitter', color: '#B79AF0', rarity: 'Bí mật', rise: 1.0, line: 'TRỜI ƠI con bí mật!!' }
+];
+}
+reqs() {
+return [
+{ label: 'Ném dumpling 3 lần', act: 'throw', need: 3, reward: 1000 },
+{ label: 'Bóp 5 lần', act: 'squeeze', need: 5, reward: 800 },
+{ label: 'Kéo dãn 2 lần', act: 'stretch', need: 2, reward: 600 }
+];
+}
+tools() {
+return {
+ham: { name: 'Búa chít chít', sfx: 'BÍP!', top: 228, left: 120, size: 150, rot: 'rotate(208 50 50)', act: ['smash', 650], hit: ['', 700], react: ['away', 1750], dHit: 'squash', dReact: 'boing', wReact: 'wobble', fHit: 'flat', fReact: 'dizzy', stars: true, burst: true, shake: true, buff: 'tim', badge: 'x2 tim', reward: 'x2 tim trong 30 giây', chat: ['KKKKK bé bẹp lép luôn', 'Đập nữa đi streamer!!'] },
+pan: { name: 'Chảo', sfx: 'BOONG!', top: 182, left: 120, size: 150, rot: '', act: ['smash', 650], hit: ['', 900], react: ['away', 1700], dHit: 'vibrate', dReact: '', wReact: 'wobble', fHit: 'shock', fReact: 'dizzy', stars: true, burst: true, shake: true, buff: 'xu', badge: 'x2 xu request', reward: 'x2 xu từ request trong 30 giây', chat: ['BOONG nghe đã tai ghê', 'Bé rung như chuông luôn kìa'] },
+fan: { name: 'Quạt siêu to', sfx: 'VÙÙÙ!', top: 252, left: -6, size: 130, rot: '', act: ['slideL', 600], hit: ['', 900], react: ['awayL', 1600], dHit: 'blow', dReact: 'comeback', wReact: 'wobble', fHit: 'shock', fReact: 'dizzy', stars: true, wind: true, buff: 'xem', badge: 'x2 người xem', reward: 'x2 người xem trong 30 giây', chat: ['Bé bay mất tiêu rồi!!', 'Gió thổi bé méo xệch KKK'] },
+pump: { name: 'Bơm hơi', sfx: 'PHÙ PHÙ...', sfx2: 'PHỤTTT!', top: 272, left: 272, size: 120, rot: '', act: ['slideR', 500], hit: ['pumping', 1200], react: ['awayR', 1600], dHit: 'inflate', dReact: 'deflate', wReact: '', fHit: 'shock', fReact: 'dizzy', buff: 'tim', badge: 'x2 tim', reward: 'x2 tim trong 30 giây', chat: ['Bé phồng to như bong bóng!', 'PHỤTTT bay vòng vòng KKKK'] },
+fea: { name: 'Lông vũ', sfx: 'KHÚC KHÍCH!', top: 272, left: 236, size: 110, rot: '', act: ['pop', 500], hit: ['tickle', 1600], react: ['awayR', 1400], dHit: 'giggle', dReact: 'giggle', wReact: '', fHit: 'laugh', fReact: 'laugh', buff: 'tim', badge: 'x2 tim', reward: 'x2 tim trong 30 giây', chat: ['Bé cười chảy nước mắt luôn', 'Ai mà nhột dữ vậy KKK'] }
+};
+}
+seriesList() {
+return {
+glitter: { name: 'Glitter', price: 200, color: '#B79AF0', w: [30, 30, 25, 11, 4], odds: 'Hiếm 11% · Bí mật 4%' },
+spooky: { name: 'Spooky', price: 260, color: '#F59A4A', w: [28, 28, 24, 14, 6], odds: 'Hiếm 14% · Bí mật 6%' },
+sweet: { name: 'Bánh Ngọt', price: 220, color: '#FF9EB5', w: [30, 30, 25, 11, 4], odds: 'Hiếm 11% · Bí mật 4%' },
+vip: { name: 'Cao cấp', price: 500, color: '#FFC94D', w: [15, 15, 15, 35, 20], odds: 'Hiếm 35% · Bí mật 20%' }
+};
+}
+basketTotal() { return this.state.basket.reduce((a, e) => a + e.price, 0); }
+boxCount() { return this.state.basket.reduce((a, e) => a + e.n, 0); }
+addEntry(n) {
+const keys = Object.keys(this.seriesList()), k = keys[this.state.si], p = this.seriesList()[k].price;
+if (this.boxCount() + n > 5) return;
+const price = n === 1 ? p : n === 2 ? Math.round(p * 2 * 0.9 / 10) * 10 : Math.round(p * 4 * 0.85 / 10) * 10;
+const lucky = Array.from({ length: n }, () => Math.random() < (k === 'vip' ? 0.45 : 0.18));
+const any = lucky.some((x) => x);
+this.sfx(any ? 'glitter' : 'crunch', 0.6);
+this.setState({ basket: this.state.basket.concat([{ k: k, n: n, price: price, lucky: lucky }]), shakeN: (this.state.shakeN || 0) + 1, shakeWord: any ? 'Leng keng~ nghe như hàng hiếm!' : 'Lạch cạch...', shakeRare: any });
+}
+removeBox(i) { this.setState({ basket: this.state.basket.filter((x, j) => j !== i) }); }
+liftItem(i) {
+if (this.state.lift >= 0 || this.state.scan.indexOf(i) >= 0 || this.state.co !== 'scan') return;
+this.setState({ lift: i });
+this.later(() => {
+const scan = this.state.scan.concat([i]);
+this.sfx('beep');
+this.setState({ lift: -1, scan: scan, beep: true, co: scan.length >= this.state.basket.length ? 'bill' : 'scan' });
+this.later(() => this.setState({ beep: false }), 500);
+}, 600);
+}
+payNow() {
+if (this.state.co !== 'card') return;
+if (this.basketTotal() > this.state.coins) { this.setState({ cardX: 0 }); return; }
+this.sfx('whoosh', 0.6);
+this.setState({ co: 'paying', cardX: 222 });
+this.later(() => { this.sfx('coin'); this.setState({ co: 'paid', coins: this.state.coins - this.basketTotal() }); }, 1200);
+}
+goLive() {
+const q = []; this.state.basket.forEach((e) => { for (let i = 0; i < e.n; i++) q.push(e.k + (e.lucky && e.lucky[i] ? '*' : '')); });
+this.setState({ phase: 'box', queue: q, basket: [], co: '', scan: [], boxSeries: q[0] || 'glitter', act: '' });
+this.say('Streamer lên sóng rồi! Mở hộp đi!');
+}
+toMarket() {
+clearTimeout(this.missT); clearTimeout(this.spawnT);
+this.setState({ phase: 'market', bubble: false, act: '' });
+}
+say(text) { this.setState({ chat: this.state.chat.concat([text]).slice(-3) }); }
+buffIs(k) { return this.state.buff > 0 && this.tools()[this.state.tool].buff === k; }
+scheduleBubble(ms) {
+clearTimeout(this.spawnT);
+this.spawnT = setTimeout(() => {
+if (this.state.phase !== 'play' || this.state.troll || this.state.ev) { this.scheduleBubble(3000); return; }
+const ids = ['ham', 'pan', 'fan', 'pump', 'fea'].filter((k) => k !== this.state.tool);
+this.setState({ bubble: true, tool: ids[Math.floor(Math.random() * ids.length)] });
+this.sfx('glitter', 0.5);
+this.say('Ơ có quà rơi kìa, bấm đi streamer!');
+clearTimeout(this.missT);
+this.missT = setTimeout(() => { this.setState({ bubble: false }); this.scheduleBubble(7000); }, 10000);
+}, ms);
+}
+open() {
+if (!this.state.queue.length || this.state.troll) return;
+const raw = this.state.queue[0], k = raw.replace('*', ''), lucky = raw.indexOf('*') >= 0;
+const wts = this.seriesList()[k].w.map((w, i) => (lucky && i < 3 ? 0 : w));
+const tot = wts.reduce((a, b) => a + b, 0);
+const list = this.drops();
+let r = Math.random() * tot, pick = list[0];
+for (let i = 0; i < list.length; i++) { if (r < wts[i]) { pick = list[i]; break; } r -= wts[i]; }
+clearTimeout(this.missT);
+this.setState({ torn: false, band: false, phase: 'shake', drop: pick, queue: this.state.queue.slice(1), boxSeries: k, act: '', bubble: false });
+const opened = this.state.opened + 1;
+this.setState({ opened: opened });
+this.sfx('tick');
+this.later(() => { this.sfx(pick.rarity !== 'Thường' ? 'fanfare' : 'pop'); this.setState({ phase: 'play', conf: pick.rarity !== 'Thường' }); this.say(pick.line); this.scheduleBubble(4000); if (pick.rarity !== 'Thường') this.later(() => this.setState({ conf: false }), 2600); }, 1300);
+}
+startAd() {
+if (!this.state.bubble || this.state.phase !== 'play' || this.state.ev) return;
+clearTimeout(this.missT); clearTimeout(this.spawnT);
+this.setState({ bubble: false, troll: 'ad', adLeft: 3 });
+clearInterval(this.adTick);
+this.adTick = setInterval(() => {
+const n = Math.max(0, this.state.adLeft - 1);
+this.setState({ adLeft: n });
+if (n === 0) clearInterval(this.adTick);
+}, 1000);
+}
+closeAd() {
+const t = this.tools()[this.state.tool];
+const a = t.act[1], b = a + t.hit[1], c = b + t.react[1];
+this.setState({ troll: 'act', act: '' });
+this.later(() => { this.sfx({ ham: 'bonk', pan: 'gong', fan: 'whoosh', pump: 'boing', fea: 'bubble' }[this.state.tool]); this.setState({ troll: 'hit' }); this.say(t.chat[0]); }, a);
+this.later(() => { this.setState({ troll: 'react' }); this.say(t.chat[1]); }, b);
+this.later(() => {
+this.celebrate();
+this.setState({ troll: 'reward', buff: 30, viewers: this.state.viewers + 1768 });
+clearInterval(this.buffTick);
+this.buffTick = setInterval(() => {
+const v = Math.max(0, this.state.buff - 1);
+this.setState({ buff: v });
+if (v === 0) clearInterval(this.buffTick);
+}, 1000);
+}, c);
+this.later(() => { this.setState({ troll: '' }); this.scheduleBubble(9000); }, c + 2500);
+}
+evReady() { return this.state.phase === 'play' && !this.state.troll && !this.state.ev; }
+celebrate() { this.sfx('win'); this.setState({ conf: true }); this.later(() => this.setState({ conf: false }), 2600); }
+evBegin(ev, line) {
+clearTimeout(this.missT); clearTimeout(this.spawnT);
+this.setState({ ev: ev, bubble: false, panel: false });
+if (line) this.say(line);
+}
+evEnd() { this.setState({ ev: '' }); this.scheduleBubble(6000); }
+catStart() {
+this.evBegin('cat', 'Ơ MÈO! Mèo nhà streamer kìa!!'); this.sfx('whoosh');
+this.catT = setTimeout(() => { this.setState({ ev: 'catLost' }); this.say('Mèo tha squishy đi mất rồi KKK'); }, 3600);
+}
+catch() {
+clearTimeout(this.catT);
+this.sfx('pop'); this.setState({ ev: 'catGot', viewers: this.state.viewers + 500 });
+this.say('Bắt được rồi! Streamer phản xạ đỉnh quá');
+}
+lilyInvite() { this.evBegin('invite', 'Lily Glam đang đột kích phòng live!!'); }
+accept() {
+this.setState({ ev: 'battle', bMe: 0, bLily: 0, bT: 20 });
+clearInterval(this.bTick);
+this.bTick = setInterval(() => {
+const t = this.state.bT - 1;
+const lily = this.state.bLily + 60 + Math.floor(Math.random() * 70);
+if (t <= 0) {
+clearInterval(this.bTick);
+const win = this.state.bMe >= lily;
+if (win) this.celebrate();
+this.setState({ bT: 0, bLily: lily, ev: win ? 'lilyWin' : 'lilyLose', viewers: this.state.viewers + (win ? 3000 : 400) });
+this.say(win ? 'THẮNG LILY RỒI!! Kênh mình đỉnh nhất' : 'Thua sát nút thôi, lần sau phục thù!');
+return;
+}
+this.setState({ bT: t, bLily: lily });
+}, 1000);
+}
+darkStart() {
+this.evBegin('dark', 'Ủa tối thui vậy? Mất điện hả?');
+this.setState({ darkT: 8 });
+clearInterval(this.dTick);
+this.dTick = setInterval(() => {
+const t = this.state.darkT - 1;
+if (t <= 0) { clearInterval(this.dTick); this.setState({ darkT: 0, ev: 'darkEnd', viewers: this.state.viewers + 1200 }); this.say('Có điện lại rồi! Live đèn ngủ chill quá'); return; }
+this.setState({ darkT: t });
+if (t === 6) this.say('Squishy phát sáng đẹp quá trời');
+}, 1000);
+}
+taskStart(src, kind, need, secs) {
+this.setState({ ev: 'task', task: { src: src, kind: kind, need: need, t: secs, secs: secs, prog: 0 } });
+clearInterval(this.tTick);
+this.tTick = setInterval(() => {
+const tk = Object.assign({}, this.state.task);
+tk.t -= 1;
+if (tk.t <= 0) { clearInterval(this.tTick); this.taskEnd(false); return; }
+this.setState({ task: tk });
+}, 1000);
+}
+taskEnd(win) {
+clearInterval(this.tTick);
+const src = this.state.task.src;
+const gain = src === 'vip' ? (win ? 5000 : 0) : (win ? 1500 : 0);
+if (win) this.celebrate();
+this.setState({ ev: src + (win ? 'Win' : 'Lose'), viewers: this.state.viewers + gain, coins: this.state.coins + (src === 'chal' && win ? 500 : 0) });
+this.say(win ? (src === 'vip' ? 'Bông Tuyết shoutout kênh mình kìa!!' : 'Làm được thật luôn! Đỉnh!') : (src === 'vip' ? 'VIP rời phòng rồi... tiếc ghê' : 'Hụt rồi KKK, tay yếu quá streamer ơi'));
+}
+vipStart() { this.evBegin('vipIn', 'Bông Tuyết (2M follow) đã vào phòng live!!'); }
+chalStart() { this.evBegin('chalIn', 'Chat thách: Bóp 20 lần trong 15 giây!'); }
+doubleStart() {
+const list = this.drops(), d2 = list[Math.floor(Math.random() * list.length)];
+this.evBegin('double', 'HAI CON TRONG MỘT HỘP?! May mắn nhất năm!!'); this.celebrate();
+this.setState({ second: d2, viewers: this.state.viewers + 1000 });
+}
+tornStart() { this.evBegin('torn', 'Ơ squishy bị rách một đường kìa...'); this.setState({ torn: true, band: false }); }
+holdDown() {
+if (this.state.phase !== 'play' || this.state.troll || (this.state.ev && ['battle', 'dark', 'task'].indexOf(this.state.ev) < 0)) return;
+this.holdT0 = Date.now();
+this.setState({ holding: true, hold: 'press' });
+}
+holdUp() {
+if (!this.state.holding) return;
+const ms = Date.now() - this.holdT0;
+this.setState({ holding: false, hold: 'release' });
+if (ms > 300) {
+this.skipClick = true;
+const pw = Math.min(1, ms / 1200);
+const d = this.state.drop || this.drops()[0];
+this.doAct('squeeze', Math.round(80 + pw * 160), pw >= 1 ? 'Bóp hết cỡ luôn, phồng lại chậm đã ghê!' : (d.mat === 'sugar' ? 'Rộp rộp nghe đã ghê' : 'Bóp sâu ghê, nhìn nó phồng lại kìa'), true);
+}
+}
+doAct(kind, heart, text, noAnim) {
+if (this.state.phase !== 'play' || this.state.troll) return;
+const rq = this.reqs()[this.state.req];
+const h = heart * (this.buffIs('tim') ? 2 : 1);
+const v = Math.floor(20 + Math.random() * 60) * (this.buffIs('xem') ? 2 : 1);
+const s = { act: noAnim ? '' : kind, n: this.state.n + 1, plus: h, viewers: this.state.viewers + v };
+if (!this.state.done && rq.act === kind) {
+const p = this.state.prog + 1;
+s.prog = p;
+if (p >= rq.need) {
+s.done = true;
+s.coins = this.state.coins + rq.reward * (this.buffIs('xu') ? 2 : 1);
+this.later(() => this.setState({ req: (this.state.req + 1) % 3, prog: 0, done: false }), 1800);
+}
+}
+if (this.state.ev === 'dark') { s.plus = s.plus * 2; }
+if (this.state.ev === 'battle') s.bMe = this.state.bMe + s.plus;
+if (this.state.ev === 'task' && this.state.task.kind === kind) {
+const tk = Object.assign({}, this.state.task, { prog: this.state.task.prog + 1 });
+s.task = tk;
+if (tk.prog >= tk.need) this.later(() => this.taskEnd(true), 50);
+}
+this.setState(s);
+this.say(text);
+const dd = this.state.drop || this.drops()[0];
+this.sfx(kind === 'tap' ? 'pop' : kind === 'throw' ? 'whoosh' : kind === 'stretch' ? 'boing' : (dd.mat === 'sugar' ? 'crunch' : dd.mat === 'jelly' ? 'boing' : dd.mat === 'glitter' ? 'glitter' : 'squish'));
+if (s.done && !this.state.doneSfx) this.sfx('coin');
+}
+renderVals() {
+const st = this.state, d = st.drop || this.drops()[0];
+const SL = this.seriesList(), KEYS = Object.keys(SL);
+const sec = st.second ? st.second.name : '';
+const EV = {
+catGot: ['cat', 'Bắt được mèo rồi!', 'Squishy an toàn. Chat cười lăn lộn, +500 người xem mới.', [['Tiếp tục live', 'close', true]]],
+catLost: ['cat', 'Mèo tha squishy đi mất!', 'May quá, mèo chán rồi nên tha squishy về lại bàn, chỉ dính chút lông mèo. Lần sau nhanh tay hơn nha!', [['Tiếp tục live', 'close', true]]],
+invite: ['lily', 'Lily Glam đột kích!', 'Lily: "Kênh nhỏ xíu mà cũng mở hộp à? Dám PK tim với chị 20 giây không?"', [['Né kèo', 'decline', false], ['Nhận PK', 'accept', true]]],
+lilyWin: ['lily', 'Bạn thắng PK!', 'Lily: "Hừ... may mắn thôi!" +3.000 người xem theo dõi bạn.', [['Tiếp tục live', 'close', true]]],
+lilyLose: ['lily', 'Lily thắng PK...', 'Lily: "Kênh nhỏ mà đòi đấu!" Nhưng fan vẫn ở lại cổ vũ bạn, +400 người xem.', [['Tiếp tục live', 'close', true]]],
+darkEnd: ['bulb', 'Có điện lại rồi!', 'Buổi live đèn ngủ được khen chill quá trời. Squishy phát sáng được cả nghìn tim, +1.200 người xem.', [['Tiếp tục live', 'close', true]]],
+vipIn: ['crown', 'Viewer VIP ghé thăm!', 'Streamer nổi tiếng Bông Tuyết (2M follow) vào xem: "Kéo dãn bé đó 3 lần trong 8 giây cho chị xem nào!"', [['Để sau', 'close', false], ['Làm ngay', 'vipGo', true]]],
+vipWin: ['crown', 'Được VIP shoutout!', 'Bông Tuyết: "Kênh này dễ thương ghê, mọi người follow đi!" +5.000 người xem.', [['Tiếp tục live', 'close', true]]],
+vipLose: ['crown', 'VIP đã rời đi', 'Bông Tuyết chờ hơi lâu nên rời phòng. Lần sau nhanh tay hơn nha.', [['Tiếp tục live', 'close', true]]],
+double: ['dbl', 'Hộp bị lỗi: ra 2 con!', 'Trong hộp có thêm một con ' + sec + '! Chat bùng nổ "may mắn nhất năm", +1.000 người xem. Con thứ 2 đã vào kho.', [['Tuyệt vời!', 'close', true]]],
+chalIn: ['chatb', 'Thử thách từ chat!', 'Chat thách: "Bóp 20 lần trong 15 giây đi streamer!" Thắng được +500 xu. Thua sẽ bị chat trêu.', [['Từ chối', 'chalNo', false], ['Nhận thử thách', 'chalGo', true]]],
+chalWin: ['chatb', 'Hoàn thành thử thách!', 'Chat: "Tay thần luôn!" +500 xu, +1.500 người xem.', [['Tiếp tục live', 'close', true]]],
+chalLose: ['chatb', 'Thua thử thách rồi...', 'Chat: "Tay yếu quá streamer ơi KKK". Không sao, lần sau làm lại!', [['Tiếp tục live', 'close', true]]],
+torn: ['band', 'Squishy bị rách!', 'Bóp mạnh quá nên squishy bị rách một đường nhỏ. Dán băng cá nhân tạm để live tiếp, hoặc mang đi Dọn dẹp để vá cho đẹp.', [['Dán băng tạm', 'bandage', true], ['Mang đi Clean', 'clean', false]]]
+};
+const ACT = {
+close: () => this.evEnd(),
+accept: () => this.accept(),
+decline: () => { this.evEnd(); this.say('Streamer né kèo kìa KKK'); },
+vipGo: () => this.taskStart('vip', 'stretch', 3, 8),
+chalGo: () => this.taskStart('chal', 'squeeze', 20, 15),
+chalNo: () => { this.evEnd(); this.say('Sợ rồi hả streamer? KKK'); },
+bandage: () => { this.setState({ band: true }); this.evEnd(); this.say('Dán băng cá nhân nhìn cưng xỉu'); }
+};
+const rq = this.reqs()[st.req];
+const t = this.tools()[st.tool], tr = st.troll;
+const durs = { tap: 0.5, throw: 1.2, stretch: 0.9, squeeze: d.rise + 0.4 };
+const rar = { 'Thường': ['#FFFFFF', '#CDB2F0', '#3B2A4A', '#FFFFFF'], 'Hiếm': ['#FFF1D6', '#F5B731', '#8A4B0F', '#FFD25A'], 'Bí mật': ['#EDE4FF', '#8A5FD8', '#4B2A9E', '#C9A8FF'] }[d.rarity];
+const face = tr === 'hit' ? t.fHit : (tr === 'react' ? t.fReact : 'happy');
+const op = (f) => (face === f ? '1' : '0');
+const xu = this.buffIs('xu') ? 2 : 1;
+return {
+onMute: () => this.setState({ mute: !this.state.mute }), muteLabel: this.state.mute ? 'Bật âm thanh' : 'Tắt âm thanh', muteIcon: this.state.mute ? 'M16 9 L22 15 M22 9 L16 15' : 'M16 8 Q19 12 16 16 M18.5 5.5 Q24 12 18.5 18.5',
+
+coins: st.coins.toLocaleString('vi-VN'),
+viewers: st.viewers.toLocaleString('vi-VN'),
+reqLabel: rq.label,
+hb: [0, 1, 2, 3, 4, 5].map((j) => { const a = -2.6 + j * 0.42; return { cls: st.n % 2 ? 'fxA' : 'fxB', dx: Math.round(Math.cos(a) * 80), dy: Math.round(Math.sin(a) * 70) }; }),
+coinFly: st.done, coins8: [0, 1, 2, 3, 4, 5, 6, 7].map((j) => ({ x: (j % 4) * 14 - 20, y: Math.floor(j / 4) * 12, d: j * 0.06, dx: 150 - (j % 4) * 14 })),
+confOn: !!st.conf,
+confetti: Array.from({ length: 20 }, (_, j) => ({ x: 10 + (j * 37) % 370, color: ['#FFD25A', '#3CCB9A', '#FF8FB8', '#7FC4F0', '#B79AF0'][j % 5], d: ((j * 7) % 10) / 12, dx: ((j % 5) - 2) * 30 })),
+
+reqStatus: st.done ? 'Xong! +' + rq.reward * xu : st.prog + '/' + rq.need + ' · ' + rq.reward * xu + ' xu',
+reqColor: st.done ? '#1F8A68' : '#5A33C2',
+showBox: st.phase !== 'play',
+boxClass: st.phase === 'shake' ? 'shake' : '',
+glow: st.phase === 'shake' ? 26 : 0,
+glowColor: rar[3],
+showRays: st.phase === 'play' && d.rarity !== 'Thường',
+rayColor: rar[3],
+showSquishy: st.phase === 'play' && st.ev !== 'cat' && st.ev !== 'catLost',
+barOn: st.ev === 'battle' || st.ev === 'task',
+barColor: st.ev === 'battle' ? '#9B59E6' : '#F5B731',
+barLeft: st.ev === 'battle' ? 'Bạn · ' + st.bMe + ' tim' : (st.task ? (st.task.src === 'vip' ? 'Yêu cầu của VIP' : 'Thử thách chat') : ''),
+barMid: st.ev === 'battle' ? 'PK ' + st.bT + 's' : (st.task ? st.task.t + 's' : ''),
+barRight: st.ev === 'battle' ? 'Lily · ' + st.bLily + ' tim' : (st.task ? st.task.prog + '/' + st.task.need : ''),
+barBg: st.ev === 'battle' ? '#9B59E6' : '#F1EDF5',
+barPct: st.ev === 'battle' ? (st.bMe + st.bLily ? Math.round(st.bMe / (st.bMe + st.bLily) * 100) : 50) : (st.task ? Math.round(st.task.prog / st.task.need * 100) : 0),
+barHint: st.ev === 'battle' ? 'Bấm Chạm, Ném, Kéo dãn, Bóp thật nhanh để kiếm tim!' : (st.task ? (st.task.kind === 'stretch' ? 'Bấm Kéo dãn liên tục!' : 'Bấm Bóp liên tục!') : ''),
+darkOn: st.ev === 'dark', darkT: st.darkT || 0,
+glowCls: st.ev === 'dark' ? 'nightGlow' : '',
+opTear: st.torn && !st.band ? '1' : '0', opBand: st.torn && st.band ? '1' : '0',
+catRunning: st.ev === 'cat',
+evCard: EV[st.ev] !== undefined,
+evRaid: st.ev === 'invite' ? 'raid' : '',
+evTwo: st.ev === 'double', evOne: st.ev !== 'double',
+color2: st.second ? st.second.color : '#FFE9C9',
+evIcon: (EV[st.ev] || [])[0] || 'cat',
+evTitle: (EV[st.ev] || [])[1] || '',
+evText: (EV[st.ev] || [])[2] || '',
+evBtns: ((EV[st.ev] || [])[3] || []).map((b) => ({ label: b[0], link: b[1] === 'clean', btn: b[1] !== 'clean', bg: b[2] ? '#7552E0' : '#FFFFFF', fg: b[2] ? '#FFFFFF' : '#5A33C2', border: b[2] ? '0' : '3px solid #CDB2F0', act: ACT[b[1]] || (() => {}) })),
+panelOn: !!st.panel,
+panelNote: this.evReady() ? 'Chọn một sự kiện để thử ngay trong buổi live.' : 'Mở hộp và có squishy trên tay thì mới thử được sự kiện.',
+evList: [['Mèo nhảy lên bàn', 'Mèo cướp squishy, chạm để bắt', () => this.catStart()], ['Mất điện', 'Live đèn ngủ 8 giây, x2 tim', () => this.darkStart()], ['Viewer VIP ghé thăm', 'Làm đúng request để được shoutout', () => this.vipStart()], ['Hộp bị lỗi', 'Ra 2 con trong 1 hộp', () => this.doubleStart()], ['Thử thách từ chat', 'Bóp 20 lần trong 15 giây', () => this.chalStart()], ['Squishy hỏng', 'Bị rách, vá hoặc mang đi Clean', () => this.tornStart()], ['Lily Glam đột kích', 'PK tim 20 giây', () => this.lilyInvite()]].map((e) => ({ name: e[0], desc: e[1], go: e[2], off: !this.evReady() })),
+onPanel: () => this.setState({ panel: true }),
+onPanelClose: () => this.setState({ panel: false }),
+onQuick: () => { this.setState({ phase: 'box', queue: ['glitter', 'spooky', 'sweet', 'vip', 'glitter'], basket: [], pay: '', payOpen: false, boxSeries: 'glitter', act: '' }); this.say('Test nhanh: có sẵn 5 hộp!'); },
+onCatch: () => this.catch(),
+actClass: st.act && !tr ? st.act + (st.n % 2 ? 'A' : 'B') : '',
+dur: durs[st.act] || 0.5,
+color: d.color, name: d.name, material: d.material, rarity: d.rarity,
+rarBg: rar[0], rarBorder: rar[1], rarFg: rar[2],
+auraColor: { 'Thường': 'rgba(255,255,255,0.55)', 'Hiếm': 'rgba(255,200,60,0.75)', 'Bí mật': 'rgba(170,110,255,0.8)' }[d.rarity],
+fwOn: !!st.conf && (st.drop ? st.drop.rarity !== 'Thường' : true),
+fw: Array.from({ length: 5 }, (_, b) => { const pal = { 'Thường': ['#FFFFFF', '#BFE3F7', '#FFB3CB'], 'Hiếm': ['#FFD25A', '#FFB020', '#FFF3A8', '#FF8A4B'], 'Bí mật': ['#C9A8FF', '#FF8FD8', '#7FE0FF', '#FFF3A8', '#9B59E6'] }[st.drop ? st.drop.rarity : 'Hiếm']; return { x: [80, 300, 190, 120, 270][b % 5], y: [200, 230, 140, 330, 320][b % 5], d: (b * 0.35).toFixed(2), flash: pal[0], ps: Array.from({ length: 16 }, (_, j) => ({ c: pal[j % pal.length], dx: Math.round(Math.cos(j / 16 * 6.28) * (70 + (j % 3) * 14)), dy: Math.round(Math.sin(j / 16 * 6.28) * (70 + (j % 3) * 14)) })) }; }),
+
+opJelly: d.mat === 'jelly' ? '1' : '0', opSugar: d.mat === 'sugar' ? '1' : '0', opGlitter: d.mat === 'glitter' ? '1' : '0',
+opHappy: op('happy'), opFlat: op('flat'), opDizzy: op('dizzy'), opShock: op('shock'), opLaugh: op('laugh'),
+showPlus: st.n > 0 && !tr, plus: st.plus, plusClass: st.n % 2 ? 'plusA' : 'plusB',
+canOpen: st.phase !== 'shake' && st.phase !== 'market' && !tr && st.queue.length > 0,
+openLabel: (st.phase === 'box' ? 'Mở hộp ' : 'Mở hộp tiếp ') + (st.queue[0] && SL[st.queue[0].replace('*', '')] ? SL[st.queue[0].replace('*', '')].name : '') + ' · còn ' + st.queue.length,
+outOfBoxes: st.phase === 'play' && !tr && st.queue.length === 0,
+boxColor: SL[st.phase === 'box' && st.queue[0] ? st.queue[0].replace('*', '') : st.boxSeries].color,
+isMarket: st.phase === 'market' && !st.payOpen,
+isCheckout: st.phase === 'market' && !!st.payOpen,
+scallops: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ bg: ['#FFB3CB', '#FFE7A8', '#BFE3F7', '#FFFFFF'][i % 4] })),
+curName: SL[KEYS[st.si]].name.toUpperCase(), curColor: SL[KEYS[st.si]].color, curOdds: SL[KEYS[st.si]].odds,
+single: SL[KEYS[st.si]].price, combo2: Math.round(SL[KEYS[st.si]].price * 1.8 / 10) * 10, combo4: Math.round(SL[KEYS[st.si]].price * 3.4 / 10) * 10,
+singles: [0, 1, 2, 3].map(() => ({ add: () => this.addEntry(1) })),
+combos2: [0, 1].map(() => ({ add: () => this.addEntry(2) })),
+full: this.boxCount() >= 5, full4: this.boxCount() > 3, full2: this.boxCount() > 1,
+onCombo4: () => this.addEntry(4),
+onPrev: () => this.setState({ si: (st.si + KEYS.length - 1) % KEYS.length }),
+onNext: () => this.setState({ si: (st.si + 1) % KEYS.length }),
+basket: st.basket.map((e, i) => ({ label: SL[e.k].name, color: SL[e.k].color, n: e.n, remove: () => this.removeBox(i) })),
+inBasket: [].concat.apply([], st.basket.map((e) => Array.from({ length: e.n }, () => ({ color: SL[e.k].color })))),
+basketCount: this.boxCount(),
+basketEmpty: st.basket.length === 0,
+shakeOn: (st.shakeN || 0) > 0 && st.phase === 'market' && !st.payOpen, shakeCls: (st.shakeN || 0) % 2 ? 'wiggleA' : 'wiggleB', shakeWord: st.shakeWord || '', shakeColor: st.shakeRare ? '#9B59E6' : '#B3611A',
+basketTotal: this.basketTotal().toLocaleString('vi-VN'),
+paid: st.co === 'paid',
+backLocked: st.co !== 'scan' && st.co !== 'bill',
+payLine: { scan: 'Quét mã từng món', bill: 'Đã quét đủ, chốt bill nhé!', card: 'Mời quẹt thẻ', paying: 'Đang xử lý...', paid: 'Cảm ơn quý khách!' }[st.co] || '',
+billLines: (st.scan || []).map((i) => { const e = st.basket[i]; return { label: (e.n > 1 ? 'Combo ' + e.n + ' ' : 'Hộp ') + SL[e.k].name, price: e.price.toLocaleString('vi-VN') }; }),
+billEmpty: !(st.scan || []).length,
+billLabel: st.co === 'scan' ? 'Tạm tính' : 'TỔNG',
+billTotal: (st.scan || []).reduce((a, i) => a + st.basket[i].price, 0).toLocaleString('vi-VN'),
+laser: st.beep ? '#3CCB9A' : '#FF4F7B',
+beepCls: st.beep ? 'beepFlash' : '',
+beep: !!st.beep,
+lifting: st.lift >= 0,
+liftColor: st.lift >= 0 && st.basket[st.lift] ? SL[st.basket[st.lift].k].color : '#B79AF0',
+counter: st.basket.map((e, i) => { const done = (st.scan || []).indexOf(i) >= 0; return { label: (e.n > 1 ? 'Combo ' + e.n : SL[e.k].name), color: SL[e.k].color, boxes: Array.from({ length: Math.min(e.n, 4) }, () => ({})), done: done, op: done ? 0.55 : (st.lift === i ? 0.2 : 1), border: done ? '#9FDCC8' : '#FFFFFF', bg: done ? '#E9FBF3' : '#FFF8EE', lift: () => this.liftItem(i) }; }),
+coHint: { scan: 'Chạm vào từng món để nhấc lên máy quét', bill: 'Đã quét ' + st.basket.length + ' món', card: 'Kéo thẻ sang phải để quẹt', paying: 'Đang xử lý thẻ...', paid: '' }[st.co] || '',
+canClose: st.co === 'bill',
+cardStep: st.co === 'card' || st.co === 'paying',
+cardLeft: 8 + (st.cardX || 0),
+cardTrans: st.dragging ? 'none' : 'left .25s ease-out',
+onCloseBill: () => this.setState({ co: 'card', cardX: 0 }),
+onCardDown: (e) => { if (st.co !== 'card') return; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} const r = e.currentTarget.getBoundingClientRect(); this.dragK = r.width / 100; this.dragX0 = e.clientX; this.dragged = false; this.setState({ dragging: true }); },
+onCardMove: (e) => { if (!this.state.dragging) return; const dx = Math.max(0, Math.min(222, (e.clientX - this.dragX0) / (this.dragK || 1))); if (dx > 6) this.dragged = true; this.setState({ cardX: dx }); },
+onCardUp: () => { if (!this.state.dragging) return; const x = this.state.cardX; this.setState({ dragging: false }); if (x > 150) this.payNow(); else this.setState({ cardX: 0 }); },
+onCardTap: () => { if (!this.dragged && this.state.co === 'card') this.payNow(); },
+onCheckout: () => this.setState({ payOpen: true, co: 'scan', scan: [], lift: -1, cardX: 0, beep: false }),
+onBackMarket: () => this.setState({ payOpen: false }),
+onGoLive: () => { this.setState({ payOpen: false }); this.goLive(); },
+onMarket: () => this.toMarket(),
+locked: st.phase !== 'play' || !!tr || (!!st.ev && ['battle', 'dark', 'task'].indexOf(st.ev) < 0),
+chat: st.chat.map((x) => ({ text: x })),
+tool: st.tool, toolName: t.name, rewardText: t.reward, badge: t.badge,
+showBubble: st.bubble && st.phase === 'play' && !tr,
+isAd: tr === 'ad', adLeft: st.adLeft, adCounting: st.adLeft > 0, adDone: st.adLeft === 0,
+showTool: tr === 'act' || tr === 'hit' || tr === 'react',
+toolClass: tr === 'act' ? t.act[0] : (tr === 'hit' ? t.hit[0] : (tr === 'react' ? t.react[0] : '')),
+tTop: t.top, tLeft: t.left, tSize: t.size, tRot: t.rot,
+dumpClass: tr === 'hit' ? t.dHit : (tr === 'react' ? t.dReact : ''),
+wobbleClass: tr === 'react' ? t.wReact : '',
+showStars: tr === 'react' && !!t.stars,
+showBurst: tr === 'hit' && !!t.burst,
+showWind: tr === 'hit' && !!t.wind,
+quake: tr === 'hit' && t.shake ? 'quake' : '',
+showSfx: tr === 'hit' || (tr === 'react' && !!t.sfx2),
+sfx: tr === 'react' && t.sfx2 ? t.sfx2 : t.sfx,
+isReward: tr === 'reward',
+hearts: [30, 80, 140, 200, 250, 310, 60, 180, 280, 120].map((x, i) => ({ x: x, d: (i * 0.12).toFixed(2) })),
+buffOn: st.buff > 0, buffLeft: st.buff,
+onBubble: () => this.startAd(),
+onCloseAd: () => this.closeAd(),
+onOpen: () => this.open(),
+onTap: () => this.doAct('tap', 40, 'Dễ thương xỉu'),
+onThrow: () => this.doAct('throw', 120, 'Bay vào mặt luôn KKK'),
+onStretch: () => this.doAct('stretch', 90, 'Dẻo dữ vậy trời'),
+onHoldDown: () => this.holdDown(),
+onHoldUp: () => this.holdUp(),
+holding: !!st.holding,
+holdTf: st.holding ? 'scale(1.36,0.5)' : 'none',
+holdDur: st.holding ? 1.2 : (d.rise + 0.3).toFixed(2),
+holdEase: st.holding ? 'cubic-bezier(.2,.7,.3,1)' : (d.mat === 'jelly' ? 'cubic-bezier(.3,1.8,.5,1)' : 'cubic-bezier(.2,.8,.25,1)'),
+rareDim: st.phase === 'shake' && !!st.drop && st.drop.rarity !== 'Thường',
+stageZoom: st.phase === 'shake' && !!st.drop && st.drop.rarity !== 'Thường' ? 'rareZoom' : '',
+onSqueeze: () => { if (this.skipClick) { this.skipClick = false; return; } this.doAct('squeeze', 80, d.mat === 'sugar' ? 'Rộp rộp nghe đã ghê' : 'Bóp nữa đi, phồng lại chậm quá đã'); }
+};
+}
+}
+</script>
+<script src="assets/preact.min.umd.js"></script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

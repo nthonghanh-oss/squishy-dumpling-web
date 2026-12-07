@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Phòng thử chất liệu – Squishy Dumpling</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5A33C2}a:hover{color:#3E2390}
+.jigA{animation:jigA .9s ease-out}.jigB{animation:jigB .9s ease-out}
+@keyframes jigA{0%{transform:scale(1.2,.76)}20%{transform:scale(.88,1.14)}40%{transform:scale(1.08,.93)}60%{transform:scale(.96,1.04)}80%{transform:scale(1.02,.98)}100%{transform:none}}@keyframes jigB{0%{transform:scale(1.2,.76)}20%{transform:scale(.88,1.14)}40%{transform:scale(1.08,.93)}60%{transform:scale(.96,1.04)}80%{transform:scale(1.02,.98)}100%{transform:none}}
+.wordA{animation:wordA .9s ease-out forwards}.wordB{animation:wordB .9s ease-out forwards}
+@keyframes wordA{from{transform:translateY(10px) scale(.6);opacity:0}25%{transform:translateY(0) scale(1.1);opacity:1}to{transform:translateY(-26px);opacity:0}}@keyframes wordB{from{transform:translateY(10px) scale(.6);opacity:0}25%{transform:translateY(0) scale(1.1);opacity:1}to{transform:translateY(-26px);opacity:0}}
+.crumbA{animation:crumbA 1s ease-in forwards}.crumbB{animation:crumbB 1s ease-in forwards}
+@keyframes crumbA{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--dx),70px) rotate(180deg);opacity:0}}@keyframes crumbB{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--dx),70px) rotate(180deg);opacity:0}}
+.swirl{transform-box:fill-box;transform-origin:center;animation:swirl 3s linear infinite}
+@keyframes swirl{to{transform:rotate(360deg)}}
+.sq{transform-origin:50% 100%}
+.pad:focus-visible{outline:3px solid #7552E0;outline-offset:4px}
+</style>
+
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #2B2135; }
+#dc-stage { position: absolute; width: 1400px; height: 840px; transform-origin: 0 0; box-shadow: 0 20px 60px rgba(0,0,0,0.35); border-radius: 24px; overflow: hidden; }
+</style>
+</head>
+<body>
+<div id="dc-stage" data-w="1400" data-h="840"><div id="dc-root"></div></div>
+<template id="dc-template">
+
+<div style="width: 1400px; height: 840px; box-sizing: border-box; padding: 40px 44px; background: linear-gradient(160deg, #FFF5FA 0%, #F3ECFF 100%); font-family: 'Nunito', sans-serif; color: #3B2A4A; display: flex; flex-direction: column; gap: 22px">
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+<symbol id="body" viewBox="0 0 200 170"><path d="M100 38 C150 38 188 72 188 112 C188 150 150 162 100 162 C50 162 12 150 12 112 C12 72 50 38 100 38 Z"></path><path d="M82 44 C84 20 116 20 118 44 Z"></path></symbol>
+<symbol id="face" viewBox="0 0 200 170"><circle cx="74" cy="108" r="11" fill="#3A1A1A"></circle><circle cx="126" cy="108" r="11" fill="#3A1A1A"></circle><circle cx="70" cy="104" r="4" fill="#FFFFFF"></circle><circle cx="122" cy="104" r="4" fill="#FFFFFF"></circle><path d="M90 128 Q100 138 110 128" stroke="#3A1A1A" stroke-width="4" fill="none" stroke-linecap="round"></path><ellipse cx="56" cy="128" rx="11" ry="6" fill="#FF9EB5" opacity="0.8"></ellipse><ellipse cx="144" cy="128" rx="11" ry="6" fill="#FF9EB5" opacity="0.8"></ellipse></symbol>
+<symbol id="squint" viewBox="0 0 200 170"><path d="M62 108 L84 100 M62 108 L84 116 M138 108 L116 100 M138 108 L116 116" stroke="#3A1A1A" stroke-width="5" stroke-linecap="round"></path><ellipse cx="100" cy="134" rx="8" ry="9" fill="#3A1A1A"></ellipse><ellipse cx="56" cy="128" rx="12" ry="7" fill="#FF8FAE"></ellipse><ellipse cx="144" cy="128" rx="12" ry="7" fill="#FF8FAE"></ellipse></symbol>
+</defs></svg>
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 900; letter-spacing: 0.14em; color: #8A5FD8">SQUISHY DUMPLING · HỆ THỐNG CHẤT LIỆU</span>
+<h1 style="margin: 0; font-size: 40px; font-weight: 900">Phòng thử chất liệu</h1>
+<p style="margin: 0; font-size: 16px; font-weight: 700; color: #5E4C6C">Giữ chuột hoặc ngón tay lên từng con để bóp, thả ra để xem cách phồng lại. Cùng một hình dáng, mỗi chất liệu một cảm giác: độ hiếm sờ được, không chỉ là cái nhãn.</p>
+</div>
+<span style="flex-shrink: 0; background: #FFFFFF; border-radius: 16px; padding: 10px 14px; font-size: 13px; font-weight: 800; color: #5E4C6C; max-width: 300px">Âm thanh và rung trong game thật được mô phỏng ở đây bằng chữ bật lên khi bóp.</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; flex-grow: 1">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="5">
+<div style="background: #FFFFFF; border-radius: 26px; border: 3px solid {{c.border}}; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 20px; font-weight: 900">{{c.mat}}</span>
+<span style="background: {{c.rarBg}}; color: {{c.rarFg}}; border-radius: 10px; padding: 3px 10px; font-size: 12px; font-weight: 900">{{c.rarity}}</span>
+</div>
+<button class="pad" onPointerDown="{{c.down}}" onPointerUp="{{c.up}}" onPointerLeave="{{c.up}}" onPointerCancel="{{c.up}}" onClick="{{c.tap}}" aria-label="Bóp thử {{c.name}}" style="position: relative; height: 210px; border-radius: 22px; border: 0; background: {{c.pad}}; padding: 0; cursor: pointer; touch-action: none; display: flex; align-items: flex-end; justify-content: center; overflow: visible">
+<span class="{{c.wordCls}}" style="position: absolute; top: 8px; left: 0; right: 0; text-align: center; font-size: 24px; font-weight: 900; color: {{c.wordColor}}; opacity: 0; pointer-events: none">{{c.word}}</span>
+<div class="sq {{c.jig}}" style="transform: {{c.tf}}; transition: transform {{c.dur}}s {{c.ease}}; margin-bottom: 14px; pointer-events: none">
+<svg width="200" height="170" viewBox="0 0 200 170" aria-hidden="true" style="overflow: visible">
+<g fill="{{c.color}}" stroke="rgba(70,20,50,0.25)" stroke-width="5" opacity="{{c.alpha}}"><use href="#body"></use></g>
+<g opacity="{{c.opMochi}}" fill="#FFFFFF"><ellipse cx="60" cy="76" rx="22" ry="10" opacity="0.5" transform="rotate(-28 60 76)"></ellipse><circle cx="140" cy="70" r="3" opacity="0.6"></circle><circle cx="150" cy="80" r="2" opacity="0.6"></circle></g>
+<g opacity="{{c.opJelly}}"><ellipse cx="62" cy="72" rx="20" ry="9" fill="#FFFFFF" opacity="0.85" transform="rotate(-30 62 72)"></ellipse><circle cx="140" cy="132" r="7" fill="#FFFFFF" opacity="0.45"></circle><circle cx="120" cy="146" r="4" fill="#FFFFFF" opacity="0.45"></circle><circle cx="74" cy="146" r="5" fill="#FFFFFF" opacity="0.4"></circle><path d="M40 120 Q100 168 160 120" stroke="#FFFFFF" stroke-width="4" fill="none" opacity="0.4"></path></g>
+<g opacity="{{c.opSponge}}" fill="#5E9C58"><circle cx="50" cy="96" r="3"></circle><circle cx="64" cy="84" r="2.5"></circle><circle cx="150" cy="92" r="3"></circle><circle cx="138" cy="70" r="2.5"></circle><circle cx="160" cy="120" r="2.5"></circle><circle cx="44" cy="126" r="2.5"></circle><circle cx="96" cy="58" r="2"></circle><circle cx="112" cy="150" r="2.5"></circle><circle cx="80" cy="150" r="2"></circle><circle cx="170" cy="104" r="2"></circle></g>
+<g opacity="{{c.opSugar}}" fill="#FFFFFF"><rect x="56" y="62" width="5" height="5" rx="1" transform="rotate(20 58 64)"></rect><rect x="90" y="52" width="5" height="5" rx="1"></rect><rect x="130" y="58" width="5" height="5" rx="1" transform="rotate(40 132 60)"></rect><rect x="160" y="86" width="5" height="5" rx="1"></rect><rect x="38" y="94" width="5" height="5" rx="1" transform="rotate(30 40 96)"></rect><rect x="150" y="138" width="5" height="5" rx="1"></rect><rect x="48" y="140" width="5" height="5" rx="1" transform="rotate(15 50 142)"></rect><rect x="112" y="70" width="4" height="4" rx="1"></rect></g>
+<g opacity="{{c.crack}}" style="transition: opacity {{c.crackDur}}s ease-out" stroke="#B3761A" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M70 60 L84 74 L78 86 L92 96"></path><path d="M132 58 L122 74 L132 84"></path><path d="M150 96 L138 104 L148 116"></path><path d="M46 108 L58 116"></path></g>
+<g opacity="{{c.opGlit}}">
+<sc-for list="{{c.dots}}" as="g" hint-placeholder-count="12"><circle cx="{{g.cx}}" cy="{{g.cy}}" r="{{g.r}}" fill="{{g.fill}}" style="transform: translate({{g.x}}px, {{g.y}}px); transition: transform {{g.d}}s cubic-bezier(.3,1.4,.5,1)"></circle></sc-for>
+<path class="swirl" d="M90 110 q10 -14 20 0 q10 14 20 0" stroke="#FFF3A8" stroke-width="2" fill="none" opacity="0.6"></path>
+</g>
+<ellipse cx="{{c.dx}}" cy="{{c.dy}}" rx="{{c.dentR}}" ry="{{c.dentRy}}" fill="#3A1A1A" opacity="{{c.dentOp}}" style="transition: opacity {{c.dentDur}}s ease-out"></ellipse>
+<g opacity="{{c.opFace}}"><use href="#face"></use></g>
+<g opacity="{{c.opSquint}}"><use href="#squint"></use></g>
+</svg>
+</div>
+<sc-if value="{{c.isSugar}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; bottom: 60px; width: 0; height: 0; pointer-events: none">
+<sc-for list="{{c.crumbs}}" as="k" hint-placeholder-count="6"><span class="{{k.cls}}" style="position: absolute; left: {{k.x}}px; top: 0; width: 6px; height: 6px; border-radius: 2px; background: #FFFFFF; border: 1px solid #F0C060; opacity: 0; --dx: {{k.dx}}px"></span></sc-for>
+</div>
+</sc-if>
+</button>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 900">{{c.name}}</span>
+<span style="font-size: 13px; font-weight: 700; color: #5E4C6C; line-height: 1.35">{{c.desc}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{c.stats}}" as="t" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 78px; font-size: 12px; font-weight: 800; color: #5E4C6C">{{t.label}}</span><div style="flex-grow: 1; height: 8px; border-radius: 4px; background: #EDE4F5; overflow: hidden"><div style="width: {{t.pct}}%; height: 100%; background: {{t.color}}; border-radius: 4px"></div></div></div>
+</sc-for>
+</div>
+<div style="margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; font-size: 12px; font-weight: 700; color: #5E4C6C">
+<span style="background: #FBF8FF; border-radius: 10px; padding: 6px 8px"><b style="color: #3B2A4A">Phồng lại</b><br>{{c.rise}}</span>
+<span style="background: #FBF8FF; border-radius: 10px; padding: 6px 8px"><b style="color: #3B2A4A">Âm thanh</b><br>"{{c.word}}"</span>
+<span style="background: #FBF8FF; border-radius: 10px; padding: 6px 8px"><b style="color: #3B2A4A">Rung</b><br>{{c.haptic}}</span>
+<span style="background: #FBF8FF; border-radius: 10px; padding: 6px 8px"><b style="color: #3B2A4A">Hợp nhất</b><br>{{c.best}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</template>
+<script type="text/plain" id="dc-logic">
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { press: -1, dents: [[100, 100], [100, 100], [100, 100], [100, 100], [100, 100]], n: [0, 0, 0, 0, 0], used: [false, false, false, false, false] };
+this.timers = [];
+}
+componentWillUnmount() { this.timers.forEach(clearTimeout); }
+mats() {
+return [
+{ key: 'mochi', mat: 'Mochi', name: 'Bánh bao Sữa', rarity: 'Thường', color: '#FFE9C9', pad: '#FFF8EE', border: '#F2D9B0', alpha: '1', desc: 'Mềm dẻo, lõm vừa, kéo dãn được xa, phồng lại chậm rãi.', squash: 'scale(1.28,0.68)', press: 0.3, release: 1.4, ease: 'cubic-bezier(.2,.8,.25,1)', rise: '~1,4 giây', word: 'phụp...', wordColor: '#B3761A', haptic: 'Nhẹ, kéo dài', best: 'Kéo dãn', soft: 80, bounce: 35, slow: 55, dentR: 26, dentRy: 12, dentA: 0.22 },
+{ key: 'jelly', mat: 'Jelly', name: 'Bánh bao Dâu', rarity: 'Thường', color: '#FF6F86', pad: '#FFF0F4', border: '#FFB3CB', alpha: '0.88', desc: 'Trong suốt, lõm nông, thả ra nảy tưng tưng rồi rung lắc.', squash: 'scale(1.2,0.76)', press: 0.12, release: 0.9, ease: 'linear', rise: '~0,6 giây, nảy 3 lần', word: 'bọc bọc!', wordColor: '#D6336C', haptic: 'Nhịp ngắn liên tục', best: 'Ném, lắc máy', soft: 40, bounce: 100, slow: 15, dentR: 16, dentRy: 8, dentA: 0.15 },
+{ key: 'sponge', mat: 'Bọt biển', name: 'Bánh bao Matcha', rarity: 'Thường', color: '#8FD48A', pad: '#EEF9EC', border: '#BFE6BB', alpha: '1', desc: 'Lõm sâu nhất, ép dẹp được, vết lõm ở lại lâu rồi phồng rất chậm.', squash: 'scale(1.34,0.5)', press: 0.45, release: 2.8, ease: 'cubic-bezier(.15,.6,.2,1)', rise: '~2,8 giây', word: 'xììì...', wordColor: '#2E7A3A', haptic: 'Rất nhẹ', best: 'Ép dẹp', soft: 100, bounce: 10, slow: 100, dentR: 34, dentRy: 18, dentA: 0.3 },
+{ key: 'sugar', mat: 'Phủ đường', name: 'Bánh bao Xoài', rarity: 'Hiếm', color: '#FFC94D', pad: '#FFF7E0', border: '#F5B731', alpha: '1', desc: 'Lớp vỏ đường nứt rộp rộp khi bóp, vụn đường rơi ra, vết nứt tự liền sau vài giây.', squash: 'scale(1.14,0.84)', press: 0.1, release: 1.0, ease: 'cubic-bezier(.3,1.4,.5,1)', rise: '~1 giây, vết nứt liền sau 2 giây', word: 'rộp rộp!', wordColor: '#B3611A', haptic: 'Lách tách', best: 'Bóp', soft: 55, bounce: 45, slow: 40, dentR: 18, dentRy: 9, dentA: 0.15 },
+{ key: 'glitter', mat: 'Kim tuyến lỏng', name: 'Bánh bao Khoai môn', rarity: 'Bí mật', color: '#B79AF0', pad: '#F3ECFF', border: '#9B59E6', alpha: '0.92', desc: 'Nhân lỏng bên trong, kim tuyến dạt ra khỏi ngón tay rồi xoáy chảy về.', squash: 'scale(1.22,0.74)', press: 0.2, release: 1.1, ease: 'cubic-bezier(.3,1.5,.5,1)', rise: '~1,1 giây, kim tuyến chảy về 1,6 giây', word: 'óc ách~', wordColor: '#6A3FC9', haptic: 'Sóng lăn tăn', best: 'Bóp, nghiêng máy', soft: 60, bounce: 60, slow: 45, dentR: 20, dentRy: 10, dentA: 0.12 }
+];
+}
+down(i, e) {
+const r = e.currentTarget.getBoundingClientRect();
+const x = (e.clientX - r.left) / (r.width) * 200;
+const y = Math.max(50, Math.min(160, ((e.clientY - r.top) / (r.height || 1)) * 210 - 26));
+const dents = this.state.dents.slice(); dents[i] = [Math.max(30, Math.min(170, x)), y];
+const n = this.state.n.slice(); n[i] += 1;
+const used = this.state.used.slice(); used[i] = true;
+this.tapped = true;
+this.setState({ press: i, dents: dents, n: n, used: used });
+}
+up(i) {
+if (this.state.press !== i) return;
+this.setState({ press: -1, rel: i });
+}
+tap(i) {
+if (this.tapped) { this.tapped = false; return; }
+const n = this.state.n.slice(); n[i] += 1;
+const used = this.state.used.slice(); used[i] = true;
+const dents = this.state.dents.slice(); dents[i] = [100, 100];
+this.setState({ press: i, n: n, used: used, dents: dents });
+this.timers.push(setTimeout(() => this.up(i), 350));
+}
+renderVals() {
+const st = this.state;
+const rar = { 'Thường': ['#F1EDF5', '#3B2A4A'], 'Hiếm': ['#FFE7A8', '#8A4B0F'], 'Bí mật': ['#EDE4FF', '#4B2A9E'] };
+const dotsBase = [[60, 90, 3], [80, 70, 2.5], [120, 66, 3], [150, 92, 2.5], [140, 128, 3.5], [100, 140, 3], [60, 130, 2.5], [86, 108, 2], [116, 112, 3], [160, 116, 2], [44, 110, 2], [104, 86, 2.5]];
+return {
+cards: this.mats().map((m, i) => {
+const p = st.press === i;
+const odd = st.n[i] % 2;
+const used = st.used[i];
+const d = st.dents[i];
+const isJelly = m.key === 'jelly';
+return {
+mat: m.mat, name: m.name, rarity: m.rarity, rarBg: rar[m.rarity][0], rarFg: rar[m.rarity][1],
+color: m.color, pad: m.pad, border: m.border, alpha: m.alpha, desc: m.desc,
+tf: p ? m.squash : 'none',
+dur: p ? m.press : (isJelly ? 0 : m.release),
+ease: p ? 'ease-out' : m.ease,
+jig: isJelly && !p && used && st.rel === i ? (odd ? 'jigA' : 'jigB') : '',
+opMochi: m.key === 'mochi' ? '1' : '0', opJelly: isJelly ? '1' : '0', opSponge: m.key === 'sponge' ? '1' : '0', opSugar: m.key === 'sugar' ? '1' : '0', opGlit: m.key === 'glitter' ? '1' : '0',
+crack: m.key === 'sugar' && p ? '1' : '0', crackDur: p ? 0.05 : 2.2,
+isSugar: m.key === 'sugar',
+crumbs: [-30, -14, 0, 12, 26, 38].map((x, j) => ({ x: x, dx: (j - 2.5) * 14, cls: m.key === 'sugar' && used && (p || st.rel === i) ? (odd ? 'crumbA' : 'crumbB') : '' })),
+dots: dotsBase.map((b) => {
+let x = 0, y = 0;
+if (p) { const vx = b[0] - d[0], vy = b[1] - d[1], len = Math.max(Math.hypot(vx, vy), 1); const f = Math.max(0, 1 - len / 110) * 34; x = vx / len * f; y = vy / len * f; }
+return { cx: b[0], cy: b[1], r: b[2], fill: b[2] > 2.8 ? '#FFF3A8' : '#FFFFFF', x: x.toFixed(1), y: y.toFixed(1), d: p ? 0.35 : 1.6 };
+}),
+dx: d[0], dy: d[1], dentR: m.dentR, dentRy: m.dentRy, dentOp: p ? m.dentA : 0, dentDur: p ? 0.1 : m.release,
+opFace: p ? '0' : '1', opSquint: p ? '1' : '0',
+word: m.word, wordColor: m.wordColor, wordCls: used && (p || st.rel === i) ? (odd ? 'wordA' : 'wordB') : '',
+stats: [{ label: 'Độ mềm', pct: m.soft, color: '#FF8FB8' }, { label: 'Độ nảy', pct: m.bounce, color: '#5FA8E0' }, { label: 'Phồng chậm', pct: m.slow, color: '#3CB878' }],
+rise: m.rise, haptic: m.haptic, best: m.best,
+down: (e) => this.down(i, e), up: () => this.up(i), tap: () => this.tap(i)
+};
+})
+};
+}
+}
+</script>
+<script src="assets/preact.min.umd.js"></script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

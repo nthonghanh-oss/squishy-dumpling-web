@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Trao đổi – Squishy Dumpling</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}@keyframes pop{from{transform:scale(.2);opacity:0}}
+.stamp{animation:stamp .5s cubic-bezier(.5,0,.4,1.4) both}@keyframes stamp{from{transform:scale(3) rotate(-20deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
+.marker{transition:top .45s cubic-bezier(.3,1.5,.5,1)}
+.pump{animation:pump .25s ease-in-out 4 alternate}@keyframes pump{to{transform:translateY(-22px)}}
+.glow{animation:glow 1s ease-in-out infinite alternate}@keyframes glow{to{box-shadow:0 0 0 6px #FFD25A}}
+.sparkle{animation:sparkle 1.2s ease-in-out infinite}@keyframes sparkle{50%{opacity:.2;transform:scale(.7)}}
+.sq{transform-origin:50% 100%}
+.tapA{animation:tapA .5s ease-out}.tapB{animation:tapB .5s ease-out}@keyframes tapA{30%{transform:scale(1.12,.88)}60%{transform:scale(.94,1.08)}}@keyframes tapB{30%{transform:scale(1.12,.88)}60%{transform:scale(.94,1.08)}}
+.squeezeA{animation:squeezeA 1.6s ease-out}.squeezeB{animation:squeezeB 1.6s ease-out}@keyframes squeezeA{12%{transform:scale(1.3,.52)}30%{transform:scale(1.3,.52)}}@keyframes squeezeB{12%{transform:scale(1.3,.52)}30%{transform:scale(1.3,.52)}}
+.stretchA{animation:stretchA .9s ease-out}.stretchB{animation:stretchB .9s ease-out}@keyframes stretchA{35%{transform:scale(1.7,.68)}60%{transform:scale(.85,1.15)}}@keyframes stretchB{35%{transform:scale(1.7,.68)}60%{transform:scale(.85,1.15)}}
+button:disabled{opacity:.4}
+.fxbp{position:absolute;width:10px;height:10px;border-radius:50%;pointer-events:none;animation:fxbp .7s ease-out forwards}@keyframes fxbp{from{transform:translate(0,0) scale(.5);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}
+.fxcf{position:absolute;top:-24px;width:9px;height:14px;border-radius:3px;pointer-events:none;animation:fxcf 2.2s ease-in forwards}@keyframes fxcf{to{transform:translate(var(--dx),900px) rotate(760deg)}}
+.fxA{animation:fxA .7s ease-out forwards}.fxB{animation:fxB .7s ease-out forwards}@keyframes fxA{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}@keyframes fxB{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+.fxCoin{position:absolute;pointer-events:none;animation:fxCoin .9s cubic-bezier(.5,0,.6,1) forwards}@keyframes fxCoin{from{transform:translate(0,0) scale(.7);opacity:0}15%{opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1);opacity:.2}}
+.fwp{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;opacity:0;animation:fwp 1.1s cubic-bezier(.1,.7,.3,1) forwards}@keyframes fwp{0%{transform:translate(0,0) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 40px)) scale(.9);opacity:0}}
+.fwFlash{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;pointer-events:none;opacity:0;animation:fwFlash .5s ease-out forwards}@keyframes fwFlash{0%{transform:scale(.2);opacity:1}100%{transform:scale(2.4);opacity:0}}
+.aura{animation:aura 1.6s ease-in-out infinite alternate}@keyframes aura{from{transform:scale(.9);opacity:.55}to{transform:scale(1.12);opacity:1}}
+</style>
+
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #2B2135; }
+#dc-stage { position: absolute; width: 390px; height: 844px; transform-origin: 0 0; box-shadow: 0 20px 60px rgba(0,0,0,0.35); border-radius: 24px; overflow: hidden; }
+</style>
+</head>
+<body>
+<div id="dc-stage" data-w="390" data-h="844"><div id="dc-root"></div></div>
+<template id="dc-template">
+
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; font-family: 'Nunito', sans-serif; color: #3B2A4A; background: #E59A55; background-image: repeating-linear-gradient(180deg, rgba(255,255,255,0.08) 0 6px, transparent 6px 46px, rgba(120,60,20,0.08) 46px 50px)">
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+<symbol id="bun" viewBox="0 0 200 170"><path d="M100 38 C150 38 188 72 188 112 C188 150 150 162 100 162 C50 162 12 150 12 112 C12 72 50 38 100 38 Z" fill="currentColor" stroke="rgba(70,20,50,0.28)" stroke-width="5"></path><path d="M82 44 C84 20 116 20 118 44 Z" fill="currentColor" stroke="rgba(70,20,50,0.28)" stroke-width="4"></path><ellipse cx="58" cy="78" rx="18" ry="9" fill="#FFFFFF" opacity="0.6" transform="rotate(-30 58 78)"></ellipse></symbol>
+<symbol id="face" viewBox="0 0 200 170"><circle cx="74" cy="108" r="11" fill="#3A1A1A"></circle><circle cx="126" cy="108" r="11" fill="#3A1A1A"></circle><circle cx="70" cy="104" r="4" fill="#FFFFFF"></circle><circle cx="122" cy="104" r="4" fill="#FFFFFF"></circle><path d="M90 128 Q100 138 110 128" stroke="#3A1A1A" stroke-width="4" fill="none" stroke-linecap="round"></path><ellipse cx="56" cy="128" rx="11" ry="6" fill="#FF9EB5" opacity="0.8"></ellipse><ellipse cx="144" cy="128" rx="11" ry="6" fill="#FF9EB5" opacity="0.8"></ellipse></symbol>
+<symbol id="glit" viewBox="0 0 200 170"><g fill="#FFF3A8"><path d="M60 70 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z"></path><path d="M150 80 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z"></path><path d="M110 140 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z"></path></g></symbol>
+<symbol id="girl" viewBox="0 0 200 220"><path d="M26 120 C14 50 186 50 174 120 L182 198 C164 210 150 196 148 178 L52 178 C50 196 36 210 18 198 Z" fill="#FF7FA0"></path><circle cx="44" cy="52" r="25" fill="#FF7FA0"></circle><circle cx="156" cy="52" r="25" fill="#FF7FA0"></circle><ellipse cx="38" cy="44" rx="9" ry="6" fill="#FFFFFF" opacity="0.45"></ellipse><ellipse cx="150" cy="44" rx="9" ry="6" fill="#FFFFFF" opacity="0.45"></ellipse><path d="M58 26 l4 9 10 3 -8 6 2 10 -8 -5 -8 5 2 -10 -8 -6 10 -3 Z M142 26 l4 9 10 3 -8 6 2 10 -8 -5 -8 5 2 -10 -8 -6 10 -3 Z" fill="#FFD25A" stroke="#F0A500" stroke-width="1.5"></path><path d="M60 176 C62 156 138 156 140 176 L148 220 L52 220 Z" fill="#FFFFFF" stroke="#FFB3CB" stroke-width="3"></path><path d="M84 162 L100 176 L116 162" stroke="#FF8FB8" stroke-width="4" fill="none" stroke-linecap="round"></path><circle cx="92" cy="190" r="3" fill="#FF8FB8"></circle><circle cx="108" cy="190" r="3" fill="#FF8FB8"></circle><ellipse cx="100" cy="118" rx="64" ry="60" fill="#FFE8DA"></ellipse><path d="M34 114 C36 58 164 58 166 114 C154 94 142 100 132 86 C124 102 108 98 100 84 C92 98 76 102 68 86 C58 100 46 94 34 114 Z" fill="#FF7FA0"></path><path d="M62 76 Q80 66 96 70" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.5"></path><path d="M62 104 Q72 100 82 104 M118 104 Q128 100 138 104" stroke="#C9506E" stroke-width="3" fill="none" stroke-linecap="round"></path><ellipse cx="74" cy="128" rx="15" ry="18" fill="#5B2D3C"></ellipse><ellipse cx="126" cy="128" rx="15" ry="18" fill="#5B2D3C"></ellipse><ellipse cx="74" cy="135" rx="10" ry="8" fill="#B0456A"></ellipse><ellipse cx="126" cy="135" rx="10" ry="8" fill="#B0456A"></ellipse><circle cx="68" cy="120" r="6.5" fill="#FFFFFF"></circle><circle cx="120" cy="120" r="6.5" fill="#FFFFFF"></circle><circle cx="80" cy="136" r="3" fill="#FFFFFF"></circle><circle cx="132" cy="136" r="3" fill="#FFFFFF"></circle><path d="M58 116 L52 110 M142 116 L148 110" stroke="#5B2D3C" stroke-width="3" stroke-linecap="round"></path><ellipse cx="52" cy="150" rx="13" ry="7.5" fill="#FFB3C6"></ellipse><ellipse cx="148" cy="150" rx="13" ry="7.5" fill="#FFB3C6"></ellipse><path d="M46 152 L50 146 M52 153 L56 147 M142 152 L146 146 M148 153 L152 147" stroke="#FF8FAE" stroke-width="2" stroke-linecap="round"></path><path d="M91 151 Q100 163 109 151 Q100 155 91 151 Z" fill="#C9506E"></path><ellipse cx="100" cy="156" rx="4" ry="2.5" fill="#FF9EB5"></ellipse></symbol>
+<symbol id="mai" viewBox="0 0 200 220"><path d="M30 120 C20 30 180 30 170 120 L170 150 L30 150 Z" fill="#7FC46A"></path><circle cx="100" cy="34" r="16" fill="#FFFFFF" stroke="#3E7A2E" stroke-width="4"></circle><circle cx="100" cy="34" r="7" fill="#3A1A1A"></circle><ellipse cx="100" cy="126" rx="58" ry="58" fill="#FFE3D3"></ellipse><path d="M42 110 C50 60 150 60 158 110 C130 88 70 88 42 110 Z" fill="#F59A4A"></path><path d="M76 128 Q84 118 92 128 M108 128 Q116 118 124 128" stroke="#3A1A1A" stroke-width="5" fill="none" stroke-linecap="round"></path><path d="M88 150 Q100 162 112 150 Z" fill="#C9706E"></path><ellipse cx="66" cy="148" rx="10" ry="6" fill="#FFB3C6"></ellipse><ellipse cx="134" cy="148" rx="10" ry="6" fill="#FFB3C6"></ellipse></symbol>
+<symbol id="rock" viewBox="0 0 60 60"><rect x="12" y="16" width="36" height="32" rx="14" fill="#FFD9BF" stroke="#C9706E" stroke-width="3"></rect><path d="M20 24 L20 34 M28 22 L28 34 M36 22 L36 34" stroke="#C9706E" stroke-width="2.5" stroke-linecap="round"></path></symbol>
+<symbol id="paper" viewBox="0 0 60 60"><rect x="16" y="10" width="28" height="40" rx="12" fill="#FFD9BF" stroke="#C9706E" stroke-width="3"></rect><path d="M23 12 L23 30 M30 10 L30 30 M37 12 L37 30" stroke="#C9706E" stroke-width="2.5" stroke-linecap="round"></path></symbol>
+<symbol id="scis" viewBox="0 0 60 60"><rect x="16" y="30" width="28" height="22" rx="10" fill="#FFD9BF" stroke="#C9706E" stroke-width="3"></rect><rect x="18" y="6" width="9" height="28" rx="4.5" fill="#FFD9BF" stroke="#C9706E" stroke-width="3" transform="rotate(-12 22 30)"></rect><rect x="32" y="6" width="9" height="28" rx="4.5" fill="#FFD9BF" stroke="#C9706E" stroke-width="3" transform="rotate(12 37 30)"></rect></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 C5 15 2 12 2 8 A5 5 0 0 1 12 6 A5 5 0 0 1 22 8 C22 12 19 15 12 21 Z"></path></symbol>
+</defs></svg>
+
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, #FCE4EC 0%, #F6E7FF 60%, #E9C9A8 60%, #DDB48C 100%); display: flex; flex-direction: column; align-items: center; padding: 18px 16px; box-sizing: border-box; gap: 12px">
+<div style="align-self: stretch; display: flex; align-items: center"><a href="index.html" style="display: flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 20px; background: #FFFFFF; font-size: 14px; font-weight: 900; color: #5A33C2">‹ Sảnh</a></div>
+<span style="background: #FFFFFF; border: 4px solid #C9A8FF; border-radius: 22px; padding: 8px 22px; font-size: 24px; font-weight: 900; color: #6A3FC9">Squishy Trade Spot</span>
+<div style="position: relative; width: 340px; height: 400px">
+<svg style="position: absolute; left: 0; top: 40px" width="170" height="187" viewBox="0 0 200 220" aria-hidden="true"><use href="#mai"></use></svg>
+<svg style="position: absolute; right: 0; top: 40px" width="170" height="187" viewBox="0 0 200 220" aria-hidden="true"><use href="#girl"></use></svg>
+<svg style="position: absolute; left: 40px; top: 190px" width="70" height="60" viewBox="0 0 200 170" style="color: #B79AF0" aria-hidden="true"><use href="#bun" style="color: #B79AF0"></use><use href="#glit"></use><use href="#face"></use></svg>
+<svg style="position: absolute; right: 40px; top: 190px; color: #FFC94D" width="70" height="60" viewBox="0 0 200 170" aria-hidden="true"><use href="#bun"></use><use href="#face"></use></svg>
+<div style="position: absolute; left: 30px; right: 30px; top: 250px; height: 70px; border-radius: 20px; background: #FFFFFF; border: 5px solid #C98B55; box-sizing: border-box; display: flex; align-items: center; justify-content: space-around; font-size: 28px; font-weight: 900"><span style="color: #3CB878">✓</span><span style="color: #3D8BE0">+</span><span style="color: #E8467E">✕</span></div>
+<div style="position: absolute; left: 60px; top: 318px; width: 14px; height: 70px; background: #C98B55; border-radius: 4px"></div><div style="position: absolute; right: 60px; top: 318px; width: 14px; height: 70px; background: #C98B55; border-radius: 4px"></div>
+</div>
+<span style="background: #FFFFFF; border-radius: 18px; padding: 10px 16px; font-size: 15px; font-weight: 800; text-align: center">Mai có cả con <b style="color: #6A3FC9">Khoai môn Kim tuyến</b> (Bí mật). Đòi được không?</span>
+<button onClick="{{onToRps}}" style="width: 100%; height: 58px; border-radius: 29px; border: 4px solid #FFFFFF; background: #7552E0; color: #FFFFFF; font-family: inherit; font-size: 19px; font-weight: 900; box-shadow: 0 6px 0 #4E30B0; cursor: pointer">Ngồi vào bàn trade</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isRps}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0">
+<div style="position: absolute; top: 18px; left: 14px; display: flex; align-items: center; gap: 8px">
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; border: 4px solid #7FC46A; box-sizing: border-box; overflow: hidden"><svg width="48" height="53" viewBox="0 0 200 220" aria-hidden="true"><use href="#mai"></use></svg></span>
+<span style="background: #FFFFFF; border-radius: 4px 18px 18px 18px; padding: 8px 14px; font-size: 16px; font-weight: 900">{{rpsLine}}</span>
+</div>
+<div style="position: absolute; top: 96px; left: 40px; right: 40px; height: 520px; border-radius: 26px; background: #FFFFFF; box-shadow: 0 10px 0 #C98B55">
+<div style="position: absolute; top: 50%; left: 16px; right: 16px; border-top: 4px dashed #C98B55"></div>
+<div class="{{rpsAnim}}" style="position: absolute; top: 70px; left: 50%; margin-left: -60px; transform: rotate(180deg)"><svg width="120" height="120" viewBox="0 0 60 60" aria-hidden="true"><use href="#{{npcHand}}"></use></svg></div>
+<div class="{{rpsAnim}}" style="position: absolute; bottom: 70px; left: 50%; margin-left: -60px"><svg width="120" height="120" viewBox="0 0 60 60" aria-hidden="true"><use href="#{{myHand}}"></use></svg></div>
+<sc-if value="{{rpsDone}}" hint-placeholder-val="{{ false }}"><span class="pop" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: {{rpsColor}}; color: #FFFFFF; border-radius: 18px; padding: 8px 18px; font-size: 20px; font-weight: 900; white-space: nowrap">{{rpsResult}}</span></sc-if>
+</div>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 40px; background: #FFFFFF; border: 4px solid #A9D8F5; border-radius: 26px; padding: 12px; display: flex; justify-content: space-around">
+<sc-if value="{{rpsPick}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: space-around; width: 100%">
+<button onClick="{{onScis}}" aria-label="Kéo" style="width: 84px; height: 84px; border-radius: 20px; border: 3px solid #A9D8F5; background: #F2FAFF; cursor: pointer"><svg width="64" height="64" viewBox="0 0 60 60" aria-hidden="true"><use href="#scis"></use></svg></button>
+<button onClick="{{onRock}}" aria-label="Búa" style="width: 84px; height: 84px; border-radius: 20px; border: 3px solid #A9D8F5; background: #F2FAFF; cursor: pointer"><svg width="64" height="64" viewBox="0 0 60 60" aria-hidden="true"><use href="#rock"></use></svg></button>
+<button onClick="{{onPaper}}" aria-label="Bao" style="width: 84px; height: 84px; border-radius: 20px; border: 3px solid #A9D8F5; background: #F2FAFF; cursor: pointer"><svg width="64" height="64" viewBox="0 0 60 60" aria-hidden="true"><use href="#paper"></use></svg></button>
+</div>
+</sc-if>
+<sc-if value="{{rpsNext}}" hint-placeholder-val="{{ false }}">
+<button class="pop" onClick="{{onToBoard}}" style="width: 100%; height: 60px; border-radius: 30px; border: 0; background: #7552E0; color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 900; cursor: pointer">{{rpsBtn}}</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isBoard}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0">
+<div style="position: absolute; top: 14px; left: 12px; right: 12px; display: flex; align-items: flex-start; gap: 8px">
+<span style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; border: 4px solid #7FC46A; box-sizing: border-box; overflow: hidden; flex-shrink: 0"><svg width="44" height="48" viewBox="0 0 200 220" aria-hidden="true"><use href="#mai"></use></svg></span>
+<div style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1; min-width: 0">
+<span class="pop" style="background: #FFFFFF; border-radius: 4px 16px 16px 16px; padding: 7px 12px; font-size: 13px; font-weight: 800; line-height: 1.3">{{speech}}</span>
+<span style="display: flex; gap: 2px" aria-label="Kiên nhẫn của Mai"><sc-for list="{{pat}}" as="p" hint-placeholder-count="3"><svg width="16" height="16" style="fill: {{p.c}}" aria-hidden="true"><use href="#heart"></use></svg></sc-for></span>
+</div>
+</div>
+
+<div style="position: absolute; top: 112px; left: 10px; width: 40px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-size: 10px; font-weight: 900; color: #FFFFFF; text-align: center; line-height: 1.1">Good trade</span>
+<div style="position: relative; width: 18px; height: 330px; border-radius: 9px; border: 3px solid #FFFFFF; background: linear-gradient(180deg, #3CCB9A 0%, #FFD25A 50%, #F25C7A 100%)">
+<span class="marker" style="position: absolute; left: -9px; top: {{meter}}%; width: 30px; height: 10px; margin-top: -5px; border-radius: 5px; background: #3B2A4A; border: 2px solid #FFFFFF"></span>
+</div>
+<span style="font-size: 10px; font-weight: 900; color: #FFFFFF; text-align: center; line-height: 1.1">Bad trade</span>
+</div>
+
+<div style="position: absolute; top: 96px; left: 58px; right: 16px; height: 470px; border-radius: 26px; background: #FFFFFF; box-shadow: 0 10px 0 #C98B55; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 900; color: #6E5A7E">MAI ĐƯA</span><span style="font-size: 12px; font-weight: 900; color: #4B2A9E">{{recv}} xu</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; height: 86px">
+<sc-for list="{{npcSlots}}" as="s" hint-placeholder-count="4">
+<sc-if value="{{s.filled}}" hint-placeholder-val="{{ false }}"><span class="pop" style="position: relative; border-radius: 16px; border: 3px solid {{s.border}}; background: {{s.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px"><svg width="48" height="41" viewBox="0 0 200 170" style="color: {{s.color}}" aria-hidden="true"><use href="#bun"></use><g opacity="{{s.glit}}"><use href="#glit"></use></g><use href="#face"></use></svg><span style="font-size: 10px; font-weight: 900; color: #3B2A4A; text-align: center; line-height: 1.1">{{s.name}}</span></span></sc-if>
+<sc-if value="{{s.empty}}" hint-placeholder-val="{{ true }}"><span style="border-radius: 16px; border: 3px dashed #E3D8EE"></span></sc-if>
+</sc-for>
+</div>
+<div style="display: flex; gap: 6px">
+<button onClick="{{onAccept}}" style="flex: 1; display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 14px; border: 2px solid #9FDCC8; background: #E9FBF3; font-family: inherit; font-size: 11px; font-weight: 900; color: #1F7A4E; cursor: pointer"><b style="font-size: 20px">✓</b>Đồng ý</button>
+<button onClick="{{onAskMore}}" style="flex: 1; display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 14px; border: 2px solid #A9D8F5; background: #EEF6FF; font-family: inherit; font-size: 11px; font-weight: 900; color: #1C5FA8; cursor: pointer"><b style="font-size: 20px">+</b>Đòi thêm</button>
+<button onClick="{{onReject}}" style="flex: 1; display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 14px; border: 2px solid #FFB3CB; background: #FFF0F4; font-family: inherit; font-size: 11px; font-weight: 900; color: #B8234A; cursor: pointer"><b style="font-size: 20px">✕</b>Đổi món</button>
+</div>
+<div style="border-top: 4px dashed #C98B55; margin: 2px 0"></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 900; color: #6E5A7E">BẠN ĐƯA</span><span style="font-size: 12px; font-weight: 900; color: #C42D52">{{given}} xu</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; height: 86px">
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="4">
+<sc-if value="{{s.filled}}" hint-placeholder-val="{{ false }}"><button class="pop" onClick="{{s.remove}}" aria-label="Bỏ {{s.name}} ra" style="border-radius: 16px; border: 3px solid #A9D8F5; background: #F2FAFF; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px; font-family: inherit; cursor: pointer"><svg width="48" height="41" viewBox="0 0 200 170" style="color: {{s.color}}" aria-hidden="true"><use href="#bun"></use><use href="#face"></use></svg><span style="font-size: 10px; font-weight: 900; color: #3B2A4A">{{s.name}}</span></button></sc-if>
+<sc-if value="{{s.empty}}" hint-placeholder-val="{{ true }}"><span style="border-radius: 16px; border: 3px dashed #E3D8EE"></span></sc-if>
+</sc-for>
+</div>
+<span style="text-align: center; font-size: 12px; font-weight: 800; color: #6E5A7E">{{boardHint}}</span>
+<div style="margin-top: auto; display: flex; gap: 8px">
+<button onClick="{{onClear}}" style="flex: 1; height: 44px; border-radius: 22px; border: 3px solid #E3D8EE; background: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 900; color: #6E5A7E; cursor: pointer">Rút hết đồ</button>
+<button onClick="{{onAddMore}}" style="flex: 1; height: 44px; border-radius: 22px; border: 0; background: #7552E0; font-family: inherit; font-size: 13px; font-weight: 900; color: #FFFFFF; cursor: pointer">+ Thêm đồ của bạn</button>
+</div>
+</div>
+
+<div class="{{trayGlow}}" style="position: absolute; left: 10px; right: 10px; bottom: 16px; height: 246px; border-radius: 28px; background: #D9C8FA; border: 4px solid #9B7FE6; box-sizing: border-box; padding: 10px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 6px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" style="height: 36px; padding: 0 14px; border-radius: 14px 14px 6px 6px; border: 0; background: {{t.bg}}; color: {{t.fg}}; font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer">{{t.label}}</button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{inv}}" as="i" hint-placeholder-count="6">
+<button onClick="{{i.add}}" disabled="{{i.none}}" aria-label="Đặt {{i.name}} lên bàn" style="position: relative; height: 78px; border-radius: 16px; border: 3px solid {{i.border}}; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px; font-family: inherit; cursor: pointer">
+<span style="position: absolute; top: -7px; right: -5px; background: #3D8BE0; color: #FFFFFF; font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 8px">{{i.left}}</span>
+<svg width="46" height="39" viewBox="0 0 200 170" style="color: {{i.color}}" aria-hidden="true"><use href="#bun"></use><use href="#face"></use></svg>
+<span style="font-size: 11px; font-weight: 900; color: #3B2A4A">{{i.name}}</span>
+<sc-if value="{{i.star}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -8px; left: -4px; background: #E8467E; color: #FFFFFF; font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 7px">Mai thích</span></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasResult}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(40,25,60,0.6); display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box; z-index: 10">
+<div class="pop" style="width: 100%; background: #FFFFFF; border-radius: 32px; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span class="stamp" style="display: flex; align-items: center; justify-content: center; width: 116px; height: 116px; border-radius: 50%; border: 8px solid {{resColor}}; color: {{resColor}}; font-size: 60px; font-weight: 900">{{resMark}}</span>
+<span style="font-size: 22px; font-weight: 900">{{resTitle}}</span>
+<span style="font-size: 15px; font-weight: 700; color: #5E4C6C; line-height: 1.4">{{resText}}</span>
+<sc-if value="{{gotItem}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{onGoHome}}" style="width: 100%; height: 56px; border-radius: 28px; border: 0; background: #E8467E; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 900; box-shadow: 0 5px 0 #B02A5E; cursor: pointer">Mang squishy mới về nhà</button>
+</sc-if>
+<button onClick="{{onReset}}" style="width: 100%; height: 48px; border-radius: 24px; border: 3px solid #CDB2F0; background: #FFFFFF; color: #5A33C2; font-family: inherit; font-size: 16px; font-weight: 900; cursor: pointer">Trade lại từ đầu</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, #E4F5D8 0%, #F2F9E6 46%, #FCE4EC 46%, #FFF0F5 100%)">
+<div style="position: absolute; top: 18px; left: 12px; right: 12px; display: flex; align-items: center; gap: 8px">
+<a href="index.html" style="display: flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 20px; background: #FFFFFF; font-size: 14px; font-weight: 900; color: #5A33C2">‹ Sảnh</a>
+<span style="font-size: 17px; font-weight: 900; flex-grow: 1">Nhà của bạn</span>
+<span style="background: #EDE4FF; color: #4B2A9E; border-radius: 14px; padding: 4px 10px; font-size: 12px; font-weight: 900">+{{newCount}} Bộ sưu tập</span>
+</div>
+<svg style="position: absolute; top: 90px; left: 95px" width="200" height="220" viewBox="0 0 200 220" role="img" aria-label="Streamer"><use href="#girl"></use></svg>
+<div style="position: absolute; top: 300px; left: 20px; right: 20px; height: 40px; border-radius: 14px; background: #F2C38A; border: 5px solid #C98B55; box-sizing: border-box"></div>
+<div style="position: absolute; top: 236px; left: 95px; width: 200px; display: flex; justify-content: center">
+<div style="position: relative">
+<span class="pop" style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); background: #E8467E; color: #FFFFFF; font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 10px; white-space: nowrap; z-index: 1">Mới trade về!</span>
+<div class="sq {{homeAct}}">
+<svg width="160" height="136" viewBox="0 0 200 170" style="color: {{newColor}}" role="img" aria-label="{{newName}}"><use href="#bun"></use><g opacity="{{newGlit}}"><use href="#glit"></use></g><use href="#face"></use></svg>
+</div>
+<sc-if value="{{sparkHome}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 50%; top: 60px; width: 0; height: 0; pointer-events: none"><sc-for list="{{hs}}" as="o" hint-placeholder-count="8"><span class="{{o.cls}}" style="position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: {{o.color}}; --dx: {{o.dx}}px; --dy: {{o.dy}}px"></span></sc-for></div></sc-if>
+<svg class="sparkle" style="position: absolute; top: 10px; right: -14px" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L15 9 L23 12 L15 15 L12 23 L9 15 L1 12 L9 9 Z" fill="#FFD25A"></path></svg>
+</div>
+</div>
+<div style="position: absolute; top: 360px; left: 20px; right: 20px; background: #FFFFFF; border-radius: 22px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 16px; font-weight: 900">{{newName}}</span>
+<span style="font-size: 13px; font-weight: 700; color: #5E4C6C">{{newDesc}} Đã vào Bộ sưu tập cùng {{newCount}} món vừa trade, dùng được khi Live.</span>
+</div>
+<div style="position: absolute; top: 470px; left: 20px; right: 20px; display: flex; justify-content: space-between">
+<button onClick="{{onHTap}}" style="width: 100px; height: 100px; border-radius: 50%; background: #7552E0; border: 5px solid #FFFFFF; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 900; cursor: pointer">Chạm</button>
+<button onClick="{{onHStretch}}" style="width: 100px; height: 100px; border-radius: 50%; background: #1C72AD; border: 5px solid #FFFFFF; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 900; cursor: pointer">Kéo dãn</button>
+<button onClick="{{onHSqueeze}}" style="width: 100px; height: 100px; border-radius: 50%; background: #C43C73; border: 5px solid #FFFFFF; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 900; cursor: pointer">Bóp</button>
+</div>
+<span style="position: absolute; top: 592px; left: 20px; right: 20px; text-align: center; font-size: 15px; font-weight: 900; color: #6A3FC9">{{homeLine}}</span>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 36px; display: flex; flex-direction: column; gap: 10px">
+<a href="live.html" style="display: flex; align-items: center; justify-content: center; height: 58px; border-radius: 29px; background: linear-gradient(180deg, #7FE0A8, #3CB878); border: 4px solid #FFFFFF; box-sizing: border-box; color: #FFFFFF; font-size: 18px; font-weight: 900; box-shadow: 0 6px 0 #1F8A68">Mang lên Live khoe ngay</a>
+<button onClick="{{onReset}}" style="height: 48px; border-radius: 24px; border: 3px solid #CDB2F0; background: #FFFFFF; color: #5A33C2; font-family: inherit; font-size: 16px; font-weight: 900; cursor: pointer">Trade tiếp</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{confOn}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 25"><sc-for list="{{confetti}}" as="c" hint-placeholder-count="20"><span class="fxcf" style="left: {{c.x}}px; background: {{c.color}}; animation-delay: {{c.d}}s; --dx: {{c.dx}}px"></span></sc-for></div></sc-if>
+<sc-if value="{{fwOn}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; pointer-events: none; z-index: 26; overflow: hidden"><sc-for list="{{fw}}" as="w" hint-placeholder-count="0"><div style="position: absolute; left: {{w.x}}px; top: {{w.y}}px; width: 0; height: 0"><span class="fwFlash" style="background: {{w.flash}}; animation-delay: {{w.d}}s"></span><sc-for list="{{w.ps}}" as="o" hint-placeholder-count="16"><span class="fwp" style="background: {{o.c}}; box-shadow: 0 0 6px {{o.c}}; animation-delay: {{w.d}}s; --dx: {{o.dx}}px; --dy: {{o.dy}}px"></span></sc-for></div></sc-for></div></sc-if>
+</div>
+</template>
+<script type="text/plain" id="dc-logic">
+class Component extends DCLogic {
+sfx(name, v) {
+if (this.state && this.state.mute) return;
+try {
+const AC = window.AudioContext || window.webkitAudioContext;
+if (!AC) return;
+this.ac = this.ac || new AC();
+const ac = this.ac, t = ac.currentTime;
+if (ac.state === 'suspended') ac.resume();
+const out = ac.createGain(); out.gain.value = 0.35 * (v || 1); out.connect(ac.destination);
+const tone = (type, f0, f1, dur, vol, delay) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; const s = t + (delay || 0); o.frequency.setValueAtTime(f0, s); o.frequency.exponentialRampToValueAtTime(Math.max(30, f1), s + dur); g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(vol || 0.5, s + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, s + dur); o.connect(g); g.connect(out); o.start(s); o.stop(s + dur + 0.02); };
+const noise = (dur, ftype, f0, f1, vol, delay) => { const len = Math.floor(ac.sampleRate * dur), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; const src = ac.createBufferSource(); src.buffer = b; const f = ac.createBiquadFilter(); f.type = ftype; const s = t + (delay || 0); f.frequency.setValueAtTime(f0, s); f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), s + dur); const g = ac.createGain(); g.gain.setValueAtTime(vol || 0.4, s); g.gain.exponentialRampToValueAtTime(0.0001, s + dur); src.connect(f); f.connect(g); g.connect(out); src.start(s); src.stop(s + dur); };
+const S = {
+pop: () => tone('sine', 520, 180, 0.18, 0.6),
+squish: () => { tone('sine', 300, 90, 0.35, 0.6); noise(0.2, 'lowpass', 900, 200, 0.15); },
+boing: () => { tone('sine', 220, 660, 0.12, 0.5); tone('sine', 660, 260, 0.35, 0.4, 0.12); },
+crunch: () => { for (let i = 0; i < 4; i++) noise(0.05, 'bandpass', 2600 - i * 300, 1500, 0.5, i * 0.06); },
+whoosh: () => noise(0.4, 'bandpass', 400, 2400, 0.35),
+coin: () => { tone('square', 988, 988, 0.08, 0.25); tone('square', 1319, 1319, 0.25, 0.25, 0.08); },
+beep: () => tone('square', 1250, 1250, 0.12, 0.3),
+tick: () => tone('square', 1800, 1700, 0.03, 0.2),
+thud: () => { tone('sine', 140, 60, 0.25, 0.7); noise(0.12, 'lowpass', 500, 100, 0.2); },
+spray: () => noise(0.25, 'highpass', 3000, 6000, 0.25),
+bubble: () => { for (let i = 0; i < 3; i++) tone('sine', 500 + Math.random() * 700, 900 + Math.random() * 600, 0.07, 0.25, i * 0.05); },
+water: () => noise(0.35, 'bandpass', 900, 600, 0.3),
+glitter: () => { for (let i = 0; i < 5; i++) tone('triangle', 1800 + Math.random() * 1600, 2400 + Math.random() * 1400, 0.12, 0.15, i * 0.05); },
+fanfare: () => { [523, 659, 784, 1047].forEach((f, i) => tone('triangle', f, f, 0.22, 0.35, i * 0.1)); },
+win: () => { [659, 784, 988, 1319].forEach((f, i) => tone('square', f, f, 0.16, 0.2, i * 0.09)); },
+lose: () => { [392, 330, 262].forEach((f, i) => tone('triangle', f, f * 0.97, 0.3, 0.3, i * 0.18)); },
+bonk: () => { tone('triangle', 900, 120, 0.25, 0.5); noise(0.08, 'bandpass', 1500, 800, 0.3); },
+gong: () => { tone('sine', 420, 400, 1.2, 0.5); tone('sine', 630, 600, 1, 0.25); },
+error: () => tone('square', 220, 160, 0.18, 0.25),
+click: () => tone('sine', 900, 700, 0.05, 0.3)
+};
+(S[name] || S.click)();
+} catch (e) {}
+}
+constructor(props) {
+super(props);
+this.state = this.fresh();
+this.timers = [];
+}
+componentWillUnmount() { this.timers.forEach(clearTimeout); }
+later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+fresh() {
+return { phase: 'intro', my: 'rock', npc: 'rock', rps: '', won: false, offer: [], npcOffer: [0], patience: 3, hinted: false, result: null, tab: 0, glow: false, hAct: '', hn: 0, hLine: 'Chạm vào các nút để chơi với squishy mới', speech: '' };
+}
+inv() {
+return [
+{ name: 'Sữa', color: '#FFE9C9', value: 120, like: 1, count: 3, tag: 'Thường' },
+{ name: 'Dâu', color: '#FF6F86', value: 150, like: 1, count: 2, tag: 'Thường' },
+{ name: 'Matcha', color: '#8FD48A', value: 140, like: 1, count: 4, tag: 'Thường' },
+{ name: 'Xoài', color: '#FFC94D', value: 420, like: 1.6, count: 1, tag: 'Hiếm', wish: true },
+{ name: 'Dâu Mint', color: '#FF6F86', value: 180, like: 1.2, count: 1, tag: 'Thường' }
+];
+}
+pool() {
+return [
+{ name: 'Dâu Jelly', color: '#FF6F86', value: 150 },
+{ name: 'Matcha', color: '#8FD48A', value: 140 },
+{ name: 'Sữa Mint', color: '#FFE9C9', value: 180 },
+{ name: 'Khoai môn KT', color: '#B79AF0', value: 700, secret: true },
+{ name: 'Bánh Mè', color: '#F2C38A', value: 160 }
+];
+}
+calc(offer, npcOffer) {
+const inv = this.inv(), pool = this.pool();
+let real = 0, npc = 0, wish = false, recv = 0;
+offer.forEach((i) => { real += inv[i].value; npc += inv[i].value * inv[i].like; if (inv[i].wish) wish = true; });
+(npcOffer || this.state.npcOffer).forEach((j) => { recv += pool[j].value; });
+return { real: real, budget: npc * 1.1, wish: wish, recv: recv };
+}
+fit(offer, npcOffer) {
+const c = this.calc(offer, npcOffer);
+const out = npcOffer.slice();
+while (out.length > 1 && this.calc(offer, out).recv > c.budget) out.pop();
+return out;
+}
+play(h) {
+const hands = ['rock', 'paper', 'scis'];
+const npc = hands[Math.floor(Math.random() * 3)];
+const beats = { rock: 'scis', paper: 'rock', scis: 'paper' };
+const r = h === npc ? 'tie' : beats[h] === npc ? 'win' : 'lose';
+this.setState({ my: 'rock', npc: 'rock', rps: 'shaking' });
+this.sfx('tick');
+this.later(() => { this.sfx(r === 'win' ? 'win' : r === 'lose' ? 'error' : 'pop'); this.setState({ my: h, npc: npc, rps: r, won: r === 'win' }); }, 800);
+}
+toBoard() {
+const won = this.state.won;
+this.setState({ phase: 'board', hinted: won, speech: won ? 'Bạn thắng nên mình tiết lộ: mình mê đồ Phủ đường! Mình đặt trước con Dâu Jelly nè.' : 'Mình thắng nên mình đặt trước con Dâu Jelly. Bạn đưa gì?' });
+}
+add(i) {
+const used = this.state.offer.filter((x) => x === i).length;
+if (this.state.offer.length >= 4 || used >= this.inv()[i].count) return;
+this.sfx('pop');
+const offer = this.state.offer.concat([i]);
+const wish = this.inv()[i].wish;
+this.setState({ offer: offer, glow: false, speech: wish ? 'Ôi Xoài phủ đường! Món mình đang săn, đòi thêm gì cũng được nè!' : 'Ok, mình thấy rồi. Bạn muốn mình thêm gì không?' });
+}
+remove(k) {
+const offer = this.state.offer.filter((x, j) => j !== k);
+const npcOffer = this.fit(offer, this.state.npcOffer);
+const cut = npcOffer.length < this.state.npcOffer.length;
+this.setState({ offer: offer, npcOffer: npcOffer, speech: cut ? 'Bạn bớt đồ thì mình cũng rút bớt nha.' : 'Bạn rút đồ lại à?' });
+}
+askMore() {
+const st = this.state, pool = this.pool();
+if (!st.offer.length) { this.setState({ speech: 'Bạn đặt đồ lên trước đã, rồi mới đòi thêm chứ!' }); return; }
+if (st.npcOffer.length >= 4) { this.setState({ speech: 'Bàn đầy rồi, không để thêm được nữa!' }); return; }
+const c = this.calc(st.offer, st.npcOffer);
+const left = pool.map((x, j) => j).filter((j) => st.npcOffer.indexOf(j) < 0 && c.recv + pool[j].value <= c.budget).sort((x, y) => pool[y].value - pool[x].value);
+if (!left.length) {
+const p = st.patience - 1;
+if (p <= 0) { this.setState({ patience: 0, result: 'leave' }); return; }
+this.setState({ patience: p, hinted: true, speech: p === 2 ? 'Thêm nữa là mình lỗ đó! Muốn nhiều thì đưa món mình thích, đồ Phủ đường ấy.' : 'Đòi nữa là mình đi về đó nha!' });
+return;
+}
+const j = left[0];
+this.sfx(pool[j].secret ? 'fanfare' : 'coin', 0.7);
+this.setState({ npcOffer: st.npcOffer.concat([j]), speech: pool[j].secret ? 'Thôi được... mình thêm con Khoai môn Kim tuyến luôn!' : 'Ừ thì thêm con ' + pool[j].name + ' nè.' });
+}
+reject() {
+const st = this.state, pool = this.pool();
+const p = st.patience - 1;
+if (p <= 0) { this.setState({ patience: 0, result: 'leave' }); return; }
+const last = st.npcOffer[st.npcOffer.length - 1];
+const others = pool.map((x, j) => j).filter((j) => st.npcOffer.indexOf(j) < 0 && !pool[j].secret);
+const swap = others[Math.floor(Math.random() * others.length)];
+const next = st.npcOffer.slice(0, -1).concat([swap === undefined ? last : swap]);
+this.setState({ patience: p, npcOffer: this.fit(st.offer, next), speech: 'Không thích à? Vậy đổi con ' + pool[swap === undefined ? last : swap].name + ' nha.' });
+}
+accept() {
+const st = this.state;
+if (!st.offer.length) { this.setState({ speech: 'Bạn chưa đưa gì mà đã đồng ý rồi?' }); return; }
+const c = this.calc(st.offer, st.npcOffer);
+if (st.thinking) return;
+this.setState({ thinking: true, speech: 'Hmm... để mình suy nghĩ chút...' });
+this.sfx('tick');
+setTimeout(() => { this.sfx('tick'); this.setState({ speech: 'Ừm... được rồi!' }); }, 700);
+setTimeout(() => { this.sfx('bonk', 0.6); this.setState({ thinking: false, result: c.recv >= c.real ? 'W' : 'L' }); }, 1400);
+}
+hAct(kind, line) { this.setState({ hAct: kind, hn: this.state.hn + 1, hLine: line }); }
+renderVals() {
+const st = this.state, inv = this.inv(), pool = this.pool(), c = this.calc(st.offer, st.npcOffer);
+const gain = st.offer.length ? (c.recv - c.real) / Math.max(c.real, 1) : 0;
+const tabs = ['Tất cả', 'Thường', 'Hiếm'];
+const best = st.npcOffer.map((j) => pool[j]).sort((x, y) => y.value - x.value)[0] || pool[0];
+const res = { W: ['#1F8A68', 'W', 'Trade hời!', 'Bạn đưa ' + c.real + ' xu giá trị, nhận về ' + c.recv + ' xu. Đòi thêm đúng lúc là bí quyết!'], L: ['#C42D52', 'L', 'Bài học đắt giá!', 'Bạn đưa ' + c.real + ' xu giá trị mà chỉ nhận ' + c.recv + ' xu. Lần sau nhớ đòi thêm đồ nha.'], leave: ['#8A7A98', '…', 'Mai đã bỏ đi', 'Khách hết kiên nhẫn rồi. Đòi thêm hoặc đổi món quá nhiều lần sẽ mất khách.'] }[st.result || 'W'];
+const rpsMap = { win: ['Bạn thắng! Mai sẽ tiết lộ món muốn tìm', '#1F8A68'], lose: ['Mai thắng! Mai đặt đồ trước', '#C42D52'], tie: ['Hòa! Chơi lại nha', '#8A7A98'] };
+return {
+onMute: () => this.setState({ mute: !this.state.mute }), muteLabel: this.state.mute ? 'Bật âm thanh' : 'Tắt âm thanh', muteIcon: this.state.mute ? 'M16 9 L22 15 M22 9 L16 15' : 'M16 8 Q19 12 16 16 M18.5 5.5 Q24 12 18.5 18.5',
+
+isIntro: st.phase === 'intro', isRps: st.phase === 'rps', isBoard: st.phase === 'board', isHome: st.phase === 'home',
+rpsLine: st.rps === 'shaking' ? 'Oẳn... tù... tì!' : 'Oẳn tù tì nào!',
+rpsAnim: st.rps === 'shaking' ? 'pump' : '',
+myHand: st.my, npcHand: st.npc,
+rpsDone: st.rps === 'win' || st.rps === 'lose' || st.rps === 'tie',
+rpsResult: rpsMap[st.rps] ? rpsMap[st.rps][0] : '', rpsColor: rpsMap[st.rps] ? rpsMap[st.rps][1] : '#8A7A98',
+rpsPick: st.rps === '' || st.rps === 'tie',
+rpsNext: st.rps === 'win' || st.rps === 'lose',
+rpsBtn: 'Vào bàn trade',
+speech: st.speech,
+pat: [0, 1, 2].map((k) => ({ c: k < st.patience ? '#FF4F7B' : '#F3E3D3' })),
+meter: Math.max(4, Math.min(96, 50 - gain * 50)),
+recv: c.recv, given: c.real,
+npcSlots: [0, 1, 2, 3].map((k) => { const j = st.npcOffer[k]; if (j === undefined) return { filled: false, empty: true }; const it = pool[j]; return { filled: true, empty: false, name: it.name, color: it.color, glit: it.secret ? '1' : '0', border: it.secret ? '#9B59E6' : '#FFC98A', bg: it.secret ? '#F3ECFF' : '#FFF8EE' }; }),
+boardHint: !st.offer.length ? 'Đặt đồ của bạn lên bàn, rồi đòi Mai thêm đồ' : (gain >= 0 ? 'Đang có lời, đồng ý được rồi!' : 'Đang lỗ, thử Đòi thêm hoặc Đổi món'),
+slots: [0, 1, 2, 3].map((k) => { const i = st.offer[k]; return i === undefined ? { filled: false, empty: true } : { filled: true, empty: false, name: inv[i].name, color: inv[i].color, remove: () => this.remove(k) }; }),
+trayGlow: st.glow ? 'glow' : '',
+tabs: tabs.map((t, k) => ({ label: t, bg: k === st.tab ? '#FFFFFF' : '#B79AF0', fg: k === st.tab ? '#5A33C2' : '#FFFFFF', pick: () => this.setState({ tab: k }) })),
+inv: inv.map((it, i) => ({ it: it, i: i })).filter((x) => st.tab === 0 || x.it.tag === tabs[st.tab]).map((x) => { const left = x.it.count - st.offer.filter((o) => o === x.i).length; return { name: x.it.name, color: x.it.color, left: 'x' + left, none: left <= 0 || st.offer.length >= 4, star: st.hinted && !!x.it.wish, border: st.hinted && x.it.wish ? '#E8467E' : '#E3D8EE', add: () => this.add(x.i) }; }),
+newName: best.name, newColor: best.color, newGlit: best.secret ? '1' : '0', newCount: st.npcOffer.length,
+newDesc: best.secret ? 'Nhân lỏng kim tuyến: kim tuyến chảy bên trong khi bóp.' : 'Squishy mới vừa trade về, mềm mại và dễ thương.',
+hasResult: !!st.result && st.phase === 'board',
+confOn: st.result === 'W' && st.phase === 'board',
+fwOn: st.result === 'W' && st.phase === 'board',
+fw: Array.from({ length: 4 }, (_, b) => { const pal = ['#3CCB9A', '#FFD25A', '#FFFFFF', '#7FE0A8']; return { x: [80, 300, 190, 120, 270][b % 5], y: [200, 230, 140, 330, 320][b % 5], d: (b * 0.35).toFixed(2), flash: pal[0], ps: Array.from({ length: 16 }, (_, j) => ({ c: pal[j % pal.length], dx: Math.round(Math.cos(j / 16 * 6.28) * (70 + (j % 3) * 14)), dy: Math.round(Math.sin(j / 16 * 6.28) * (70 + (j % 3) * 14)) })) }; }),
+
+confetti: Array.from({ length: 20 }, (_, j) => ({ x: 10 + (j * 37) % 370, color: ['#FFD25A', '#3CCB9A', '#FF8FB8', '#7FC4F0', '#B79AF0'][j % 5], d: ((j * 7) % 10) / 12, dx: ((j % 5) - 2) * 30 })),
+
+resColor: res[0], resMark: res[1], resTitle: res[2], resText: res[3],
+gotItem: st.result === 'W' || st.result === 'L',
+sparkHome: st.phase === 'home' && st.hn > 0, hs: [0, 1, 2, 3, 4, 5, 6, 7].map((j) => ({ cls: st.hn % 2 ? 'fxA' : 'fxB', color: ['#FFF3A8', '#FFFFFF', '#C9A8FF'][j % 3], dx: Math.round(Math.cos(j / 8 * 6.28) * 90), dy: Math.round(Math.sin(j / 8 * 6.28) * 60) })),
+homeAct: st.hAct ? st.hAct + (st.hn % 2 ? 'A' : 'B') : '',
+homeLine: st.hLine,
+onToRps: () => this.setState({ phase: 'rps', rps: '' }),
+onRock: () => this.play('rock'), onPaper: () => this.play('paper'), onScis: () => this.play('scis'),
+onToBoard: () => this.toBoard(),
+onAccept: () => this.accept(),
+onAskMore: () => this.askMore(),
+onReject: () => this.reject(),
+onClear: () => this.setState({ offer: [], npcOffer: [this.state.npcOffer[0]], speech: 'Bạn rút hết rồi à? Mình giữ lại một món thôi.' }),
+onAddMore: () => this.setState({ glow: true, speech: 'Chọn đồ trong kho bên dưới để đặt lên bàn nha!' }),
+onGoHome: () => this.setState({ phase: 'home', result: null }),
+onReset: () => this.setState(this.fresh()),
+onHTap: () => this.hAct('tap', 'Bé nảy tưng tưng dễ thương quá!'),
+onHStretch: () => this.hAct('stretch', 'Kéo dãn dẻo ghê, bé mới trade về xịn thật!'),
+onHSqueeze: () => this.hAct('squeeze', 'Bóp một cái phồng lại chậm rì, đã tay!')
+};
+}
+}
+</script>
+<script src="assets/preact.min.umd.js"></script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>

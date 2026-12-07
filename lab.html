@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Bộ sưu tập · Thử chất liệu – Squishy Dumpling</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5A33C2}a:hover{color:#3E2390}
+.jigA{animation:jigA .9s ease-out}.jigB{animation:jigB .9s ease-out}
+@keyframes jigA{0%{transform:scale(1.2,.76)}20%{transform:scale(.88,1.14)}40%{transform:scale(1.08,.93)}60%{transform:scale(.96,1.04)}80%{transform:scale(1.02,.98)}100%{transform:none}}@keyframes jigB{0%{transform:scale(1.2,.76)}20%{transform:scale(.88,1.14)}40%{transform:scale(1.08,.93)}60%{transform:scale(.96,1.04)}80%{transform:scale(1.02,.98)}100%{transform:none}}
+.wordA{animation:wordA .9s ease-out forwards}.wordB{animation:wordB .9s ease-out forwards}
+@keyframes wordA{from{transform:translateY(10px) scale(.6);opacity:0}25%{transform:translateY(0) scale(1.1);opacity:1}to{transform:translateY(-26px);opacity:0}}@keyframes wordB{from{transform:translateY(10px) scale(.6);opacity:0}25%{transform:translateY(0) scale(1.1);opacity:1}to{transform:translateY(-26px);opacity:0}}
+.crumbA{animation:crumbA 1s ease-in forwards}.crumbB{animation:crumbB 1s ease-in forwards}
+@keyframes crumbA{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--dx),70px) rotate(180deg);opacity:0}}@keyframes crumbB{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--dx),70px) rotate(180deg);opacity:0}}
+.swirl{transform-box:fill-box;transform-origin:center;animation:swirl 3s linear infinite}
+@keyframes swirl{to{transform:rotate(360deg)}}
+.sq{transform-origin:50% 100%}
+.relA{animation-name:relA;animation-timing-function:ease-out}.relB{animation-name:relB;animation-timing-function:ease-out}
+@keyframes relA{0%{transform:scale(var(--sx),var(--sy))}30%{transform:scale(calc(1 - var(--a) * .12),calc(1 + var(--a) * .16))}52%{transform:scale(calc(1 + var(--a) * .07),calc(1 - var(--a) * .08))}74%{transform:scale(calc(1 - var(--a) * .03),calc(1 + var(--a) * .04))}100%{transform:none}}
+@keyframes relB{0%{transform:scale(var(--sx),var(--sy))}30%{transform:scale(calc(1 - var(--a) * .12),calc(1 + var(--a) * .16))}52%{transform:scale(calc(1 + var(--a) * .07),calc(1 - var(--a) * .08))}74%{transform:scale(calc(1 - var(--a) * .03),calc(1 + var(--a) * .04))}100%{transform:none}}
+input[type=range]{width:100%;height:28px;margin:0;cursor:pointer}
+.chip:active{transform:scale(.95)}
+.pad:focus-visible{outline:3px solid #7552E0;outline-offset:4px}
+</style>
+
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #2B2135; }
+#dc-stage { position: absolute; width: 390px; height: 844px; transform-origin: 0 0; box-shadow: 0 20px 60px rgba(0,0,0,0.35); border-radius: 24px; overflow: hidden; }
+</style>
+</head>
+<body>
+<div id="dc-stage" data-w="390" data-h="844"><div id="dc-root"></div></div>
+<template id="dc-template">
+
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: linear-gradient(170deg, #FFF5FA 0%, #F3ECFF 100%); font-family: 'Nunito', sans-serif; color: #3B2A4A; padding: 18px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+<symbol id="body" viewBox="0 0 200 170"><path d="M100 38 C150 38 188 72 188 112 C188 150 150 162 100 162 C50 162 12 150 12 112 C12 72 50 38 100 38 Z"></path><path d="M82 44 C84 20 116 20 118 44 Z"></path></symbol>
+<symbol id="face" viewBox="0 0 200 170"><circle cx="74" cy="108" r="11" fill="#3A1A1A"></circle><circle cx="126" cy="108" r="11" fill="#3A1A1A"></circle><circle cx="70" cy="104" r="4" fill="#FFFFFF"></circle><circle cx="122" cy="104" r="4" fill="#FFFFFF"></circle><path d="M90 128 Q100 138 110 128" stroke="#3A1A1A" stroke-width="4" fill="none" stroke-linecap="round"></path><ellipse cx="56" cy="128" rx="11" ry="6" fill="#FF9EB5" opacity="0.8"></ellipse><ellipse cx="144" cy="128" rx="11" ry="6" fill="#FF9EB5" opacity="0.8"></ellipse></symbol>
+<symbol id="squint" viewBox="0 0 200 170"><path d="M62 108 L84 100 M62 108 L84 116 M138 108 L116 100 M138 108 L116 116" stroke="#3A1A1A" stroke-width="5" stroke-linecap="round"></path><ellipse cx="100" cy="134" rx="8" ry="9" fill="#3A1A1A"></ellipse><ellipse cx="56" cy="128" rx="12" ry="7" fill="#FF8FAE"></ellipse><ellipse cx="144" cy="128" rx="12" ry="7" fill="#FF8FAE"></ellipse></symbol>
+</defs></svg>
+<div style="display: flex; align-items: center; gap: 8px">
+<a href="index.html" style="display: flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 20px; background: #FFFFFF; font-size: 14px; font-weight: 900; color: #5A33C2; text-decoration: none">‹ Sảnh</a>
+<div style="display: flex; flex-direction: column; flex-grow: 1"><span style="font-size: 18px; font-weight: 900">Bộ sưu tập</span><span style="font-size: 12px; font-weight: 800; color: #5E4C6C">Phòng thử chất liệu</span></div>
+<span style="background: #FFFFFF; border-radius: 14px; padding: 4px 10px; font-size: 13px; font-weight: 900; color: #5A33C2">{{tried}}/5 đã thử</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{chips}}" as="h" hint-placeholder-count="5">
+<button class="chip" onClick="{{h.pick}}" aria-label="Chọn {{h.mat}}" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 16px; border: 3px solid {{h.border}}; background: {{h.bg}}; font-family: inherit; cursor: pointer">
+<svg width="44" height="37" viewBox="0 0 200 170" aria-hidden="true"><g fill="{{h.color}}" stroke="rgba(70,20,50,0.25)" stroke-width="6"><use href="#body"></use></g><use href="#face"></use></svg>
+<span style="font-size: 10px; font-weight: 900; color: #3B2A4A; line-height: 1.1; text-align: center">{{h.mat}}</span>
+<sc-if value="{{h.done}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -6px; right: -4px; width: 18px; height: 18px; border-radius: 50%; background: #1F8A68; color: #FFFFFF; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center">✓</span></sc-if>
+</button>
+</sc-for>
+</div>
+
+<button class="pad" onPointerDown="{{c.down}}" onPointerUp="{{c.up}}" onPointerLeave="{{c.up}}" onPointerCancel="{{c.up}}" onClick="{{c.tap}}" aria-label="Bóp thử {{c.name}}" style="position: relative; height: 270px; flex-shrink: 0; border-radius: 28px; border: 3px solid {{c.border}}; background: {{c.pad}}; padding: 0; cursor: pointer; touch-action: none; display: flex; align-items: flex-end; justify-content: center">
+<span style="position: absolute; top: 12px; left: 14px; background: {{c.rarBg}}; color: {{c.rarFg}}; border-radius: 10px; padding: 3px 10px; font-size: 12px; font-weight: 900">{{c.rarity}}</span>
+<span style="position: absolute; top: 12px; right: 14px; font-size: 12px; font-weight: 800; color: #5E4C6C">Giữ để bóp</span>
+<span class="{{c.wordCls}}" style="position: absolute; top: 34px; left: 0; right: 0; text-align: center; font-size: 30px; font-weight: 900; color: {{c.wordColor}}; opacity: 0; pointer-events: none">{{c.word}}</span>
+<div class="sq {{c.jig}}" style="transform: {{c.tf}}; transition: transform {{c.dur}}s {{c.ease}}; --sx: {{c.sx}}; --sy: {{c.sy}}; --a: {{c.a}}; animation-duration: {{c.adur}}s; margin-bottom: 24px; pointer-events: none">
+<svg width="260" height="221" viewBox="0 0 200 170" aria-hidden="true" style="overflow: visible">
+<g fill="{{c.color}}" stroke="rgba(70,20,50,0.25)" stroke-width="5" opacity="{{c.alpha}}"><use href="#body"></use></g>
+<g opacity="{{c.opMochi}}" fill="#FFFFFF"><ellipse cx="60" cy="76" rx="22" ry="10" opacity="0.5" transform="rotate(-28 60 76)"></ellipse><circle cx="140" cy="70" r="3" opacity="0.6"></circle><circle cx="150" cy="80" r="2" opacity="0.6"></circle></g>
+<g opacity="{{c.opJelly}}"><ellipse cx="62" cy="72" rx="20" ry="9" fill="#FFFFFF" opacity="0.85" transform="rotate(-30 62 72)"></ellipse><circle cx="140" cy="132" r="7" fill="#FFFFFF" opacity="0.45"></circle><circle cx="120" cy="146" r="4" fill="#FFFFFF" opacity="0.45"></circle><circle cx="74" cy="146" r="5" fill="#FFFFFF" opacity="0.4"></circle><path d="M40 120 Q100 168 160 120" stroke="#FFFFFF" stroke-width="4" fill="none" opacity="0.4"></path></g>
+<g opacity="{{c.opSponge}}" fill="#5E9C58"><circle cx="50" cy="96" r="3"></circle><circle cx="64" cy="84" r="2.5"></circle><circle cx="150" cy="92" r="3"></circle><circle cx="138" cy="70" r="2.5"></circle><circle cx="160" cy="120" r="2.5"></circle><circle cx="44" cy="126" r="2.5"></circle><circle cx="96" cy="58" r="2"></circle><circle cx="112" cy="150" r="2.5"></circle><circle cx="80" cy="150" r="2"></circle><circle cx="170" cy="104" r="2"></circle></g>
+<g opacity="{{c.opSugar}}" fill="#FFFFFF"><rect x="56" y="62" width="5" height="5" rx="1" transform="rotate(20 58 64)"></rect><rect x="90" y="52" width="5" height="5" rx="1"></rect><rect x="130" y="58" width="5" height="5" rx="1" transform="rotate(40 132 60)"></rect><rect x="160" y="86" width="5" height="5" rx="1"></rect><rect x="38" y="94" width="5" height="5" rx="1" transform="rotate(30 40 96)"></rect><rect x="150" y="138" width="5" height="5" rx="1"></rect><rect x="48" y="140" width="5" height="5" rx="1" transform="rotate(15 50 142)"></rect><rect x="112" y="70" width="4" height="4" rx="1"></rect></g>
+<g opacity="{{c.crack}}" style="transition: opacity {{c.crackDur}}s ease-out" stroke="#B3761A" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M70 60 L84 74 L78 86 L92 96"></path><path d="M132 58 L122 74 L132 84"></path><path d="M150 96 L138 104 L148 116"></path><path d="M46 108 L58 116"></path></g>
+<g opacity="{{c.opGlit}}">
+<sc-for list="{{c.dots}}" as="g" hint-placeholder-count="12"><circle cx="{{g.cx}}" cy="{{g.cy}}" r="{{g.r}}" fill="{{g.fill}}" style="transform: translate({{g.x}}px, {{g.y}}px); transition: transform {{g.d}}s cubic-bezier(.3,1.4,.5,1)"></circle></sc-for>
+<path class="swirl" d="M90 110 q10 -14 20 0 q10 14 20 0" stroke="#FFF3A8" stroke-width="2" fill="none" opacity="0.6"></path>
+</g>
+<ellipse cx="{{c.dx}}" cy="{{c.dy}}" rx="{{c.dentR}}" ry="{{c.dentRy}}" fill="#3A1A1A" opacity="{{c.dentOp}}" style="transition: opacity {{c.dentDur}}s ease-out"></ellipse>
+<g opacity="{{c.opFace}}"><use href="#face"></use></g>
+<g opacity="{{c.opSquint}}"><use href="#squint"></use></g>
+</svg>
+</div>
+<sc-if value="{{c.isSugar}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; bottom: 80px; width: 0; height: 0; pointer-events: none">
+<sc-for list="{{c.crumbs}}" as="k" hint-placeholder-count="6"><span class="{{k.cls}}" style="position: absolute; left: {{k.x}}px; top: 0; width: 7px; height: 7px; border-radius: 2px; background: #FFFFFF; border: 1px solid #F0C060; opacity: 0; --dx: {{k.dx}}px"></span></sc-for>
+</div>
+</sc-if>
+</button>
+
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 19px; font-weight: 900">{{c.name}} · {{c.mat}}</span>
+<span style="font-size: 12px; font-weight: 700; color: #5E4C6C; line-height: 1.35">{{c.desc}}</span>
+</div>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; font-weight: 900">Tự chỉnh cảm giác</span><button onClick="{{onReset}}" disabled="{{isDefault}}" style="height: 28px; padding: 0 10px; border-radius: 14px; border: 2px solid #CDB2F0; background: #FFFFFF; font-family: inherit; font-size: 11px; font-weight: 900; color: #5A33C2; cursor: pointer">Mặc định</button></div>
+<sc-for list="{{sliders}}" as="t" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 8px">
+<label for="{{t.id}}" style="width: 92px; font-size: 12px; font-weight: 800; color: #5E4C6C">{{t.label}} <b style="color: {{t.color}}">{{t.val}}</b></label>
+<input id="{{t.id}}" type="range" min="0" max="100" step="1" value="{{t.val}}" onInput="{{t.change}}" style="accent-color: {{t.color}}">
+</div>
+</sc-for>
+<span style="font-size: 12px; font-weight: 800; color: #6A3FC9">{{feelLine}}</span>
+<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+<button onClick="{{onSave}}" style="height: 30px; padding: 0 12px; border-radius: 15px; border: 0; background: #7552E0; color: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer">Lưu "Squishy của tôi"</button>
+<sc-for list="{{mine}}" as="m" hint-placeholder-count="0"><button onClick="{{m.use}}" style="height: 30px; padding: 0 10px; border-radius: 15px; border: 2px solid #CDB2F0; background: #FFFFFF; color: #5A33C2; font-family: inherit; font-size: 11px; font-weight: 900; cursor: pointer">{{m.name}}</button></sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; font-size: 12px; font-weight: 700; color: #5E4C6C">
+<span style="background: #FFFFFF; border-radius: 12px; padding: 6px 10px"><b style="color: #3B2A4A">Phồng lại</b><br>{{c.rise}}</span>
+<span style="background: #FFFFFF; border-radius: 12px; padding: 6px 10px"><b style="color: #3B2A4A">Âm thanh</b><br>"{{c.word}}"</span>
+<span style="background: #FFFFFF; border-radius: 12px; padding: 6px 10px"><b style="color: #3B2A4A">Rung</b><br>{{c.haptic}}</span>
+<span style="background: #FFFFFF; border-radius: 12px; padding: 6px 10px"><b style="color: #3B2A4A">Hợp nhất</b><br>{{c.best}}</span>
+</div>
+</div>
+</template>
+<script type="text/plain" id="dc-logic">
+class Component extends DCLogic {
+sfx(name, v) {
+if (this.state && this.state.mute) return;
+try {
+const AC = window.AudioContext || window.webkitAudioContext;
+if (!AC) return;
+this.ac = this.ac || new AC();
+const ac = this.ac, t = ac.currentTime;
+if (ac.state === 'suspended') ac.resume();
+const out = ac.createGain(); out.gain.value = 0.35 * (v || 1); out.connect(ac.destination);
+const tone = (type, f0, f1, dur, vol, delay) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; const s = t + (delay || 0); o.frequency.setValueAtTime(f0, s); o.frequency.exponentialRampToValueAtTime(Math.max(30, f1), s + dur); g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(vol || 0.5, s + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, s + dur); o.connect(g); g.connect(out); o.start(s); o.stop(s + dur + 0.02); };
+const noise = (dur, ftype, f0, f1, vol, delay) => { const len = Math.floor(ac.sampleRate * dur), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; const src = ac.createBufferSource(); src.buffer = b; const f = ac.createBiquadFilter(); f.type = ftype; const s = t + (delay || 0); f.frequency.setValueAtTime(f0, s); f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), s + dur); const g = ac.createGain(); g.gain.setValueAtTime(vol || 0.4, s); g.gain.exponentialRampToValueAtTime(0.0001, s + dur); src.connect(f); f.connect(g); g.connect(out); src.start(s); src.stop(s + dur); };
+const S = {
+pop: () => tone('sine', 520, 180, 0.18, 0.6),
+squish: () => { tone('sine', 300, 90, 0.35, 0.6); noise(0.2, 'lowpass', 900, 200, 0.15); },
+boing: () => { tone('sine', 220, 660, 0.12, 0.5); tone('sine', 660, 260, 0.35, 0.4, 0.12); },
+crunch: () => { for (let i = 0; i < 4; i++) noise(0.05, 'bandpass', 2600 - i * 300, 1500, 0.5, i * 0.06); },
+whoosh: () => noise(0.4, 'bandpass', 400, 2400, 0.35),
+coin: () => { tone('square', 988, 988, 0.08, 0.25); tone('square', 1319, 1319, 0.25, 0.25, 0.08); },
+beep: () => tone('square', 1250, 1250, 0.12, 0.3),
+tick: () => tone('square', 1800, 1700, 0.03, 0.2),
+thud: () => { tone('sine', 140, 60, 0.25, 0.7); noise(0.12, 'lowpass', 500, 100, 0.2); },
+spray: () => noise(0.25, 'highpass', 3000, 6000, 0.25),
+bubble: () => { for (let i = 0; i < 3; i++) tone('sine', 500 + Math.random() * 700, 900 + Math.random() * 600, 0.07, 0.25, i * 0.05); },
+water: () => noise(0.35, 'bandpass', 900, 600, 0.3),
+glitter: () => { for (let i = 0; i < 5; i++) tone('triangle', 1800 + Math.random() * 1600, 2400 + Math.random() * 1400, 0.12, 0.15, i * 0.05); },
+fanfare: () => { [523, 659, 784, 1047].forEach((f, i) => tone('triangle', f, f, 0.22, 0.35, i * 0.1)); },
+win: () => { [659, 784, 988, 1319].forEach((f, i) => tone('square', f, f, 0.16, 0.2, i * 0.09)); },
+lose: () => { [392, 330, 262].forEach((f, i) => tone('triangle', f, f * 0.97, 0.3, 0.3, i * 0.18)); },
+bonk: () => { tone('triangle', 900, 120, 0.25, 0.5); noise(0.08, 'bandpass', 1500, 800, 0.3); },
+gong: () => { tone('sine', 420, 400, 1.2, 0.5); tone('sine', 630, 600, 1, 0.25); },
+error: () => tone('square', 220, 160, 0.18, 0.25),
+click: () => tone('sine', 900, 700, 0.05, 0.3)
+};
+(S[name] || S.click)();
+} catch (e) {}
+}
+constructor(props) {
+super(props);
+this.state = { sel: 0, press: false, dent: [100, 100], n: 0, used: [false, false, false, false, false], rel: false, tune: [null, null, null, null, null] };
+this.timers = [];
+}
+componentWillUnmount() { this.timers.forEach(clearTimeout); }
+mats() {
+return [
+{ key: 'mochi', mat: 'Mochi', name: 'Bánh bao Sữa', rarity: 'Thường', color: '#FFE9C9', pad: '#FFF8EE', border: '#F2D9B0', alpha: '1', desc: 'Mềm dẻo, lõm vừa, kéo dãn được xa, phồng lại chậm rãi.', squash: 'scale(1.28,0.68)', press: 0.3, release: 1.4, ease: 'cubic-bezier(.2,.8,.25,1)', rise: '~1,4 giây', word: 'phụp...', wordColor: '#B3761A', haptic: 'Nhẹ, kéo dài', best: 'Kéo dãn', soft: 80, bounce: 35, slow: 55, dentR: 26, dentRy: 12, dentA: 0.22 },
+{ key: 'jelly', mat: 'Jelly', name: 'Bánh bao Dâu', rarity: 'Thường', color: '#FF6F86', pad: '#FFF0F4', border: '#FFB3CB', alpha: '0.88', desc: 'Trong suốt, lõm nông, thả ra nảy tưng tưng rồi rung lắc.', squash: 'scale(1.2,0.76)', press: 0.12, release: 0.9, ease: 'linear', rise: '~0,6 giây, nảy 3 lần', word: 'bọc bọc!', wordColor: '#D6336C', haptic: 'Nhịp ngắn liên tục', best: 'Ném, lắc máy', soft: 40, bounce: 100, slow: 15, dentR: 16, dentRy: 8, dentA: 0.15 },
+{ key: 'sponge', mat: 'Bọt biển', name: 'Bánh bao Matcha', rarity: 'Thường', color: '#8FD48A', pad: '#EEF9EC', border: '#BFE6BB', alpha: '1', desc: 'Lõm sâu nhất, ép dẹp được, vết lõm ở lại lâu rồi phồng rất chậm.', squash: 'scale(1.34,0.5)', press: 0.45, release: 2.8, ease: 'cubic-bezier(.15,.6,.2,1)', rise: '~2,8 giây', word: 'xììì...', wordColor: '#2E7A3A', haptic: 'Rất nhẹ', best: 'Ép dẹp', soft: 100, bounce: 10, slow: 100, dentR: 34, dentRy: 18, dentA: 0.3 },
+{ key: 'sugar', mat: 'Phủ đường', name: 'Bánh bao Xoài', rarity: 'Hiếm', color: '#FFC94D', pad: '#FFF7E0', border: '#F5B731', alpha: '1', desc: 'Lớp vỏ đường nứt rộp rộp khi bóp, vụn đường rơi ra, vết nứt tự liền sau vài giây.', squash: 'scale(1.14,0.84)', press: 0.1, release: 1.0, ease: 'cubic-bezier(.3,1.4,.5,1)', rise: '~1 giây, vết nứt liền sau 2 giây', word: 'rộp rộp!', wordColor: '#B3611A', haptic: 'Lách tách', best: 'Bóp', soft: 55, bounce: 45, slow: 40, dentR: 18, dentRy: 9, dentA: 0.15 },
+{ key: 'glitter', mat: 'Kim tuyến lỏng', name: 'Bánh bao Khoai môn', rarity: 'Bí mật', color: '#B79AF0', pad: '#F3ECFF', border: '#9B59E6', alpha: '0.92', desc: 'Nhân lỏng bên trong, kim tuyến dạt ra khỏi ngón tay rồi xoáy chảy về.', squash: 'scale(1.22,0.74)', press: 0.2, release: 1.1, ease: 'cubic-bezier(.3,1.5,.5,1)', rise: '~1,1 giây, kim tuyến chảy về 1,6 giây', word: 'óc ách~', wordColor: '#6A3FC9', haptic: 'Sóng lăn tăn', best: 'Bóp, nghiêng máy', soft: 60, bounce: 60, slow: 45, dentR: 20, dentRy: 10, dentA: 0.12 }
+];
+}
+down(e) {
+const r = e.currentTarget.getBoundingClientRect();
+const k = r.width / 352;
+const svgLeft = (r.width - 260 * k) / 2, svgTop = r.height - (221 + 24) * k;
+const x = ((e.clientX - r.left) - svgLeft) / (260 * k) * 200;
+const y = ((e.clientY - r.top) - svgTop) / (221 * k) * 170;
+const used = this.state.used.slice(); used[this.state.sel] = true;
+this.tapped = true;
+this.sfx({ mochi: 'squish', jelly: 'boing', sponge: 'squish', sugar: 'crunch', glitter: 'glitter' }[this.mats()[this.state.sel].key]);
+this.setState({ press: true, rel: false, dent: [Math.max(30, Math.min(170, x)), Math.max(50, Math.min(160, y))], n: this.state.n + 1, used: used });
+}
+up() { if (!this.state.press) return; this.setState({ press: false, rel: true }); }
+tap() {
+if (this.tapped) { this.tapped = false; return; }
+const used = this.state.used.slice(); used[this.state.sel] = true;
+this.setState({ press: true, rel: false, dent: [100, 100], n: this.state.n + 1, used: used });
+this.timers.push(setTimeout(() => this.up(), 350));
+}
+renderVals() {
+const st = this.state, all = this.mats(), m = all[st.sel];
+const rar = { 'Thường': ['#F1EDF5', '#3B2A4A'], 'Hiếm': ['#FFE7A8', '#8A4B0F'], 'Bí mật': ['#EDE4FF', '#4B2A9E'] };
+const dotsBase = [[60, 90, 3], [80, 70, 2.5], [120, 66, 3], [150, 92, 2.5], [140, 128, 3.5], [100, 140, 3], [60, 130, 2.5], [86, 108, 2], [116, 112, 3], [160, 116, 2], [44, 110, 2], [104, 86, 2.5]];
+const p = st.press, odd = st.n % 2, used = st.used[st.sel], d = st.dent;
+const tv = st.tune[st.sel] || { soft: m.soft, bounce: m.bounce, slow: m.slow };
+const sy = 0.85 - tv.soft * 0.0035, sx = 1 + (1 - sy) * 0.7;
+const rise = 0.4 + tv.slow * 0.026, bouncy = tv.bounce >= 30;
+const setT = (k, v) => { const tune = st.tune.slice(); const cur = Object.assign({}, tune[st.sel] || { soft: m.soft, bounce: m.bounce, slow: m.slow }); cur[k] = Number(v); tune[st.sel] = cur; this.setState({ tune: tune }); };
+let near = all[0], best = 1e9; all.forEach((x) => { const dd = Math.abs(x.soft - tv.soft) + Math.abs(x.bounce - tv.bounce) + Math.abs(x.slow - tv.slow); if (dd < best) { best = dd; near = x; } });
+return {
+tried: st.used.filter((u) => u).length,
+sliders: [['soft', 'Độ mềm', '#E8467E'], ['bounce', 'Độ nảy', '#1C72AD'], ['slow', 'Phồng chậm', '#1F8A68']].map((x) => ({ id: 'sl-' + x[0], label: x[1], color: x[2], val: tv[x[0]], change: (e) => setT(x[0], e.target.value) })),
+isDefault: !st.tune[st.sel],
+feelLine: st.tune[st.sel] ? 'Cảm giác hiện tại gần với: ' + near.mat : 'Đang dùng thông số mặc định của ' + m.mat,
+mine: (st.mine || []).map((x, j) => ({ name: x.name, use: () => { const tune = st.tune.slice(); tune[x.sel] = Object.assign({}, x.tv); this.setState({ sel: x.sel, tune: tune }); } })),
+onSave: () => { const list = (st.mine || []).slice(-3); list.push({ name: 'Của tôi ' + ((st.mineN || 0) + 1) + ' · ' + m.mat, sel: st.sel, tv: Object.assign({}, tv) }); this.setState({ mine: list, mineN: (st.mineN || 0) + 1 }); this.sfx('coin', 0.6); },
+onReset: () => { const tune = st.tune.slice(); tune[st.sel] = null; this.setState({ tune: tune }); },
+chips: all.map((x, i) => ({ mat: x.mat, color: x.color, done: st.used[i], border: i === st.sel ? '#7552E0' : '#FFFFFF', bg: i === st.sel ? '#F3ECFF' : '#FFFFFF', pick: () => this.setState({ sel: i, press: false, rel: false }) })),
+c: {
+mat: m.mat, name: m.name, rarity: m.rarity, rarBg: rar[m.rarity][0], rarFg: rar[m.rarity][1],
+color: m.color, pad: m.pad, border: m.border, alpha: m.alpha, desc: m.desc,
+tf: p ? 'scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')' : 'none',
+dur: p ? (0.1 + tv.soft * 0.003).toFixed(2) : (bouncy ? 0 : rise.toFixed(2)),
+ease: p ? 'ease-out' : 'cubic-bezier(.2,.8,.25,1)',
+jig: bouncy && !p && used && st.rel ? (odd ? 'relA' : 'relB') : '',
+sx: sx.toFixed(3), sy: sy.toFixed(3), a: (tv.bounce / 100).toFixed(2), adur: rise.toFixed(2),
+opJelly: m.key === 'jelly' ? '1' : '0',
+opMochi: m.key === 'mochi' ? '1' : '0', opSponge: m.key === 'sponge' ? '1' : '0', opSugar: m.key === 'sugar' ? '1' : '0', opGlit: m.key === 'glitter' ? '1' : '0',
+crack: m.key === 'sugar' && p ? '1' : '0', crackDur: p ? 0.05 : 2.2,
+isSugar: m.key === 'sugar',
+crumbs: [-30, -14, 0, 12, 26, 38].map((x, j) => ({ x: x, dx: (j - 2.5) * 16, cls: m.key === 'sugar' && used && (p || st.rel) ? (odd ? 'crumbA' : 'crumbB') : '' })),
+dots: dotsBase.map((b) => { let x = 0, y = 0; if (p) { const vx = b[0] - d[0], vy = b[1] - d[1], len = Math.max(Math.hypot(vx, vy), 1); const f = Math.max(0, 1 - len / 110) * 34; x = vx / len * f; y = vy / len * f; } return { cx: b[0], cy: b[1], r: b[2], fill: b[2] > 2.8 ? '#FFF3A8' : '#FFFFFF', x: x.toFixed(1), y: y.toFixed(1), d: p ? 0.35 : 1.6 }; }),
+dx: d[0], dy: d[1], dentR: (m.dentR * (0.6 + tv.soft / 160)).toFixed(1), dentRy: (m.dentRy * (0.6 + tv.soft / 160)).toFixed(1), dentOp: p ? (0.1 + tv.soft / 400).toFixed(2) : 0, dentDur: p ? 0.1 : rise.toFixed(2),
+opFace: p ? '0' : '1', opSquint: p ? '1' : '0',
+word: m.word, wordColor: m.wordColor, wordCls: used && (p || st.rel) ? (odd ? 'wordA' : 'wordB') : '',
+rise: '~' + rise.toFixed(1).replace('.', ',') + ' giây' + (bouncy ? ', có nảy' : ''), haptic: m.haptic, best: m.best,
+down: (e) => this.down(e), up: () => this.up(), tap: () => this.tap()
+}
+};
+}
+}
+</script>
+<script src="assets/preact.min.umd.js"></script>
+<script src="assets/dc-lite.js"></script>
+</body>
+</html>
